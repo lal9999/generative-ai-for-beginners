@@ -1,0 +1,5 @@
+{
+  "path": "05-advanced-prompts/python/aoai-assignment.py",
+  "language": "python",
+  "text": "from flask import Flask, request\n\napp = Flask(__name__)\n\n@app.route('/')\ndef hello():\n    name = request.args.get('name', 'World')\n    return f'Hello, {name}!'\n\nif __name__ == '__main__':\n    app.run()"
+}

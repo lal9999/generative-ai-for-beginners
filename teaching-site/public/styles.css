@@ -1,0 +1,186 @@
+:root {
+  --bg: #f4efe6;
+  --ink: #1d2430;
+  --muted: #5c6573;
+  --card: #fffdf8;
+  --line: #ddd4c6;
+  --accent: #0f6e6b;
+  --accent-ink: #ffffff;
+  --learn: #355c9a;
+  --build: #9a4d1c;
+  --shadow: 0 10px 30px rgba(29, 36, 48, 0.08);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(15, 110, 107, 0.08), transparent 28%),
+    var(--bg);
+}
+
+a { color: var(--accent); }
+
+.site-header,
+.site-footer,
+.page {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 10px;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.page { padding: 12px 0 48px; }
+
+.hero,
+.card,
+.lesson-layout,
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero { padding: 32px; margin-bottom: 22px; }
+.hero h1 { margin: 0 0 10px; font-size: 2rem; }
+.hero p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+.course-grid,
+.lesson-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.course-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.lesson-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.card { padding: 20px; }
+.card h2, .card h3 { margin-top: 0; }
+.card p { color: var(--muted); line-height: 1.6; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: white;
+}
+.badge.learn { background: var(--learn); }
+.badge.build { background: var(--build); }
+.badge.open { background: var(--accent); }
+.badge.soon { background: #8a8175; }
+
+.button, button {
+  appearance: none;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button[hidden] { display: none; }
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+.lesson-main, .lesson-side { padding: 24px; }
+.lesson-side { border-left: 1px solid var(--line); background: #fbf7f0; }
+
+.lesson-main,
+.lesson-body { min-width: 0; }
+.lesson-main img,
+.lesson-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.lesson-main h1, .lesson-main h2, .lesson-main h3 { line-height: 1.35; }
+.lesson-main p, .lesson-main li { line-height: 1.75; }
+.lesson-main pre, .example-box {
+  overflow: auto;
+  background: #1d2430;
+  color: #f4efe6;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabs button { background: #e7efeE; color: var(--ink); }
+.tabs button.active { background: var(--accent); color: white; }
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  font: inherit;
+  resize: vertical;
+  background: white;
+}
+
+.reply {
+  white-space: pre-wrap;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 80px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.muted { color: var(--muted); }
+.site-footer { padding: 0 0 32px; color: var(--muted); font-size: 0.92rem; }
+.site-footer p { margin: 6px 0; }
+
+@media (max-width: 860px) {
+  .lesson-layout { grid-template-columns: 1fr; }
+  .lesson-side { border-left: 0; border-top: 1px solid var(--line); }
+  .site-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}

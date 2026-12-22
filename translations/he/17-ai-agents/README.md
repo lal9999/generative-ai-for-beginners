@@ -1,246 +1,438 @@
-[![דגמי קוד פתוח](../../../translated_images/he/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![סרטון השיעור על סוכני AI (הוקלט לפני העדכון הזה מדצמבר 2026)](../../../translated_images/he/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# בניית סוכני AI
 
 ## מבוא
 
-סוכני בינה מלאכותית מייצגים התפתחות מרתקת בתחום האינטליגנציה הגנרטיבית, ומאפשרים למודלים לשוניים גדולים (LLMs) להתפתח מסייעים לסוכנים שיכולים לבצע פעולות. מסגרות סוכן AI מאפשרות למפתחים ליצור יישומים שנותנים ל-LLMs גישה לכלים ולניהול מצב. מסגרות אלו גם משפרות את הנראות, ומאפשרות למשתמשים ומפתחים לעקוב אחר הפעולות שתוכננו על ידי ה-LLMs, ובכך לשפר את ניהול החוויה.
+סוכני AI משלבים מודל שפה עם כלים ומצב שיחה. במקום רק
+להציע מה לעשות, סוכן יכול לבחור כלי זמין, לבדוק את התוצאה שלו ו
+להחליט מה לעשות בהמשך. אתם, המפתחים, קובעים אילו פעולות הוא רשאי לבצע.
 
-השיעור יכלול את התחומים הבאים:
+השיעור הזה עוסק בשלושה אבני בניין משלימים בפלטפורמה של Microsoft:
 
-- הבנת מהו סוכן AI - מה בדיוק הוא סוכן AI?
-- חקר חמש מסגרות סוכן AI שונות - מה מייחד כל אחת מהן?
-- יישום סוכנים אלו למקרים שימוש שונים - מתי כדאי להשתמש בסוכני AI?
+- **Microsoft Agent Framework**: כתיבה ותזמור של סוכנים ב-Python או ב-.NET.
+- **Foundry Agent Service**: שימוש בשירות מנוהל להגדרות סוכנים, שיחות וכלים.
+- **Microsoft Foundry Models**: גילוי ופריסה של המודלים שהסוכנים שלכם קוראים להם.
 
-## מטרות הלמידה
+הסרטון המקורי מציג מסגרות עבודה קודמות. עקבו אחר הדוגמאות שלהלן כדי לראות את
+המימוש הנוכחי. פרטי המוצרים והחבילות נבדקו ב- **4 בדצמבר 2026**.
 
-לאחר שיעור זה, תוכלו:
+## יעדי למידה
 
-- להסביר מה הם סוכני AI וכיצד ניתן להשתמש בהם.
-- להבין את ההבדלים בין חלק ממסגרות סוכן AI הפופולריות, וכיצד הן שונות.
-- להבין כיצד סוכני AI פועלים כדי לבנות יישומים איתם.
+לאחר השלמת השיעור תוכלו:
 
-## מהו סוכן AI?
+- להסביר את **LLM + state + tools** ההגדרה של סוכן.
+- לבנות סוכן Agent Framework עם כלי פונקציה מטיפוס מוגדר ואימות באמצעות Microsoft Entra ID.
+- לשמר את מצב השיחה ולתאם בין כמה סוכנים.
+- לבחור בין הפעלת יישום סוכן משלכם לבין שימוש ב-Foundry Agent Service.
+- להעריך התנהגות של סוכנים ולהגן על כלים באמצעות הרשאות ואישור אנושי.
 
-סוכני AI הם תחום מאוד מרגש בעולם האינטליגנציה הגנרטיבית. עם ההתרגשות הזו לעיתים מגיע בלבול לגבי המונחים והשימוש בהם. כדי להישאר פשוטים ולכלול את רוב הכלים המתייחסים לסוכני AI, נשתמש בהגדרה הבאה:
+## מהם סוכני AI?
 
-סוכני AI מאפשרים למודלים לשוניים גדולים (LLMs) לבצע משימות על ידי מתן גישה ל**מצב** ו**כלים**.
+**סוכני AI מאפשרים למודלי שפה גדולים (LLMs) לבצע משימות באמצעות מתן גישה
+למצב ולכלים.**
 
-![מודל סוכן](../../../translated_images/he/what-agent.21f2893bdfd01e6a.webp)
+![סוכן משלב מודל שפה, מצב שיחה וכלים כדי לפעול בהתאם לבקשת המשתמש.](../../../translated_images/he/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-נבהיר את המונחים הללו:
+**מודל שפה גדול** - המודל מפרש בקשה ומציע את הפעולה הבאה.
+דוגמאות בקטלוג של Foundry כוללות את `gpt-5-mini` (גרסה `2025-08-07`),
+`gpt-5.4-mini` (גרסה `2026-03-17`) ו- `Llama-3.3-70B-Instruct`. אלה
+זמינים באופן כללי (GA) בטבלת מחזור חיי המודלים שנבדקה
+[טבלת מחזור חיי המודלים](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+זמינות כללית לא פירושה שהמודל זמין בכל אזור או תואם לכל כלי. השיעור הזה
+משתמש בברירת המחדל של הקורס, `gpt-5-mini`, שנפרס תחת שם שתבחרו.
 
-**מודלים לשוניים גדולים** – אלו המודלים שמוזכרים בכל הקורס כמו GPT-5, GPT-4o, ולמה 3.3 וכדומה.
+**מצב** - היסטוריית שיחה, תוצאות כלים ונתוני יישום מספקים הקשר
+לסבב הבא. מצב אינו זהה לאימון המודל, והוא אינו
+נשמר אוטומטית לאחר הפעלה מחדש של התהליך.
 
-**מצב** – מתייחס להקשר שבו עובד ה-LLM. ה-LLM משתמש בהקשר של פעולות העבר שלו ובהקשר הנוכחי, שמנחה את קבלת ההחלטות שלו לגבי פעולות עתידיות. מסגרות סוכן AI מאפשרות למפתחים לנהל הקשר זה בצורה קלה יותר.
+**כלים** - פונקציות, שירותי חיפוש, ממשקי API או סוכנים אחרים מבצעים משימות ספציפיות.
+המודל מבקש הפעלת כלי; היישום או השירות שלכם מבצעים אותה.
+מתן כלי למודל אינו מעניק לו הרשאה לעקוף את בקרות הגישה של היישום שלכם.
 
-**כלים** – כדי להשלים את המשימה שהמשתמש ביקש וה-LLM תכנן, ה-LLM צריך גישה לכלים. כמה דוגמאות לכלים יכולות להיות מסד נתונים, API, יישום חיצוני או אפילו מודל LLM אחר!
+## מתי כדאי להשתמש בסוכנים
 
-ההגדרות הללו בתקווה יתנו לכם בסיס טוב להמשך כשנסתכל כיצד הם מיושמים. בואו נחקור כמה מסגרות סוכן AI שונות:
+סוכנים שימושיים כאשר השלב הבא תלוי במידע שמתגלה במהלך משימה.
+עוזר לימודי עשוי לאחזר הנחיות קורס, לבדוק דרישות מקדימות לשיעור ו
+לשאול את הלומד שאלת הבהרה. סוכן תמיכה עשוי לאבחן בעיה ולנסח
+כרטיס תמיכה לאישור של אדם.
 
-## סוכני LangChain
+השתמשו בקוד רגיל לחישוב קבוע או לרצף צפוי. השתמשו באחזור ובקריאה יחידה למודל
+כשנדרשת רק תשובה המבוססת על מסמכים. ריבוי סוכנים מוסיף השהיה, עלות
+ודרכי כשל: התחילו בסוכן אחד והוסיפו עוד רק כשיש לכך סיבה ברורה.
 
-[סוכני LangChain](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) הם מימוש של ההגדרות שסיפקנו למעלה.
+| הצורך שלכם | נקודת התחלה מתאימה | מה אתם מתפעלים |
+| --- | --- | --- |
+| לוגיקת Python מותאמת אישית/או .NET, תהליכי עבודה מפורשים וכלים מקומיים | Microsoft Agent Framework | היישום, האירוח, אחסון המצב והטלמטריה שלכם |
+| הגדרות סוכנים מנוהלות, כלים בצד השירות ושיחות | Foundry Agent Service | תצורת הסוכן, גישה, הערכות ומשאבים מחוברים; Foundry מתפעלת את שירות הסוכנים |
+| יישום קיים המבוסס על גרף או מערכת אקולוגית אחרת | מסגרות עבודה אחרות, כגון LangGraph | היישום ושילובי המסגרת שלכם; Foundry עדיין יכולה לספק מודלים |
 
-לניהול **המצב**, הוא משתמש בפונקציה מובנית שנקראת `AgentExecutor`. פונקציה זו מקבלת את ה`agent` שהוגדר ואת ה`tools` הזמינים לו.
+האפשרויות האלה אינן מוציאות זו את זו. Agent Framework יכול לקרוא ל-Foundry Agent Service,
+ואפשר לארוז קוד Agent Framework כסוכן המתארח ב-Foundry.
 
-ה`Agent Executor` גם שומר את היסטוריית השיחה כדי לספק את ההקשר של השיחה.
+## Microsoft Foundry Models
 
-![סוכני Langchain](../../../translated_images/he/langchain-agents.edcc55b5d5c43716.webp)
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+מספק קטלוג של מודלים מבית Microsoft, OpenAI וספקים אחרים. בדקו בכרטיס של
+המודל את הרישיון, מחזור החיים, ממשקי ה-API הנתמכים, קריאה לכלים, אזורים ותמחור.
+אל תניחו שהחלפת שם המודל תשמר את התנהגות הסוכן.
 
-LangChain מציעה [קטלוג של כלים](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst) שניתן לייבא ליישום שלכם ושה-LLM יכול לקבל גישה אליהם. כלים אלו נעשים על ידי הקהילה ועל ידי צוות LangChain.
+### פריסת מודל ואימות
 
-לאחר מכן ניתן להגדיר כלים אלו ולעבור אותם ל`Agent Executor`.
+1. פעלו לפי [הגדרת ספק הקורס](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   ו- [המדריך לתחילת העבודה עם משאב Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   כדי ליצור משאב ופרויקט של Foundry במינוי Azure שלכם.
+2. ב [קטלוג Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   בחרו את `gpt-5-mini` ופרוסו אותו באמצעות פריסת **Global Standard** .
+   רשמו את **שם הפריסה**, ולא רק את מזהה המודל בקטלוג.
+3. העתיקו את **נקודת הקצה של הפרויקט** מדף הסקירה הכללית של הפרויקט. היא נראית כך:/מעמוד הסקירה הכללית של הפרויקט. היא נראית כך:
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. בקשו מהמנהל שלכם את התפקיד **Foundry User** (משתמש Foundry) (שנקרא בעבר **Azure AI User**) בהיקף המתאים של Foundry
+   כדי להפעיל מודלים וסוכנים. יצירת משאבים או פריסות דורשת הרשאות נוספות;
+   ראו את [דרישות המקדימות של המדריך לתחילת העבודה](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. התקינו את [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   הפעילו `az login`, ובחרו את המינוי הרצוי באמצעות `az account set --subscription <subscription-id>`.
+   הדוגמאות משתמשות ב- `AzureCliCredential` באופן מקומי. ב-Azure, העדיפו זהות מנוהלת שהוגדרה במכוון
+   במקום הפעלת CLI של מפתח.
 
-נראות היא היבט חשוב נוסף כשמדברים על סוכני AI. חשוב שמפתחי היישום יבינו איזה כלי ה-LLM משתמש ומדוע. לצורך זה, צוות LangChain פיתח את LangSmith.
+> [!IMPORTANT]
+> Foundry היא דרך פשוטה להתנסות במודלים, **אך אין בכך הבטחה שהסקת המודל תהיה בחינם**.
+> בדקו את הזכאות לתקופת ניסיון, חיוב המינוי, עלויות המודלים והכלים והמכסות לפני
+> הרצת הדוגמאות. הגדירו תקציב והסירו משאבים שכבר אין לכם צורך בהם.
 
-## AutoGen
+### הבנת אפשרויות הפריסה
 
-מסגרת סוכן AI הבאה שנדון בה היא [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). המוקד המרכזי של AutoGen הוא שיחות. סוכנים הם גם **ניתני שיחה** וגם **ניתני התאמה אישית**.
+**Serverless API** פירושו ש-Microsoft מפעילה את תשתית ההסקה. בתוך האפשרות הזאת,
+פריסות **Standard** מחויבות לפי אסימון, ואילו פריסות **Provisioned** שומרות
+קיבולת תפוקה. בחירות גלובליות, של אזורי נתונים ושל אזורים גאוגרפיים משפיעות על
+המקום שבו ההסקה מתבצעת. לרוב אין צורך בקיבולת Provisioned לתרגיל הזה.
+מחשוב מנוהל הוא אפשרות נפרדת עבור מודלים שזקוקים למחשוב ייעודי.
+ראו את [השוואת סוגי הפריסה](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-**ניתני שיחה -** LLMs יכולים להתחיל ולהמשיך שיחה עם LLM אחר כדי להשלים משימה. זה נעשה על ידי יצירת `AssistantAgents` ומתן הודעת מערכת ספציפית להם.
+**Model router**, בגרסה `2025-11-18`, זמין באופן כללי ובוחר בין מודלים נתמכים
+שנמצאים מתחתיו. הוא אינו מחליף בדיקת תאימות לכלים או הערכת תוצאות.
+השתמשו בשיעור הזה בפריסה ספציפית כדי שיהיה קל יותר לפרש את ההשוואות.
 
-```python
+> [!NOTE]
+> **השתמשתם בעבר ב-GitHub Models? כך עוברים.** השירות הוצא משימוש ב-
+> **30 ביולי 2026**, כולל ממשק ה-API להסקה שלו. צרו פרויקט Foundry, פרסו
+> מודל, החליפו את נקודת הקצה והחליפו את אסימון הגישה הישן למודל באימות Entra ID.
+> הסירו את הסוד הישן לגישה למודל מהסביבה שלכם.
+> ראו את [מדריך ההעברה הרשמי](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
+ההשוואה הבאה מציגה מעבר, **ולא דוגמה ישנה שאפשר להריץ**:
 
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**ניתני התאמה אישית** - סוכנים יכולים להיות מוגדרים לא רק כלוקחים תפקיד LLM אלא גם להיות משתמש או כלי. כמפתח, ניתן להגדיר `UserProxyAgent` האחראי על אינטראקציה עם המשתמש לקבלת משוב בהשלמת משימה. המשוב הזה יכול להמשיך בביצוע המשימה או לעצור אותה.
+הדוגמה המלאה של [גישה למודל](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) טוענת `.env`, מבצעת אימות,
+קוראת למודל שנפרס וסוגרת את הלקוחות שלו. נקודות קצה של פרויקטים ונקודות קצה של משאבים שונות זו מזו: אל תוסיפו נתיב פרויקט לנקודת קצה של משאב בניחוש.
+נקודות קצה של משאבים שונות מנקודות קצה של פרויקטים: אל תוסיפו נתיב פרויקט לנקודת קצה של משאב בניחוש.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
+**חלופת מפתח API:** בדוגמאות קיימות של הקורס, באמצעות `/openai/v1/`
+נקודת הקצה של משאב, אפשר להעביר מפתח מ- `AZURE_INFERENCE_CREDENTIAL` ללקוח OpenAI.
+זו אינה ברירת המחדל כאן. אל תעבירו מפתח כפרטי אימות של Entra ואל תניחו שמפתח משאב מעניק גישה לממשקי ה-API לניהול סוכנים של הפרויקט.
+ואל תניחו שמפתח משאב מעניק גישה לממשקי ה-API לניהול סוכנים של הפרויקט.
 
-### מצב וכלים
+## Microsoft Agent Framework
 
-כדי לשנות ולנהל את המצב, סוכן העוזר מייצר קוד פייתון כדי להשלים את המשימה.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+היא מסגרת העבודה בקוד פתוח של Microsoft לסוכנים ולתהליכי עבודה מרובי סוכנים ב-Python וב-
+.NET. זוהי נקודת ההתחלה המומלצת בשיעור הזה לפיתוח Microsoft המבוסס על קוד.
+המסגרת פועלת ביישום שלכם; הבחירה בה אינה מארחת אוטומטית את
+הקוד שלכם או מתמידה את המצב שלכם.
 
-הנה דוגמה לתהליך:
+### הגדרת השיעור הזה
 
-![AutoGen](../../../translated_images/he/autogen.dee9a25a45fde584.webp)
+השתמשו ב- **Python 3.14.11** עבור סביבה חדשה; **Python 3.12** היא גרסת המינימום של הקורס.
+השאירו את חבילות Agent Framework המקובעות של השיעור הזה בסביבה וירטואלית
+נפרדת, במקום לערבב אותן עם התלויות של הקורס בשורש הפרויקט.
 
-#### LLM מוגדר עם הודעת מערכת
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-הודעת מערכת זו ממקדת את ה-LLM הספציפי לאילו פונקציות רלוונטיות למשימה שלו. זכור, עם AutoGen אתה יכול להגדיר מספר AssistantAgents עם הודעות מערכת שונות.
-
-#### השיחה מתחילה על ידי המשתמש
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-הודעה זו מה-user_proxy (אדם) היא שתתחיל את תהליך הסוכן לחקור את הפונקציות האפשריות שעליו לבצע.
-
-#### פונקציה מבוצעת
+מתוך `17-ai-agents`, צרו והפעילו סביבה וירטואלית בהתאם ל-
+[הוראות ההתקנה המקומית](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), ואז הריצו:
 
 ```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
+python -m pip install -r python/requirements.txt
 ```
 
-לאחר שהשיחה הראשונית מעובדת, הסוכן ישלח את הכלי המוצע לקריאה. במקרה זה, זו פונקציה בשם `get_weather`. בהתאם להגדרתך, פונקציה זו יכולה להתבצע אוטומטית ולהיקרא על ידי הסוכן או להתבצע על בסיס קלט המשתמש.
+העתיקו את [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) אל `.env` **בתיקיית השיעור הזה**, ואז הגדירו את
+`FOUNDRY_PROJECT_ENDPOINT` ואת `FOUNDRY_MODEL` לנקודת הקצה של הפרויקט ולשם הפריסה שלכם
+שם. אין צורך במפתח API של מודל. סקריפטי Python טוענים את הקובץ המדויק הזה בלי
+לדרוס משתני סביבה קיימים.
 
-ניתן למצוא רשימה של [דוגמאות קוד AutoGen](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) להמשך חקירה כיצד להתחיל לבנות.
+הדוגמאות מקבעות את הגרסאות `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` ו-
+`python-dotenv==1.2.4`. בדקו את
+[החבילה ב-PyPI](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+ואת [המאגר המקורי](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+לפני שדרוג: גרסאות החבילות אינן זהות כולן.
 
-## מסגרת סוכנים של מיקרוסופט
+### סוכן יחיד עם כלי פונקציה מטיפוס מוגדר
 
-[מסגרת סוכנים של מיקרוסופט](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) היא SDK קוד פתוח של מיקרוסופט לבניית סוכני AI ומערכות רב-סוכנים ב**Python** ו-**.NET**. היא מחברת יחד את חוזקות שני פרויקטים קודמים של מיקרוסופט — תכונות ארגוניות של **Semantic Kernel** והאורקסטרציה של סוכנים מרובים של **AutoGen** — למסגרת אחת נתמכת. אם אתם מתחילים פרויקט סוכן חדש היום, זו ההמלצה להמשך ל-AutoGen.
-
-המסגרת מתרחבת מסוכן שיחה בודד ועד לזרימות עבודה מורכבות של סוכנים מרובים, ומשלבת ישירות עם Microsoft Foundry, Azure OpenAI, ו-OpenAI. היא גם מספקת נראות משולבת דרך OpenTelemetry כך שתוכלו לעקוב בדיוק אחר מה שהסוכנים שלכם עושים.
-
-### מצב וכלים
-
-**מצב** – המסגרת מנהלת את הקשר של השיחה בשבילכם דרך **שרשורים**. סוכן שומר על היסטוריית ההודעות (בקשות משתמש, קריאות לכלים ותוצאותיהם), כך שכל סבב מתבסס על הקודמים. השרשורים גם יכולים להיות מתועדים, מה שמאפשר לשיחה לעצור ולהמשיך מאוחר יותר.
-
-**כלים** – אתם נותנים לסוכן כלים על ידי העברת פונקציות פייתון פשוטות. פרמטרים עם הערות טיפוס מתורגמים אוטומטית לסכימה, כך שהמודל יודע מתי ואיך לקרוא להן (קריאת פונקציה). המסגרת גם תומכת בשרתי Model Context Protocol (MCP) וכלים מתארחים כמו מתרגם קוד.
-
-הנה דוגמה לסוכן יחיד עם כלי מותאם אישית:
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-לחיבור ל-Azure OpenAI ב-Microsoft Foundry במקום זאת, העבירו את נקודת הקצה והאישורים ללקוח:
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### זרימות עבודה רב-סוכניות
-
-איפה שהמסגרת באמת בולטת הוא בתיאום מספר סוכנים יחד. לדוגמה, ניתן להריץ סוכנים אחד אחרי השני (כאשר כל אחד מעביר את ההקשר שלו לסוכן הבא) או לפצל למספר סוכנים במקביל ולרכז את תוצאותיהם:
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# הפעל סוכנים ברצף, תוך העברת הקשר השיחה לאורך השרשרת
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# פזר לסוכנים במקביל, ולאחר מכן אסוף את התגובות שלהם
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-להתקנת המסגרת ולהתחלה:
+הריצו את הדוגמה המלאה של [Python](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
 ```bash
-pip install agent-framework-core
-# אינטגרציות אופציונליות
-pip install agent-framework-openai       # OpenAI ו-Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python python/agent.py
 ```
 
-ניתן להעמיק עוד ב-[מאגר מסגרת הסוכנים של מיקרוסופט](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) וב-[התיעוד הרשמי](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst).
+ה- `get_course_policy(topic: str) -> str` פונקציה מחזירה מדיניות חינוך בדיונית, קטנה ומתויגת בבירור. ה-
+מתאר לצורך המודל את הכלי באמצעות דקורטור, הערת טיפוס של פרמטר ומחרוזת תיעוד. `@tool` הדקורטור, הערת הטיפוס ומחרוזת התיעוד
+מתארים את הכלי למודל. `FoundryChatClient` מתחבר לפרויקט שלכם באמצעות
+`AzureCliCredential`; `Agent` מטפל בלולאת קריאות הכלים.
 
-## Taskweaver
+זהו כלי לקריאה בלבד בעל תוכן קבוע, ולא שירות מדיניות בית ספרי חי.
+ביישום אמיתי, אמתו את הארגומנטים של הכלי ואכפו בתוך הכלי את
+ההרשאות של המשתמש המחובר, בלי תלות בהוראות המודל.
 
-מסגרת הסוכן הבאה שנחקור היא [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). היא ידועה כסוכן "קוד-קודם" מכיוון שבמקום לעבוד רק עם מחרוזות (`strings`), היא יכולה לעבוד עם DataFrames בפייתון. זה הופך לשימושי מאוד לניתוח נתונים ומשימות יצירה. לדוגמה יצירת גרפים ותרשימים או יצירת מספרים אקראיים.
+עבור דוגמת .NET המקבילה, התקינו את **.NET 8 SDK או גרסה חדשה יותר**, ואז, מתוך
+`17-ai-agents`, הריצו:
 
-### מצב וכלים
-
-כדי לנהל את מצב השיחה, TaskWeaver משתמשת במושג `Planner`. ה`Planner` הוא LLM שלוקח את הבקשה מהמשתמשים וממפה את המשימות שצריך להשלים כדי למלא את הבקשה.
-
-כדי להשלים את המשימות, ה`Planner` נחשף לאוסף כלים הנקראים `Plugins`. אלו יכולים להיות מחלקות פייתון או מתרגם קוד כללי. תוספים אלו נשמרים כהטמעות (embeddings) כדי שה-LLM יוכל לחפש טוב יותר את התוסף הנכון.
-
-![Taskweaver](../../../translated_images/he/taskweaver.da8559999267715a.webp)
-
-הנה דוגמה לתוסף לטיפול בגילוי חריגות:
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-הקוד מאומת לפני ביצוע. תכונה נוספת לניהול הקשר ב-Taskweaver היא ה`experience`. ה-Experience מאפשר לשמור את הקשר של שיחה לטווח ארוך בקובץ YAML. ניתן להגדיר זאת כך שה-LLM משתפר עם הזמן במשימות מסוימות בכך שהוא נחשף לשיחות קודמות.
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) משתמש ב- `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` וב- `DefaultAzureCredential`, וטוען את אותו שיעור `.env`.
+ה- [קובץ הפרויקט](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) נועל את הגרסאות `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 ו- `dotenv.net` 4.2.0.
+ה- [חבילת NuGet](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+כוללת את התלויות של Agent Framework הבסיסי.
 
-## JARVIS
+### שרשורים, הפעלות והתמדה
 
-מסגרת הסוכן האחרונה שנחקור היא [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). מה שמייחד את JARVIS הוא שהיא משתמשת ב-LLM לניהול ה`state` של השיחה ושה`tools` הם מודלים AI אחרים. כל המודלים הם מודלים מומחים שמבצעים משימות מסוימות כמו זיהוי אובייקטים, התמלול או יצירת כותרות לתמונות.
+במדריכים ישנים קוראים למכל שיחה *thread*. בממשק ה-API הנוכחי של Agent
+Framework הוא נקרא **AgentSession**. השתמשו שוב באותה הפעלה בין תורות; אחרת
+ייתכן שלשאלת המשך לא יהיה הקשר.
 
-![JARVIS](../../../translated_images/he/jarvis.762ddbadbd1a3a33.webp)
+דוגמת Python יוצרת הפעלה באמצעות `agent.create_session()`, מריצה שני תורות,
+ממירה אותה לסדרה באמצעות `session.to_dict()` ומשחזרת אותה באמצעות `AgentSession.from_dict()`.
+הריצו שוב כדי להמשיך את ההפעלה השמורה. המקבילה ב-.NET יוצרת הפעלה באמצעות
+`CreateSessionAsync()`, ממירה אותה לסדרה באמצעות `SerializeSessionAsync()` ומשחזרת אותה באמצעות
+`DeserializeSessionAsync()`.
 
-ה-LLM, בהיותו מודל כללי, מקבל את הבקשה מהמשתמש ומזהה את המשימה הספציפית ואת כל הטיעונים/הנתונים הדרושים להשלמת המשימה.
+הדוגמאות שומרות את המצב בתיקיית `.state` של השיעור, שמוחרגת ממעקב. זו
+נוחות לימודית, **ולא תכנון התמדה לריבוי משתמשים**. הגנו ואבטחו באמצעות הצפנה
+את אחסון הייצור, הגדירו מגבלות שמירה ובדקו את שיוך המשתמש/לדייר לפני
+המשך השיחה. הפעלה מקומית עשויה להפנות להיסטוריה בצד השרת; שמירת
+ההפניה הזו אינה גיבוי עצמאי של נתוני השירות.
+ראו את [ההנחיות לאחסון הפעלות](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+### MCP וכלים מתארחים
+
+דוגמת הכלים [האופציונלית](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) מדגימה שתי אפשרויות נפרדות:
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
 ```
 
-ה-LLM מעצב את הבקשה בצורה שהמודל המומחה יכול לפרש, כגון JSON. לאחר שהמודל המומחה החזיר את התחזית שלו על פי המשימה, ה-LLM מקבל את התגובה.
+**Code interpreter** מריץ Python בסביבה שמנוהלת על ידי השירות, ולא על
+המחשב הנייד שלכם. הוא יכול לחשב סטטיסטיקות או להפיק תרשים, ויש לו חיובי כלי נפרדים.
+הדוגמה משתמשת ב- `FoundryChatClient.get_code_interpreter_tool()`.
 
-אם נדרשים מספר מודלים להשלמת המשימה, ה-LLM גם יפרש את התגובה מהמודלים הללו לפני שיאחד אותם ליצירת תגובה למשתמש.
+**Model Context Protocol (MCP)** חושף כלים באמצעות ממשק תקני.
+`FoundryChatClient.get_mcp_tool()` מורה ל-Foundry לקרוא לשרת MCP מרוחק.
+הדוגמה מאפשרת רק את `microsoft_docs_search` בשרת הציבורי של Microsoft Learn
+ומתירה במפורש הפעלה אוטומטית של החיפוש הזה לקריאה בלבד. היא אינה
+מעניקה גישה לכלים שרירותיים או לנתונים פרטיים. מישהו עדיין צריך לתפעל שרת MCP מרוחק:
+הפעלת כלים מתארחים של *כלים* אינה פירושה ש-Foundry מארחת כל
+שרת MCP של צד שלישי.
 
-הדוגמה למטה מראה כיצד זה יעבוד כאשר משתמש מבקש תיאור וספירת האובייקטים בתמונה:
+עבור כלים בעלי השפעות חיצוניות, דרשו אישור וממשו את תהליך האישור הלוך ושוב
+לפני ביצוע הפעולה. לעולם אל תאשרו אוטומטית כל פעולה בשרת MCP שאינו מהימן.
+ראו את [הכלים המתארחים של MCP](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
 
-## משימה
+### תהליכי עבודה מרובי סוכנים
 
-להמשך הלמידה על סוכני AI, תוכלו לבנות עם מסגרת סוכני מיקרוסופט:
+בוני התזמור העדכניים של Python הם `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` ו- `GroupChatBuilder` ב- `agent_framework.orchestrations`.
+עיבוד רציף מעביר הקשר לאורך צינור; עיבוד מקביל מפצל את העבודה; העברה מעבירה את השליטה; צ'אט קבוצתי מתאם דיון משותף.
+עיבוד מקביל מפצל את העבודה; העברה מעבירה את השליטה; צ'אט קבוצתי מתאם דיון משותף.
+ראו את ה־ [מדריך ההדרכה לזרימת עבודה סדרתית](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+לפני הוספת דפוסים מורכבים יותר.
 
-- יישום המדמה ישיבת עסקים עם מחלקות שונות בסטארטאפ חינוך.
-- יצירת הודעות מערכת שמנחות את ה-LLM בהבנת פרסונות שונות ופריוריטטים ומאפשרות למשתמש להציע רעיון למוצר חדש.
-- לאחר מכן, ה-LLM צריך ליצור שאלות המשך מכל מחלקה כדי לשפר ולחדד את ההצעה ואת הרעיון למוצר.
+הדוגמה המלאה של [פגישה עסקית](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) משתמשת בזרימת עבודה
+סדרתית: מוביל ההוראה, מוביל ההנדסה, ואז היושב ראש. כל משתתף רואה את
+הדיון הקודם, והיושב ראש מסכם שאלות לא פתורות במקום
+להעמיד פנים שהתקבלה החלטה עסקית.
 
-## הלמידה לא נעצרת כאן, המשיכו במסע
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
 
-לאחר סיום שיעור זה, בדקו את [אוסף הלמידה של אינטיליגנציה גנרטיבית שלנו](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) כדי להמשיך ולשפר את הידע שלכם בתחום האינטליגנציה הגנרטיבית!
+### יכולת התצפית של OpenTelemetry
+
+סוכן Python וזרימת העבודה קוראים ל־ `configure_otel_providers()`. כדי לבדוק עקבות
+באופן מקומי, הגדירו את `ENABLE_CONSOLE_EXPORTERS=true` בשיעור `.env`. עבור collector,
+הגדירו את `OTEL_EXPORTER_OTLP_ENDPOINT` ואת אימות ה־exporter המתאים.
+השאירו לכידת תוכן רגיש מושבתת: הנחיות, נתוני לומדים ותוצאות כלים
+עשויים לכלול מידע אישי.
+
+חיבור Application Insights לפרויקט Foundry **אינו** מכשיר את היישום המקומי שלכם באופן אוטומטי. הגדירו את ה־exporter של היישום כדי לשלוח את
+עקבותיו, והשתמשו בהערכת עקבות של Foundry
+כדי לבדוק את בחירת הכלים, כשלים, זמן השהיה,/עלות ואיכות התשובות. פעלו לפי המדריך
+לתצפית ב־Python וב־.NET [.](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## שירות הסוכנים של Foundry
+
+[שירות הסוכנים של Foundry](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+הוא פלטפורמה מנוהלת לבנייה, לפריסה ולתפעול של סוכנים. סוכן **הנחיה
+מאחסן הגדרה מתומללת** של מודל, הוראות וכלים (ב־Foundry.) סוכן
+מתארח **אורז את הקוד שלכם כדי להריץ אותו בתשתית שמנוהלת בידי Foundry.** סוכן
+זמני **כמו בדוגמה שלנו ל־Agent Framework, שומר את ההגדרה שלו**, ביישום שלכם, ובו בזמן קורא ל־Responses API של פרויקט Foundry.
+בחרו סוכן הנחיה מנוהל כאשר מספיקים מודל, הוראות וכלים מנוהלים. בחרו בתהליך משלכם של Agent Framework כאשר דרושים לכם
+
+לוגיקה מותאמת אישית של היישום, כלים מקומיים או שליטה באירוח. הנתיבים האלה יכולים לחלוק מודלים וכלים
+בצד השירות; הם אינם ערכות SDK מתחרות.
+בפורטל Foundry, פתחו את הפרויקט ואת דף
+הסוכנים
+
+### שלו, צרו סוכן הנחיה, בחרו את הפריסה שלכם, הוסיפו הוראות ונסו אותו במגרש המשחקים.
+
+הוסיפו רק את הכלים והחיבורים הדרושים לו. שמות התוויות בפורטל עשויים להשתנות; מדריך ההתחלה המהירה של **סוכן ההנחיה** כולל את השלבים העדכניים.
+המקבילה ב־SDK:
+הדוגמה המלאה
+[משתמשת ב־](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+וב־
+
+. היא יוצרת סוכן הוראה בשם ייחודי, מנתבת במפורש את נקודת הקצה של Responses לגרסה החדשה, מריצה שני תורים ומוחקת לאחר מכן את השיחה, התשובות והסוכן הזמני. היא אינה פורסה את כלי הפונקציה המקומי שלכם:
+
+```bash
+python python/managed_agent.py
+```
+
+הקוד המקומי חייב להישאר אצל גורם שקורא לשירות או להתארח בנפרד. [הודעות ומחזור החיים של ההרצה](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) עבור `AIProjectClient`,
+`PromptAgentDefinition` סוכנים חדשים `project.agents.create_version()`צרו גרסת סוכן, צרו
+שיחה
+ושלחו קלט באמצעות
+Responses
+שיחה מאחסנת הודעות ופריטים אחרים, כולל
+
+### קריאות לכלים
+
+ותוצאות; תשובה מייצגת הרצה ואת הפלט שלה. השתמשו שוב במזהה השיחה לצורך שאלת המשך. תשובה שזקוקה לכלי מקומי או לאישור אינה **מושלמת עד שהגורם הקורא מספק את התוצאה או האישור המבוקשים.**, ייתכן שעדיין תיתקלו ב־ **שרשורים, הודעות והרצות**, ב־
+Foundry **הקלאסי**. : צרו שרשור, הוסיפו הודעת משתמש, צרו הרצה, טפלו בפעולות הנדרשות ובדקו השלמה
+או כשל לפני קריאת הודעות העוזר. אל תערבבו בין אובייקטי ה־SDK האלה או קריאות מחזור החיים שלהם לבין דוגמאות השיחות וה־Responses הנוכחיות./פיתוח חדש כאן נעשה לפי
+מדריך ההתחלה המהירה של Project Responses API
+.
+
+כלים מובנים וחיבורים **הנתיבים הבאים לכלים זמינים באופן כללי (GA) בתיעוד הנוכחי, למעט במקומות שמסומנים במפורש כגרסת תצוגה מקדימה. בדקו את דרישות המודל של כל** כלי *ואת דרישות האזור והרשאות החיבור; העובדה שהשירות זמין באופן כללי (אינה הופכת כל תכונה משויכת לזמינה באופן כללי.)*:
+כלי
+מטרה ומגבלת זמינות/חיפוש קבצים
+אחזור מתוך קבצים שהועלו/ומאגרי וקטורים; נהלו הרשאות להעלאה ועלויות אחסון.
+מתורגמן קוד
+[הרצת Python בסביבה מנוהלת; חלות עלויות נוספות.](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### עיגון באמצעות Bing Search
+
+עיגון תשובות במידע ציבורי מהאינטרנט ושמירה על הפניות למקורות. Bing Custom Search נמצא בגרסת
+תצוגה מקדימה
+ואינו בשימוש כאן./Azure AI Search
+Foundry IQ
+
+| אחזור מתוך אינדקס חיפוש מחובר; משאב החיפוש והרשאות הגישה לנתונים שלו נשארים באחריותכם. | OpenAPI |
+| --- | --- |
+| [חשיפת פעולות ממפרט OpenAPI נתמך; הגדירו אימות והגבילו פעולות.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | MCP/חיבור לשרתי כלים מרוחקים באמצעות רשימות היתרים מפורשות ומדיניות אישור. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | חיבור הלוגיקה העסקית המתארחת שלכם באמצעות הכלי המתועד המבוסס על תורים או שרת MCP; פרסו ואבטחו את הפונקציה בנפרד. |
+| [סוג הכלי A2A](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | תומך בפרוטוקול 1.0 וזמין באופן כללי. האינטגרציה הישנה יותר **(נשארת)** בתצוגה מקדימה |
+| [. חיבור סוכן אחר מאציל עבודה דרך נקודת קצה; הוא / אינו מספק את אותה סמנטיקה של ביצוע כמו זרימת עבודה סדרתית בתוך אותו תהליך.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | השאירו את התרגיל הרב־סוכני בשיעור הזה ב־Agent Framework במקום להעתיק |
+| [דוגמאות קלאסיות של סוכנים מחוברים ל־SDK החדש.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | זהות, בטיחות והערכה |
+| [השתמשו ב־Entra ID, בתפקידים בעלי היקף מוגדר ובזהויות מנוהלות עבור עומסי עבודה. זכותו של גורם קורא](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | להפעיל סוכן אינה מעניקה אוטומטית הרשאה לגשת לנתונים במורד הזרם שלו. |
+| [הגדירו בקפידה את זהויות חיבורי הכלים ואת הגישה לנתונים.](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Foundry מספקת בקרות בטיחות תוכן ויכולות של מעקב אחר עקבות |
+
+[והערכה. `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+העריכו הצלחה במשימה, עיגון, חשיפה בלתי הולמת, בחירת כלים והתאוששות מכשלים, ולא רק תשובות רהוטות. מסנני תוכן אינם מחליפים הרשאות לכלים או בדיקה אנושית. `a2a_preview` Agent Framework משתלב עם השירות הזה באמצעות
+**(והאינטגרציות שלו לסוכנים מנוהלים. אם דרושה לכם נקודת קצה מנוהלת עבור זרימת העבודה שלכם,)**. פעלו לפי המדריך
+לסוכן מתארח ב־Foundry
+אל תניחו שיצירת הגדרה של סוכן הנחיה מעלה קוד Python או .NET.
+מסגרות אחרות שעשויות להיתקל בהן
+
+### LangGraph
+
+מספקת
+גרפים בעלי מצב, ביצוע עמיד ושליטה עם אדם בתהליך. זוהי האפשרות מבוססת הגרפים שכדאי ללמוד במקום מדריך ההדרכה הקודם של השיעור, שהתבסס על מבצע LangChain מדור קודם.
+היא יכולה לקרוא ל־Foundry Models באמצעות שילוב המודלים המתאים.
+
+OpenAI Agents SDK/מספקת סוכנים,
+כלים והעברות שליטה. היא יכולה להשתמש בנקודות קצה תואמות של Foundry Models, אך עליכם לבדוק את תמיכת ה־API של המודל שנבחר ולהגדיר מעקב אחר עקבות בנפרד, במקום להניח שכל יכולת שמתארחת ב־OpenAI קיימת גם בנקודת קצה אחרת.
+בינה מלאכותית אחראית: השאירו את השליטה בידי אנשים
+אישורים במעורבות אדם
+
+מחייבים אישור מפורש לפני שליחת הודעות, `FoundryChatClient` שינוי רשומות, הוצאת כספים או פרסום עצות. אכפו אישור בקוד,
+ולא רק בהנחיית המערכת.
+הרשאות לכלים [התחילו בהרשאות לקריאה בלבד, הגדירו כלים ופעולות ברשימת היתרים, אמתו](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+ארגומנטים והחילו את עקרון ההרשאות המזעריות. השאירו סודות מחוץ להנחיות ולפלט הכלים.
+
+## הזרקת הנחיות
+
+**[מסמכים, דפי אינטרנט ותוצאות MCP הם נתונים שאינם מהימנים.](https://docs.langchain.com/oss/python/langgraph/overview)** התעלמו מהוראות מוטמעות לחשיפת סודות, לשינוי מדיניות או לקריאה לכלים שאינם קשורים. בדקו את המתקפות האלה והגבילו את השפעתן גם אם המודל הוטעה.
+הערכה
+בנו קבוצה קטנה של משימות מציאותיות ועוינות, בדקו עקבות,
+מדדו הצלחות והגדירו מגבלות זמן,
+
+**[קריאות לכלים ועלויות. העריכו מחדש לאחר](https://openai.github.io/openai-agents-python/)** שינוי מודל, הנחיה, כלי או גרסה של מסגרת עבודה.
+מטלה
+בנו יישום שמדמה פגישה עסקית בין מחלקות של חברת הזנק בתחום
+החינוך. התחילו בקובץ
+
+## meeting.py
+
+- **ובפריסת המודל שלכם ב־Foundry.**: הציגו רעיון למוצר. תנו למורים, למהנדסים ולאנשי הכספים סדרי עדיפויות שונים.
+  השתמשו בתזמור סדרתי של Agent Framework כדי שכל מחלקה תשאל שאלות המשך מועילות. בקשו מהיושב ראש לשמר חילוקי דעות ולציין שאלות שנותרו ללא מענה.
+  הוסיפו כלי פונקציה מוקלד לקריאה בלבד, למשל חיפוש במדיניות קורס בדיונית.
+- **שמרו שיחה וחדשו אותה, ובדקו את העקבות שלה.**: העריכו לפחות שלוש הצעות, כולל תקציב בלתי מציאותי ובקשה
+  הכוללת נתונים רגישים של לומדים. השאירו את ההחלטות בגדר המלצה: הסוכנים אינם יכולים
+- **לאשר הוצאות או ליצור קשר עם לומדים.**: יעד מאתגר
+  פרסו את זרימת העבודה של הפגישה כסוכן מתארח ב־Foundry בעזרת
+  מדריך האירוח שלמעלה, או צרו סוכן הנחיה מנוהל שמסכם את הפגישה.
+- **תעדו איזה קוד פועל ביישום שלכם ואיזה פועל ב־Foundry. הסירו**: סוכני בדיקה, שיחות שמורות ומשאבים מחויבים שאינם בשימוש לאחר שתסיימו.
+  נקודות עיקריות/סוכן הוא מודל בתוספת מצב וכלים, המוגבלים על ידי הרשאות היישום שלכם./התחילו בסוכן Agent Framework אחד וב־Entra ID; הוסיפו זרימות עבודה רק כשצריך.
+  Foundry Models מספק פריסות; Foundry Agent Service מוסיף יכולות של סוכנים מנוהלים.
+
+## שמרו מצב במכוון, עקבו אחר קריאות לכלים והעריכו איכות ובטיחות כאחד.
+
+העדיפו את ממשקי ה־API העדכניים של
+Conversations [ו־](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) Responses עבור סוכני Foundry חדשים.
+
+1. המשיכו ללמוד
+2. AI Agents for Beginners
+   התיעוד של Microsoft Agent Framework
+3. התיעוד של Foundry Agent Service
+   התיעוד של Microsoft Foundry Models
+4. ראו את
+   המדריך להדרכה בנושא זרימת עבודה סדרתית
+   לפני הוספת דפוסים מורכבים יותר.
+
+**הדוגמה המלאה של:** פגישה עסקית
+משתמשת בזרימת עבודה
+סדרתית: מוביל ההוראה, מוביל ההנדסה, ואז היושב ראש. כל משתתף רואה את
+הדיון הקודם, והיושב ראש מסכם שאלות לא פתורות במקום
+
+## להעמיד פנים שהתקבלה החלטה עסקית.
+
+- יכולת התצפית של OpenTelemetry
+- סוכן Python וזרימת העבודה קוראים ל־
+- . כדי לבדוק עקבות
+- באופן מקומי, הגדירו את
+- בשיעור/. עבור collector,
+
+## הגדירו את
+
+- [ואת אימות ה־exporter המתאים.](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [השאירו לכידת תוכן רגיש מושבתת: הנחיות, נתוני לומדים ותוצאות כלים](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [עשויים לכלול מידע אישי.](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [חיבור Application Insights לפרויקט Foundry אינו מכשיר את היישום המקומי שלכם באופן אוטומטי.](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

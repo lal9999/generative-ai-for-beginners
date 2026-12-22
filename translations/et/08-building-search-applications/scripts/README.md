@@ -1,34 +1,34 @@
-# Transkriptsioonandmete ettevalmistus
+# Transkriptsiooniandmete ettevalmistamine
 
-Transkriptsioonandmete ettevalmistamise skriptid laadivad alla YouTube'i video transkriptsioonid ja valmistavad need ette kasutamiseks näidise Semantic Search with OpenAI Embeddings and Functions jaoks.
+Transkriptsiooniandmete ettevalmistamise skriptid laadivad alla YouTube’i videote transkriptsioonid ja valmistavad need ette kasutamiseks näites „Semantiline otsing OpenAI manustega ja funktsioonidega“.
 
-Transkriptsioonandmete ettevalmistamise skriptid on testitud Windows 11, macOS Ventura ja Ubuntu 22.04 (ja uuem) viimastel versioonidel.
+Transkriptsiooniandmete ettevalmistamise skripte on testitud Windows 11, macOS Ventura ja Ubuntu 22.04 uusimate versioonidega (ja uuematega).
 
-## Nõutavate Azure OpenAI Service ressursside loomine
+## Vajalike Azure OpenAI Service’i ressursside loomine
 
 > [!IMPORTANT]
-> Soovitame teil uuendada Azure CLI uusimale versioonile, et tagada ühilduvus OpenAI-ga
-> Vaadake [Dokumentatsiooni](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Ühilduvuse tagamiseks OpenAI-ga soovitame Azure CLI värskendada uusimale versioonile
+> Vaadake [dokumentatsiooni](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Looge ressursside grupp
+1. Looge ressursirühm
 
 > [!NOTE]
-> Nende juhiste puhul kasutame ressursside gruppi nimega "semantic-video-search" asukohaga East US.
-> Saate muuta ressursside grupi nime, kuid kui muudate ressursside asukohta,
-> kontrollige [mudeli saadavustabelit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Nendes juhistes kasutame Ida-USA piirkonnas asuvat ressursirühma nimega „semantic-video-search“.
+> Ressursirühma nime saate muuta, kuid ressursside asukoha muutmisel 
+> kontrollige [mudelite saadavuse tabelit](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Looge Azure OpenAI Service ressurss.
+1. Looge Azure OpenAI Service’i ressurss.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Leidke selle rakenduse kasutamiseks vajalikud endpoint ja võtmed
+1. Hankige selles rakenduses kasutamiseks lõpp-punkt ja võtmed
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Paigaldage järgmised mudelid:
-   - `text-embedding-ada-002` versioon `2` või uuem, nimega `text-embedding-ada-002`
+1. Juurutage järgmised mudelid:
+   - `text-embedding-3-small` versioon `1`, nimega `text-embedding-3-small`
    - `gpt-5-mini` nimega `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Nõutav tarkvara
+## Vajalik tarkvara
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) või uuem
+- [Python 3.12 või uuem](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); uue keskkonna jaoks soovitame Python 3.14.11.
 
 ## Keskkonnamuutujad
 
-Järgmistesse keskkonnamuutujatesse tuleb panna YouTube'i transkriptsioonandmete ettevalmistamise skriptide käivitamiseks.
+YouTube’i transkriptsiooniandmete ettevalmistamise skriptide käitamiseks on vaja järgmisi keskkonnamuutujaid.
 
 ### Windowsis
 
-Soovitame lisada muutujad enda `user` keskkonnamuutujate hulka.
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
+Soovitame lisada muutujad oma `user` keskkonnamuutujate hulka.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` jaoks [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Võite lisada keskkonnamuutujad ka oma PowerShelli profiili.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<teie Azure OpenAI Service API võti>"
-$env:AZURE_OPENAI_ENDPOINT = "<teie Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<teie Azure OpenAI Service mudeli paigaldamise nimi>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<teie Google arendaja API võti>"
-``` -->
 
 ### Linuxis ja macOS-is
 
-Soovitame lisada järgmised ekspordid oma `~/.bashrc` või `~/.zshrc` faili.
+Soovitame lisada järgmised ekspordikäsud oma `~/.bashrc` või `~/.zshrc` faili.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Nõutavate Python'i teekide paigaldamine
+## Vajalike Pythoni teekide installimine
 
-1. Paigaldage [git klient](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), kui see pole veel paigaldatud.
-1. Avage `Terminali` aken ja kloonige näidis eelistatud kausta.
+Andmete ettevalmistamise skriptid sisalduvad selles hoidlas, seega pole vaja eraldi näidishoidlat kloonida. Avage hoidla juurkaustas skriptide kaust ja looge virtuaalkeskkond.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windowsis:
 
-1. Minge kausta `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS-is ja Linuxis:
 
-1. Looge Python'i virtuaalne keskkond.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windowsis:
+## YouTube’i transkriptsiooniandmete ettevalmistamise skriptide käivitamine
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS-is ja Linuxis:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktiveerige Python'i virtuaalne keskkond.
-
-   Windowsis:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS-is ja Linuxis:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Paigaldage nõutavad teegid.
-
-   Windowsis:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS-is ja Linuxis:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Käivitage YouTube'i transkriptsioonandmete ettevalmistamise skriptid
+Käivitage oma operatsioonisüsteemile vastav käsk kaustas `08-building-search-applications/scripts` . Skriptid kasutavad YouTube Data API-t ja Azure OpenAI-d, mille kasutamisega võivad kaasneda tasud.
 
 ### Windowsis
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### macOS-is ja Linuxis
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Kolmeminutiline otsinguindeks kirjutatakse asukohta `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

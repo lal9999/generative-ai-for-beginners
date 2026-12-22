@@ -1,126 +1,146 @@
 # Kohalik seadistus 🖥️
 
-**Kasuta seda juhendit, kui eelistad kõike oma sülearvutis jooksutada.**   
-Sul on kaks võimalust: **(A) natiivne Python + virtual-env** või **(B) VS Code arenduskonteiner Dockeriga**.  
-Vali see, mis tundub lihtsam — mõlemad viivad samade õppetükkideni.
+**Kasuta seda juhendit, kui eelistad kõike oma sülearvutis käitada.**   
+Sul on kaks võimalust: **(A) kohalik Python + virtuaalkeskkond** või **(B) VS Code'i arenduskonteiner Dockeriga**.  
+Vali variant, mis tundub lihtsam — mõlemad viivad samade õppetundideni.
 
-## 1.  Eelnõuded
+## 1. Eeltingimused
 
-| Tööriist           | Versioon / Märkused                                                                  |
+| Tööriist               | Versioon / Märkused                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (saad aadressilt <https://python.org>)                                        |
-| **Git**            | Viimane (tuleb koos Xcode / Git for Windows / Linuxi pakihalduriga)                   |
-| **VS Code**        | Valikuline, kuid soovitatav <https://code.visualstudio.com>                          |
-| **Docker Desktop** | *Ainult* variandis B. Tasuta paigaldus: <https://docs.docker.com/desktop/>           |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) soovitatav; vähemalt Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) õppetundide 6–9 ja 11 TypeScripti näidete jaoks |
+| **Git**            | Uusim (on Xcode'iga kaasas / Git for Windows / Linuxi paketihaldur)                   |
+| **VS Code**        | Valikuline, kuid soovitatav <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Ainult* variandi B jaoks. Tasuta allalaadimine: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Nõuanne** – Kontrolli tööriistade olemasolu terminalis:  
+> 💡 **Nõuanne** – Kontrolli tööriistu terminalis:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Variant A – Natiivne Python (kiireim)
+TypeScripti näidete puhul kontrolli `node --version` enne sõltuvuste installimist. Käivita iga näidise kataloogis `npm ci`, `npm run build`, ja `npm start`. Jäta kaasasolev TypeScript 5 kompilaator alles: näited kasutavad `ts-node`, mis vajab kompilaatori API-t, mida TypeScript 7 ei paku.
 
-### 1. samm Klooni see repositoorium
+Python 3.14 saab Pythonilt veaparandusi ja turvavärskendusi. Python
+3.12 ja 3.13 saavad jätkuvalt turvavärskendusi, kuid neid ei soovitata uue keskkonna
+lähtepunktiks. Kontrolli [Pythoni versioonide olekut](https://devguide.python.org/versions/)
+interpretaatori valimisel.
+
+Alusta soovitatud versiooniga, selle asemel et eeldada, et uuema Pythoni väljalaske jaoks
+on olemas paketid igas õppetunnis. Eelkõige vajab õppetunnis 20 kasutatav FAISS-i teek
+järku sinu Pythoni versiooni ja operatsioonisüsteemi jaoks.
+
+## 2. Variant A – kohalik Python (kiireim)
+
+### 1. samm: klooni see repositoorium
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### 2. samm Loo ja aktiveeri virtuaalkeskkond
+### 2. samm: loo virtuaalkeskkond ja aktiveeri see
+
+Kõigepealt käivita `python --version` et kontrollida, millist interpretaatorit sinu terminal kasutab.
+Kui uuendad olemasolevat keskkonda, loo uus keskkond uuema
+Pythoni installatsiooniga, selle asemel et vana keskkonda kopeerida. Virtuaalkeskkond
+hoiab selle kursuse paketid teistest projektidest lahus.
 
 ```bash
-python -m venv .venv          # tee üks
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Käsklus tuleb nüüd alustada (.venv)—see tähendab, et oled keskkonnas sees.
+✅ Käsuviip peaks nüüd algama tekstiga (.venv)— see tähendab, et oled keskkonnas.
 
-### 3. samm Paigalda sõltuvused
+### 3. samm: installi sõltuvused
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Liigu jaotise 3 juurde, kus on [API võtmed](#3-lisa-oma-api-võtmed)
+Kui õppetunnil on oma `requirements.txt`, loo selle jaoks eraldi virtuaalkeskkond
+ja installi selle asemel see fail. Nii püsivad selle SDK versioonid koos;
+näiteks kasutab õppetund 17 eraldi kindlaks määratud Agent Frameworki komplekti.
 
-## 2. Variant B – VS Code arenduskonteiner (Docker)
+Jäta vahele ja jätka 3. jaotisest: [API-võtmed](#3-add-your-api-keys)
 
-Me seadistasime selle hoidla ja kursuse [arenduskonteineriga](https://containers.dev?WT.mc_id=academic-105485-koreyst), mis sisaldab universaalset runtime'i, mis toetab Python3, .NET, Node.js ja Java arendust. Sellega seotud seadistus määratletakse failis `devcontainer.json`, mis asub selle hoidla juurkataloogis `.devcontainer/` kaustas.
+## 2. Variant B – VS Code'i arenduskonteiner (Docker)
 
->**Miks valida see?**
->Keskkond on identselt sama nagu Codespaces; puudub sõltuvuste kõikumine.
+Seadistasime selle repositooriumi ja kursuse kasutama [arenduskonteinerit](https://containers.dev?WT.mc_id=academic-105485-koreyst) mis sisaldab universaalse tõmmise .NET-i, Node.js-i ja Java tööriistu ning valib Python 3.14.11. Seadistus asub failis `.devcontainer/devcontainer.json`. Märkmiku avamisel vali **Pythoni (GenAI kursuse)** kernel.
 
-### 0. samm Paigalda lisaressursid
+>**Miks see valida?**
+>Sama keskkond mis Codespacesis; sõltuvused ei erine.
 
-Docker Desktop – veendu, et käsk `docker --version` töötab.
-VS Code Remote – Containers laiendus (ID: ms-vscode-remote.remote-containers).
+### 0. samm: installi lisad
 
-### 1. samm Ava hoidla VS Codes
+Docker Desktop – veendu, et ```docker --version``` töötab.
+VS Code'i laiendus Remote – Containers (ID: ms-vscode-remote.remote-containers).
 
-Fail ▸ Ava Kaust…  → generative-ai-for-beginners
+### 1. samm: ava repositoorium VS Codes
 
-VS Code tuvastab .devcontainer/ kausta ja kuvab vastava teate.
+File ▸ Open Folder… → generative-ai-for-beginners
 
-### 2. samm Ava uuesti konteineris
+VS Code tuvastab .devcontaineri/ ja kuvab viiba.
 
-Klõpsa “Reopen in Container”. Docker ehitab pildi (≈ 3 minutit esimesel korral).
-Kui terminali prompt ilmub, oled konteineri sees.
+### 2. samm: ava konteiner uuesti
 
-## 2.  Variant C – Miniconda
+Klõpsa „Reopen in Container”. Esimene järk võib võtta mitu minutit, kuni Python ja kursuse paketid installitakse.
+Kui terminali viip ilmub, oled konteineris.
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kerge paigaldaja [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ja mõne paketi paigaldamiseks.
-Conda on pakihaldur, mis teeb lihtsaks erinevate Python [**virtuaalkeskkondade**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja paketihalduse seadistamise ning vahetamise. See on samuti kasulik, kui on vaja paigaldada pakette, mida ei ole `pip` kaudu saadaval.
+## 2. Variant C – Miniconda
 
-### 0. samm Paigalda Miniconda
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kerge installer, millega saab installida [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythoni ja ka mõned paketid.
+Conda ise on paketihaldur, mis teeb eri Pythoni [**virtuaalkeskkondade**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettide seadistamise ning nende vahel vahetamise lihtsaks. See on kasulik ka selliste pakettide installimiseks, mida pole saadaval `pip`.
 
-Järgi [MiniConda paigaldusjuhendit](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst).
+### 0. samm: installi Miniconda
+
+Järgi [MiniConda installimisjuhendit](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) selle seadistamiseks.
 
 ```bash
 conda --version
 ```
 
-### 1. samm Loo virtuaalkeskkond
+### 1. samm: loo virtuaalkeskkond
 
-Loo uus keskkonna fail (*environment.yml*). Kui kasutad Codespaces'i, loo see `.devcontainer` kaustas, st `.devcontainer/environment.yml`.
+Kasuta repositooriumi juurkataloogis olevat `.devcontainer/environment.yml` faili.
 
-### 2. samm Täida keskkonna fail
+### 2. samm: täida oma keskkonnafail
 
-Lisa järgmine lõik `environment.yml` faili
+Fail valib Conda `defaults`
+kanalis saadaoleva uusima Python 3.14 paigaversiooni. Conda paketid võivad saabuda hiljem kui Python.org-i väljalase; kasuta varianti A,
+kui vajad kohe täpselt Python 3.14.11 interpretaatorit.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### 3. samm Loo Conda keskkond
+### 3. samm: loo Conda keskkond
 
-Käivita alljärgnevad käsud oma käsureal/terminalis
+Käivita allolevad käsud oma käsurea/terminalis
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer alamtee kehtib ainult Codespace'i seadistuste puhul
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Vaata [Conda keskkondade juhendit](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst), kui tekib probleeme.
+Kui tekib probleeme, tutvu [Conda keskkondade juhendiga](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-## 2  Variant D – Klassikaline Jupyter / Jupyter Lab (brauseris)
+## 2. Variant D – klassikaline Jupyter / Jupyter Lab (brauseris)
 
-> **Kellele see on mõeldud?**  
-> Neile, kes armastavad klassikalist Jupyter liidest või soovivad jooksutada märkmikke ilma VS Code'ita.  
+> **Kellele see sobib?**  
+> Kõigile, kellele meeldib klassikaline Jupyteri liides või kes soovivad märkmikke käitada ilma VS Code'ita.  
 
-### 1. samm Veendu, et Jupyter on paigaldatud
+### 1. samm: veendu, et Jupyter on installitud
 
-Jupyteri lokaalseks käivitamiseks mine terminali/käsureale, liigu kursuse kataloogi ja käivita:
+Jupyteri kohalikuks käivitamiseks ava terminali/käsurida, liigu kursuse kataloogi ja käivita:
 
 ```bash
 jupyter notebook
@@ -132,24 +152,24 @@ või
 jupyterhub
 ```
 
-See käivitab Jupyteri instantsi ja selle URL kuvatakse käsurea aknas.
+See käivitab Jupyteri eksemplari ning sellele juurdepääsemise URL kuvatakse käsureaaknas.
 
-Kui valid selle URL-i, peaksid nägema kursuse sisukorda ja saad navigeerida `*.ipynb` failide juurde. Näiteks `08-building-search-applications/python/oai-solution.ipynb`.
+Kui avad URL-i, peaksid nägema kursuse ülevaadet ja saama liikuda mis tahes `*.ipynb` faili juurde. Näiteks `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Lisa oma API võtmed
+## 3. Lisa API-võtmed
 
-Oma API võtmete turvalisuse hoidmine on oluline iga rakenduse loomisel. Soovitame mitte salvestada API võtmeid otse koodi. Nende avaliku hoidla commitimine võib põhjustada turvariske ja tahtmatuid kulusid, kui neid kasutab keegi pahatahtlik.
-Järgnev on samm-sammuline juhend, kuidas luua Pythonile `.env` fail ja lisada Microsoft Foundry mudelite mandaadid:
+API-võtmete turvalisena hoidmine on mis tahes rakenduse loomisel oluline. Soovitame API-võtmeid mitte otse koodi salvestada. Nende andmete avalikku repositooriumisse üleslaadimine võib põhjustada turvaprobleeme ja isegi soovimatuid kulusid, kui pahatahtlik isik neid kasutab.
+Siin on samm-sammuline juhend, kuidas luua `.env` fail Pythoni jaoks ja lisada sinna oma Microsoft Foundry Modelsi mandaadid:
 
-> **Märkus:** GitHub Models (ja selle `GITHUB_TOKEN` muutuja) läheb pensionile 2026. aasta juuli lõpus. See juhend kasutab selle asemel [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Eelistad täielikult võrguühenduseta töötada? Vaata [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Märkus:** Selles juhendis kasutatakse [Microsoft Foundry Modelsi](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Õppetund 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) kasutab sama Pythoni miinimumversiooni ja mudeli API-võtmete asemel Microsoft Entra ID autentimist; järgi selle õppetunni kohalikku seadistusjuhendit. Eelistad töötada täielikult võrguühenduseta? Vaata [Foundry Localit](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Mine oma projekti kausta**: Ava terminal või käsureaaken ja liigu oma projekti juurkausta, kuhu soovid luua `.env` faili.
+1. **Liigu oma projekti kataloogi**: Ava terminal või käsuviip ja liigu oma projekti juurkataloogi, kuhu soovid luua `.env` faili.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Loo `.env` fail**: Kasuta oma eelistatud tekstiakent või käsurida, et luua uus `.env` fail. Käsurealt saab kasutada `touch` (Unix-põhistes süsteemides) või `echo` (Windowsis):
+2. **Loo `.env` fail**: Loo oma eelistatud tekstiredaktoriga uus fail nimega `.env`. Kui kasutad käsurida, võid kasutada käsku `touch` (Unix-põhistes süsteemides) või `echo` (Windowsis):
 
    Unix-põhised süsteemid:
 
@@ -163,61 +183,61 @@ Järgnev on samm-sammuline juhend, kuidas luua Pythonile `.env` fail ja lisada M
    echo . > .env
    ```
 
-3. **Redigeeri `.env` faili**: Ava `.env` fail tekstiarendajas (näiteks VS Code, Notepad++ või muu redaktor). Lisa järgmised read, asendades kohatäited oma Microsoft Foundry projektiga seotud lõpp-punkti ja API võtmega:
+3. **Muuda `.env` faili**: Ava `.env` fail tekstiredaktoris (nt VS Code'is, Notepad++-is või mõnes muus redaktoris). Lisa faili järgmised read ja asenda kohatäited oma Microsoft Foundry projekti lõpp-punkti ja API-võtmega:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Salvesta fail**: Salvesta tehtud muudatused ja sulge tekstiredaktor.
+4. **Salvesta fail**: Salvesta muudatused ja sulge tekstiredaktor.
 
-5. **Paigalda `python-dotenv`**: Kui sul ei ole veel paigaldatud, pead installima `python-dotenv` paketi, et laadida keskkonnamuutujad `.env` failist oma Python rakendusse. Seda saab teha `pip` abil:
+5. **Installi `python-dotenv`**: Kui sa pole seda veel teinud, pead installima `python-dotenv` paketi, et laadida keskkonnamuutujad `.env` failist oma Pythoni rakendusse. Saad selle installida käsuga `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Laadi keskkonnamuutujad oma Python skriptis**: Kasuta `python-dotenv` paketti, et laadida keskkonnamuutujad `.env` failist oma Python skripti:
+6. **Laadi keskkonnamuutujad oma Pythoni skriptis**: Kasuta oma Pythoni skriptis `python-dotenv` paketti, et laadida keskkonnamuutujad `.env` failist:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Laadi keskkonnamuutujad .env failist
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Juurdepääs Microsoft Foundry Models muutujatele
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-See ongi kõik! Sa lõid edukalt `.env` faili, lisasid sinna Microsoft Foundry mudelite mandaadid ja laadisid need oma Python rakendusse.
+Valmis! Lõid edukalt `.env` faili, lisasid sinna oma Microsoft Foundry Modelsi mandaadid ja laadisid need oma Pythoni rakendusse.
 
-🔐 Ära kunagi commiti .env faili — see on juba .gitignore's.
-Täielikud teenusepakkuja juhised on saadaval failis [`providers.md`](03-providers.md).
+🔐 Ära kunagi lisa .env-faili repositooriumisse — see on juba .gitignore'is.
+Teenusepakkuja täielikud juhised leiad failist [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
-## 4. Mis järgmiseks?
+## 4. Mis edasi?
 
-| Ma tahan…          | Liigu…                                                                   |
+| Soovin…          | Mine…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Alustada õppetundi 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Seadistada LLM teenusepakkuja | [`providers.md`](03-providers.md)                                       |
-| Kohtuda teiste õppijatega | [Liitu meie Discordiga](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Alusta 1. õppetundi      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Seadista LLM-i teenusepakkuja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Tutvu teiste õppijatega | [Liitu meie Discordi serveriga](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Probleemide lahendamine
+## 5. Tõrkeotsing
 
-| Sümptom                                 | Lahendus                                                         |
-|-----------------------------------------|-----------------------------------------------------------------|
-| `python not found`                      | Lisa Python PATH-i või ava terminal uuesti pärast paigaldust   |
-| `pip` ei suuda luua wheele (Windows)   | `pip install --upgrade pip setuptools wheel` ja proovi uuesti. |
-| `ModuleNotFoundError: dotenv`           | Käivita `pip install -r requirements.txt` (keskkond ei olnud paigaldatud).  |
-| Docker build ebaõnnestub *No space left* | Docker Desktop ▸ *Seaded* ▸ *Ressursid* → suurenda kettamahtu.  |
-| VS Code palub pidevalt taasavada        | Sul võivad olla mõlemad variandid korraga aktiivsed; vali üks (venv **või** konteiner) |
-| OpenAI 401 / 429 vead                   | Kontrolli `OPENAI_API_KEY` väärtust / päringute limiite.       |
-| Vigade ilmnemine Conda kasutamisel     | Paigalda Microsoft AI teegid käsuga `conda install -c microsoft azure-ai-ml`|
+| Probleem                                   | Lahendus                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| `python not found`                        | Lisa Python PATH-i või ava terminal pärast installimist uuesti            |
+| `pip` wheel'ide järk ebaõnnestub (Windows)       | `pip install --upgrade pip setuptools wheel` ja proovi uuesti.        |
+| `ModuleNotFoundError: dotenv`             | Käivita `pip install -r requirements.txt` (keskkonda ei installitud).   |
+| Dockeri järk ebaõnnestub *Kettal pole ruumi*        | Docker Desktop ▸ *Seaded* ▸ *Ressursid* → suurenda ketta mahtu. |
+| VS Code palub pidevalt uuesti avada         | Sul võib olla aktiivne mitu valikut; vali üks (virtuaalkeskkond **või** konteiner)|
+| OpenAI 401 / 429 vead                   | Kontrolli `OPENAI_API_KEY` väärtust / ja päringute sageduspiiranguid.             |
+| Conda ei leia soovitud Pythoni versiooni    | Kontrolli valitud kanalis saadaolevaid versioone või kasuta Python.org-i väljalaske jaoks varianti A. |
 
 ---
 

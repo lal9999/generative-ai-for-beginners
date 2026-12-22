@@ -98,6 +98,14 @@ class TestSanitizePromptInput:
     def test_normalizes_windows_line_endings(self):
         assert sanitize_prompt_input("a\r\nb") == "a\nb"
 
+    def test_strict_mode_removes_angle_brackets(self):
+        result = sanitize_prompt_input("<img src=x onerror=alert(1)>", strict=True)
+        assert result == "img src=x onerror=alert(1)"
+
+    def test_strict_mode_keeps_the_listed_punctuation(self):
+        text = "Hello, world! (ok) a-b: c; d? e=f and/or 50% #1 @me $5 & 'q' \"q\" 2*3+1"
+        assert sanitize_prompt_input(text, strict=True) == text
+
 
 class TestValidateEmail:
     def test_valid_email_lowercased(self):
@@ -112,6 +120,32 @@ class TestValidateEmail:
 
 
 class TestValidateUrl:
+    @pytest.mark.parametrize("scheme", ["https", "http"])
+    @pytest.mark.parametrize("port", ["", ":8443"])
+    @pytest.mark.parametrize("suffix", ["?q=test", "#section", "?q=test#section"])
+    def test_query_and_fragment_without_path(self, scheme, port, suffix):
+        url = f"{scheme}://example.com{port}{suffix}"
+        assert validate_url(url, require_https=scheme == "https") == url
+
+    @pytest.mark.parametrize("suffix", ["?q=test", "#section", "?q=test#section"])
+    def test_http_query_and_fragment_rejected_when_https_required(self, suffix):
+        with pytest.raises(ValueError):
+            validate_url(f"http://example.com{suffix}")
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "https://example.com?q=two words",
+            "https://example.com#two words",
+            "https://example.com:65536?q=test",
+            "https://example.com:abc#section",
+            "https://example.com:٩٩٩?q=test",
+        ],
+    )
+    def test_invalid_query_and_fragment_urls_raise(self, url):
+        with pytest.raises(ValueError):
+            validate_url(url)
+
     def test_valid_https(self):
         assert validate_url("https://example.com/path") == "https://example.com/path"
 

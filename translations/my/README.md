@@ -1,29 +1,29 @@
-![Generative AI For Beginners](../../translated_images/my/repo-thumbnailv4-fixed.11f1ce6a85d01461.webp)
+![စတင်သူများအတွက် Generative AI](../../translated_images/my/repo-thumbnailv4-fixed.11f1ce6a85d01461.webp?WT.mc_id=academic-105485-koreyst)
 
-### Generative AI အပလီကေးရှင်းတွေကို တည်ဆောက်ဖို့ လိုအပ်တဲ့ အရာအားလုံးကို သင်ကြားပေးတဲ့ ၂၁ သင်ခန်းစာ
+### Generative AI အက်ပ်များ စတင်တည်ဆောက်ရန် သိထားသင့်သမျှကို သင်ကြားပေးသော သင်ခန်းစာ ၂၁ ခု
 
-[![GitHub license](https://img.shields.io/github/license/microsoft/Generative-AI-For-Beginners.svg)](https://github.com/microsoft/Generative-AI-For-Beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![GitHub လိုင်စင်](https://img.shields.io/github/license/microsoft/Generative-AI-For-Beginners.svg)](https://github.com/microsoft/Generative-AI-For-Beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
+[![GitHub ပံ့ပိုးသူများ](https://img.shields.io/github/contributors/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
+[![GitHub ပြဿနာများ](https://img.shields.io/github/issues/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/issues/?WT.mc_id=academic-105485-koreyst)
+[![GitHub pull request များ](https://img.shields.io/github/issues-pr/microsoft/Generative-AI-For-Beginners.svg)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![PR များကို ကြိုဆိုပါသည်](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/watchers/?WT.mc_id=academic-105485-koreyst)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
+[![GitHub စောင့်ကြည့်သူများ](https://img.shields.io/github/watchers/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Watch)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![GitHub fork များ](https://img.shields.io/github/forks/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/Generative-AI-For-Beginners/network/?WT.mc_id=academic-105485-koreyst)
+[![GitHub ကြယ်ပွင့်များ](https://img.shields.io/github/stars/microsoft/Generative-AI-For-Beginners.svg?style=social&label=Star)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-### 🌐 ဘာသာစကားစိတ်ကြိုက်ထောက်ခံမှု
+### 🌐 ဘာသာစကားများစွာ ပံ့ပိုးမှု
 
-#### GitHub Action ဖြင့်ထောက်ခံပြီး (အလိုအလျောက် နှင့် အမြဲနောက်ဆုံးအချက်အလတ်)
+#### ဘာသာပြန်များကို ထိန်းသိမ်းပေးသည်မှာ [Co-op Translator](https://github.com/Azure/co-op-translator?WT.mc_id=academic-105485-koreyst)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabic](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarian](../bg/README.md) | [Burmese (Myanmar)](./README.md) | [Chinese (Simplified)](../zh-CN/README.md) | [Chinese (Traditional, Hong Kong)](../zh-HK/README.md) | [Chinese (Traditional, Macau)](../zh-MO/README.md) | [Chinese (Traditional, Taiwan)](../zh-TW/README.md) | [Croatian](../hr/README.md) | [Czech](../cs/README.md) | [Danish](../da/README.md) | [Dutch](../nl/README.md) | [Estonian](../et/README.md) | [Finnish](../fi/README.md) | [French](../fr/README.md) | [German](../de/README.md) | [Greek](../el/README.md) | [Hebrew](../he/README.md) | [Hindi](../hi/README.md) | [Hungarian](../hu/README.md) | [Indonesian](../id/README.md) | [Italian](../it/README.md) | [Japanese](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korean](../ko/README.md) | [Lithuanian](../lt/README.md) | [Malay](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norwegian](../no/README.md) | [Persian (Farsi)](../fa/README.md) | [Polish](../pl/README.md) | [Portuguese (Brazil)](../pt-BR/README.md) | [Portuguese (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Romanian](../ro/README.md) | [Russian](../ru/README.md) | [Serbian (Cyrillic)](../sr/README.md) | [Slovak](../sk/README.md) | [Slovenian](../sl/README.md) | [Spanish](../es/README.md) | [Swahili](../sw/README.md) | [Swedish](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkish](../tr/README.md) | [Ukrainian](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamese](../vi/README.md)
+[အာရဗီ](../ar/README.md) | [ဘင်္ဂါလီ](../bn/README.md) | [ဘူလ်ဂေးရီးယား](../bg/README.md) | [မြန်မာ (မြန်မာ)](./README.md) | [တရုတ် (ရိုးရှင်းမူ)](../zh-CN/README.md) | [တရုတ် (ရိုးရာမူ၊ ဟောင်ကောင်)](../zh-HK/README.md) | [တရုတ် (ရိုးရာမူ၊ မကာအို)](../zh-MO/README.md) | [တရုတ် (ရိုးရာမူ၊ ထိုင်ဝမ်)](../zh-TW/README.md) | [ခရိုအေးရှား](../hr/README.md) | [ချက်](../cs/README.md) | [ဒိန်းမတ်](../da/README.md) | [ဒတ်ချ်](../nl/README.md) | [အက်စ်တိုနီးယား](../et/README.md) | [ဖင်လန်](../fi/README.md) | [ပြင်သစ်](../fr/README.md) | [ဂျာမန်](../de/README.md) | [ဂရိ](../el/README.md) | [ဟီဘရူး](../he/README.md) | [ဟိန္ဒီ](../hi/README.md) | [ဟန်ဂေရီ](../hu/README.md) | [အင်ဒိုနီးရှား](../id/README.md) | [အီတလီ](../it/README.md) | [ဂျပန်](../ja/README.md) | [ကန်နာဒါ](../kn/README.md) | [ခမာ](../km/README.md) | [ကိုရီးယား](../ko/README.md) | [လစ်သူယေးနီးယား](../lt/README.md) | [မလေး](../ms/README.md) | [မလေးယားလမ်](../ml/README.md) | [မာရသီ](../mr/README.md) | [နီပေါ](../ne/README.md) | [နိုင်ဂျီးရီးယား ပစ်ဂျင်](../pcm/README.md) | [နော်ဝေ](../no/README.md) | [ပါရှန် (ဖာစီ)](../fa/README.md) | [ပိုလန်](../pl/README.md) | [ပေါ်တူဂီ (ဘရာဇီး)](../pt-BR/README.md) | [ပေါ်တူဂီ (ပေါ်တူဂီ)](../pt-PT/README.md) | [ပန်ဂျာပီ (ဂူမူခီ)](../pa/README.md) | [ရိုမေးနီးယား](../ro/README.md) | [ရုရှား](../ru/README.md) | [ဆားဘီးယား (စီရိလစ်)](../sr/README.md) | [စလိုဗက်](../sk/README.md) | [စလိုဗေးနီးယား](../sl/README.md) | [စပိန်](../es/README.md) | [ဆွာဟီလီ](../sw/README.md) | [ဆွီဒင်](../sv/README.md) | [တဂါလော့ (ဖိလစ်ပိုင်)](../tl/README.md) | [တမီလ်](../ta/README.md) | [တီလူဂူ](../te/README.md) | [ထိုင်း](../th/README.md) | [တူရကီ](../tr/README.md) | [ယူကရိန်း](../uk/README.md) | [အူရဒူ](../ur/README.md) | [ဗီယက်နမ်](../vi/README.md)
 
-> **ဒိုင်းလုဒ်ဆွဲချင်ရင် ပိုက်နာလဲလို့ သဘောကျရင်?**
+> **ဒေသတွင်းသို့ Clone လုပ်လိုပါသလား?**
 >
-> ဒီ repository မှာ ဘာသာစကား ၅၀ ကျော်ပါဝင်တာကြောင့် ဒေါင်းလုဒ်အရွယ်အစား များပါတယ်။ ဘာသာပြန်များမပါဘဲ ဒေါင်းလုဒ် ဆွဲချင်ရင် sparse checkout ကို သုံးပါ။
+> ဤ repository တွင် ဘာသာပြန်ဘာသာစကား ၅၀ ကျော်ပါဝင်သောကြောင့် ဒေါင်းလုဒ်အရွယ်အစား သိသိသာသာ ကြီးမားပါသည်။ ဘာသာပြန်ဖိုင်များမပါဘဲ clone လုပ်ရန် sparse checkout ကို အသုံးပြုပါ-
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -39,149 +39,150 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> ဒါနဲ့ သင့်အား သင်တန်းကို အမြန်ဆုံးပြီးမြောက်နိုင်ဖို့ လိုအပ်တဲ့ အရာအားလုံးရရှိပါလိမ့်မယ်။
+> ဤနည်းဖြင့် ဒေါင်းလုဒ်အချိန် ပိုမိုမြန်ဆန်စွာဖြင့် သင်တန်းပြီးမြောက်ရန် လိုအပ်သမျှကို ရရှိပါမည်။
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-# Generative AI for Beginners (ဗားရှင်း ၃) - သင်ခန်းစာတစ်ခု
+# စတင်သူများအတွက် Generative AI (ဗားရှင်း 3) - သင်တန်း
 
-Microsoft Cloud Advocates မှ တင်ဆက်တဲ့ ၂၁ သင်ခန်းစာပါရှိတဲ့ ကျယ်ပြန့်စွာ သင်ကြားပေးတဲ့ Generative AI အပလီကေးရှင်းတွေ တည်ဆောက်ခြင်း အခြေခံများကို သင်ယူပါ။
+Microsoft Cloud Advocates ၏ သင်ခန်းစာ ၂၁ ခုပါဝင်သော ပြည့်စုံသည့် သင်တန်းဖြင့် Generative AI အက်ပ်များ တည်ဆောက်ခြင်း၏ အခြေခံများကို လေ့လာပါ။
 
-## 🌱 စတင်သင်ယူခြင်း
+## 🌱 စတင်ရန်
 
-ဒီသင်တန်းမှာ သင်ခန်းစာ ၂၁ ခု ပါဝင်ပါတယ်။ ကိုယ့်လိုချင်သမျှ သင်ခန်းစာကနေ စတင်လေ့လာနိုင်ပါတယ်။
+ဤသင်တန်းတွင် သင်ခန်းစာ ၂၁ ခု ပါဝင်သည်။ သင်ခန်းစာတိုင်းတွင် သီးခြားခေါင်းစဉ်တစ်ခုစီကို လေ့လာရသောကြောင့် နှစ်သက်ရာနေရာမှ စတင်နိုင်ပါသည်!
 
-သင်ခန်းစာများကို "သင်ယူ" သင်ခန်းစာများနဲ့ Generative AI အယူအဆကို ရှင်းပြသည့် သင်ခန်းစာများ၊ သဘောထားနဲ့ ပိုပြီး code အကြောင်းအရာပါသော "တည်ဆောက်" သင်ခန်းစာများအဖြစ် တိုက်ရိုက် ပေးထားပြီး **Python** နှင့် **TypeScript** ဘာသာနှစ်မျိုးဖြင့် သင်ကြားပေးသည်။
+သင်ခန်းစာများကို Generative AI အယူအဆကို ရှင်းပြသည့် "လေ့လာရန်" သင်ခန်းစာများ သို့မဟုတ် အယူအဆတစ်ခုကို ကုဒ်ဥပမာများဖြင့် ရှင်းပြသည့် "တည်ဆောက်ရန်" သင်ခန်းစာများအဖြစ် ခွဲထားသည် **Python** နှင့် **TypeScript** သင့်လျော်သည့်နေရာများတွင်။ သင်ခန်းစာ ၁၇ တွင် **Python** နှင့် **.NET** အေးဂျင့် ဥပမာများ ပါဝင်သည်။
 
-.NET Developer များအတွက် [Generative AI for Beginners (.NET Edition)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ပါ။
+.NET Developer များအတွက် [စတင်သူများအတွက် Generative AI (.NET ထုတ်ဝေမှု)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)!
 
-သင်ခန်းစာတစ်ခုစီမှာ "ဆက်လက်သင်ယူရန်" အပိုင်းတစ်ခုပါရှိပြီး ထိုနေရာတွင် နောက်ထပ်သင်ယူရန် ကိရိယာများ ပါဝင်သည်။
+သင်ခန်းစာတိုင်းတွင် ထပ်မံလေ့လာရန် ကိရိယာများပါဝင်သော "ဆက်လက်လေ့လာရန်" အပိုင်းလည်း ပါရှိသည်။
 
-## လိုအပ်ချက်များ
-### ဒီသင်တန်းရဲ့ code များကို ပြေးဆွဲဖို့ အောက်ပါ များအနက် လုပ်နိုင်ပါတယ်
+## သင်လိုအပ်သောအရာများ
+### ဤသင်တန်း၏ ကုဒ်ကို အသုံးပြုရန် အောက်ပါတို့ထဲမှ တစ်ခုကို အသုံးပြုနိုင်ပါသည်- 
  - [Azure OpenAI Service](https://aka.ms/genai-beginners/azure-open-ai?WT.mc_id=academic-105485-koreyst) - **သင်ခန်းစာများ:** "aoai-assignment"
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) - **သင်ခန်းစာများ:** "githubmodels" (GitHub Models ကို ၂၀၂၆ ခုနှစ် ဇူလိုင်လကုန်တွင် ရပ်ဆိုင်းမည် - Microsoft Foundry Models ကို စတင်သုံးပါ)
+ - [Microsoft Foundry မော်ဒယ်များ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) - အဟောင်း `githubmodels` ဖိုင်အမည် ရှေ့ဆက်စာသားကို အသုံးပြုထားသော နမူနာများ ပါဝင်သည်
  - [OpenAI API](https://aka.ms/genai-beginners/open-ai?WT.mc_id=academic-105485-koreyst) - **သင်ခန်းစာများ:** "oai-assignment" 
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) - မိမိစက်ပေါ်မှာ အပြည်ပြည်ဆိုင်ရာ အင်တာနက်မလိုဘဲ လုံးဝ offline ဖြစ်စေသော မော်ဒယ်များအသုံးပြုနိုင်သည်။
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) - Cloud စာရင်းသွင်းမှု မလိုဘဲ သင့်စက်ပေါ်တွင် မော်ဒယ်များကို အော့ဖ်လိုင်း အပြည့်အဝ လုပ်ဆောင်ပါ
    
-- Python သို့မဟုတ် TypeScript အခြေခံ နားလည်မှု ရှိခြင်းက အထောက်အကူဖြစ်သည် - \*အခြေခံစတင်သူများအတွက် [Python](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) နှင့် [TypeScript](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) သင်တန်းများပါရှိသည်။
-- အပြည့်အစုံနားလည်မှုအတွက် GitHub အကောင့်တစ်ခုထားပြီး [repo အားလုံးကို fork လုပ်ပါ](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst)
+- Python သို့မဟုတ် TypeScript အခြေခံဗဟုသုတရှိခြင်းက အထောက်အကူဖြစ်ပါသည် - \*လုံးဝအစပြုသူများအတွက် ဤသင်တန်းများကို ကြည့်ရှုပါ [Python](https://aka.ms/genai-beginners/python?WT.mc_id=academic-105485-koreyst) နှင့် [TypeScript](https://aka.ms/genai-beginners/typescript?WT.mc_id=academic-105485-koreyst) သင်တန်းများ
+- GitHub အကောင့်တစ်ခုကို အသုံးပြုပြီး [ဤ repository တစ်ခုလုံးကို fork လုပ်ပါ](https://aka.ms/genai-beginners/github?WT.mc_id=academic-105485-koreyst) သင့်ကိုယ်ပိုင် GitHub အကောင့်သို့
 
-ကျွန်ုပ်တို့က သင့်ရဲ့ ဖွံ့ဖြိုးတိုးတက်မှု ပတ်ဝန်းကျင် စတင်ဖို့ အကူအညီပေးရန် **[Course Setup](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** သင်ခန်းစာ တစ်ခု ဖန်တီးထားပါတယ်။
+ကျွန်ုပ်တို့သည် **[သင်တန်း စတင်သတ်မှတ်ခြင်း](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)** သင်၏ ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို စတင်သတ်မှတ်ရာတွင် ကူညီရန် သင်ခန်းစာတစ်ခု ဖန်တီးထားပါသည်။
 
-နောက်တစ်ကြိမ် မခက်ခဲစေဖို့ [repo ကို (🌟) စသည့်နှိပ်ကာ star လုပ်ပါ](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst)။
+သင်တန်းတွင် အကြံပြုထားသည်မှာ **Python 3.14.11**, နှင့် **Python 3.12** ကို အနည်းဆုံး ဗားရှင်းအဖြစ် အသုံးပြုရန်ဖြစ်သည်။ [သင်ခန်းစာ ၁၇](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) တွင် ၎င်း၏ကိုယ်ပိုင် လိုအပ်ချက်များ၊ Microsoft Foundry ပရောဂျက်တစ်ခုနှင့် Microsoft Entra ID ဖြင့် ဝင်ရောက်ခြင်းလည်း လိုအပ်သည်။ အစားထိုးအသုံးပြုနိုင်သည်မှာ **.NET 8 SDK သို့မဟုတ် နောက်ပိုင်းဗားရှင်း**. ပင်မစတင်သတ်မှတ်မှုတစ်ခုတည်းကိုသာ မလိုက်နာဘဲ သင်ခန်းစာတွင် သီးခြားဖော်ပြထားသော လိုအပ်ချက်နှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ လမ်းညွှန်ချက်များကို လိုက်နာပါ။
 
-## 🧠 ပြင်ဆင်ပြီး ပို့ရန် အသင့်ဖြစ်ပြီလား?
+မမေ့ပါနှင့် [ကြယ်ပွင့်ပေးရန် (🌟) ဤ repository ကို](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) နောက်မှ အလွယ်တကူ ပြန်ရှာနိုင်ရန်။
 
-ပိုမိုတိုးတက်သော code နမူနာများကို လိုချင်ရင်၊ ကျွန်ုပ်တို့ရဲ့ [Generative AI Code Samples စုစည်းမှု](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) ကို **Python** နှင့် **TypeScript** ဘာသာနှစ်မျိုးဖြင့် ကြည့်ပါ။
+## 🧠 ဖြန့်ချိရန် အဆင်သင့်ဖြစ်ပြီလား။
 
-## 🗣️ အခြားသင်ကြားနေသူများနှင့် တွေ့ဆုံချင်လား၊ ထောက်ခံမှုလိုအပ်လား
+ပိုမိုအဆင့်မြင့်သော ကုဒ်နမူနာများကို ရှာဖွေနေပါက ကျွန်ုပ်တို့၏ [Generative AI ကုဒ်နမူနာများ စုစည်းမှု](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst) ကို **Python** နှင့် **TypeScript**.
 
-ဒီသင်တန်းကို လေ့လာနေသူများ နဲ့ ဆက်သွယ်ရန် နှင့် သင်ကြားမှု ထောက်ခံမှုရရန် [Microsoft Foundry Discord server တရားဝင်](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) ကို ဝင်ရောက်ပါ။
+## 🗣️ အခြားသင်ယူသူများနှင့် တွေ့ဆုံပြီး အကူအညီရယူပါ
 
-မေးခွန်းများ မေးခွန်းမေးရန် သို့မဟုတ် ထုတ်ကုန် တုံ့ပြန်ချက် မျှဝေရန် [Microsoft Foundry Developer Forum](https://aka.ms/azureaifoundry/forum) မှာ Github တွင် ပါဝင်ပါ။
+ကျွန်ုပ်တို့၏ [တရားဝင် Microsoft Foundry Discord ဆာဗာ](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) သို့ ဝင်ရောက်ပြီး ဤသင်တန်းကို တက်ရောက်နေသော အခြားသင်ယူသူများနှင့် တွေ့ဆုံ၊ ဆက်သွယ်ကာ အကူအညီရယူပါ။
 
-## 🚀 စတင်တည်ထောင်နေပါသလား?
+မေးခွန်းများမေးရန် သို့မဟုတ် ထုတ်ကုန်အပေါ် အကြံပြုချက်မျှဝေရန် ကျွန်ုပ်တို့၏ [Microsoft Foundry Developer Forum](https://aka.ms/azureaifoundry/forum?WT.mc_id=academic-105485-koreyst) ကို Github တွင် ဝင်ရောက်ကြည့်ရှုပါ။
 
-တနေ့မှာ Azure credit ဖြင့် စတင်တည်ဆောက်နည်းကို သိရှိရန် [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ပါ။
+## 🚀 စတတ်အပ်တစ်ခု တည်ဆောက်နေပါသလား။
 
-## 🙏 ကူညီချင်လား?
+ဝင်ရောက်ကြည့်ရှုပါ [Microsoft for Startups](https://www.microsoft.com/startups?WT.mc_id=academic-105485-koreyst) Azure ခရက်ဒစ်များဖြင့် ယနေ့ပင် စတင်တည်ဆောက်ရန် နည်းလမ်းကို သိရှိနိုင်ပါသည်။
 
-အကြံပြုချက်ရှိပါသလား သို့မဟုတ် စာလုံးပေါင်း အမှား သို့မဟုတ် code အမှားတွေတွေ့တယ်ဆိုရင်? [မွေးခွန်းထုတ်ပါ](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) သို့မဟုတ် [pull request တစ်ခု ဖန်တီးပါ](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+## 🙏 ကူညီလိုပါသလား။
 
-## 📂 သင်ခန်းစာ တစ်ခုစီ အတွင်း ပါဝင်သောအရာများ:
+အကြံပြုချက်များရှိပါသလား၊ သို့မဟုတ် စာလုံးပေါင်း၊ ကုဒ်အမှားများကို တွေ့ရှိပါသလား။ [ပြဿနာတစ်ခု တင်ပြပါ](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst) သို့မဟုတ် [pull request တစ်ခု ဖန်တီးပါ](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
-- အခန်းအကြောင်း အတိုချုံး ဗီဒီယိုမိတ်ဆက်
-- README တွင် ရေးသားထားသော သင်ခန်းစာ
-- Azure OpenAI နှင့် OpenAI API များထောက်ပံ့သော Python နဲ့ TypeScript code နမူနာများ
-- သင်ကြားမှု ဆက်လက်လုပ်ဆောင်ရန် အပိုအရင်းအမြစ်များ လင့်ခ်တင်ပေးခြင်း
+## 📂 သင်ခန်းစာတိုင်းတွင် ပါဝင်သည်များ-
+
+- ခေါင်းစဉ်အကြောင်း မိတ်ဆက်ပေးသည့် ဗီဒီယိုအတို
+- README တွင် ဖော်ပြထားသော စာဖြင့်ရေးသားထားသည့် သင်ခန်းစာ
+- သင့်လျော်သည့်နေရာများတွင် ကုဒ်နမူနာများ- သင်ခန်းစာ၏ မော်ဒယ်ပံ့ပိုးသူကို အသုံးပြုထားသော Python နှင့် TypeScript သို့မဟုတ် သင်ခန်းစာ ၁၇ အတွက် Python နှင့် .NET
+- ဆက်လက်လေ့လာရန် အပိုအရင်းအမြစ်များသို့ လင့်ခ်များ
 
 ## 🗃️ သင်ခန်းစာများ
 
-| #   | **သင်ခန်းစာ လင့်ခ်**                                                                                                                              | **ဖော်ပြချက်**                                                                                 | **ဗီဒီယို**                                                                   | **အပို သင်ယူမှု**                                                             |
+| #   | **သင်ခန်းစာလင့်ခ်**                                                                                                                              | **ဖော်ပြချက်**                                                                                 | **ဗီဒီယို**                                                                   | **ထပ်မံလေ့လာရန်**                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| 00  | [Course Setup](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **သင်ယူရန်:** သင့် ဖွံ့ဖြိုးတိုးတက်ရေး ပတ်ဝန်းကျင်ကို သတ်မှတ်နည်း                                    | ဗီဒီယို အတော့မရှိသေးပါ                                                             | [ပိုမို သင်ယူရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 01  | [Generative AI နှင့် LLMs အကြောင်း အကျဉ်း](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **သင်ယူရန်:** Generative AI ဆိုတာ ဘာလဲ၊ LLMs (အကြီးစားဘာသာစကား မော်ဒယ်) များ ဘယ်လို အလုပ်လုပ်သည်။   | [ဗီဒီယို](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမို သင်ယူရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 02  | [LLM များ မတူညီမှုများ ရှာဖွေရေး နှင့် နှိုင်းယှဉ်ခြင်း](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **သင်ယူရန်:** သင့်အသုံးပြုရန် သင့်တော်သော မော်ဒယ်ကို ဘယ်လို ရွေးချယ်ရမလဲ။                            | [ဗီဒီယို](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမို သင်ယူရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 03  | [အသုံးပြုသူအတွက် ထုတ်လုပ် AI ကို တာဝန်ရှိစွာ အသုံးပြုခြင်း](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **သင်ယူပါ:** ထုတ်လုပ် AI အသုံးပြုလ်ိမိတ်များကို တာဝန်ရှိစွာ တည်ဆောက်နည်း                                  | [ဗီဒီယို](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 04  | [Prompt Engineering အခြေခံတွေကို နားလည်ခြင်း](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **သင်ယူပါ:** Prompt Engineering ကို လက်တွေ့ကျစွာ လေ့လာနည်းများ                                           | [ဗီဒီယို](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 05  | [တိုးတက်သော Prompts များ ဖန်တီးခြင်း](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **သင်ယူပါ:** Prompt များကို ပိုမိုကောင်းမွန်စေသော engineering နည်းလမ်းများ အသုံးပြုနည်း။ | [ဗီဒီယို](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 06  | [စာသား ထုတ်လုပ်ရေး အသုံးပြုလ်ိမိတ် များ တည်ဆောက်ခြင်း](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **တည်ဆောက်ပါ:** Azure OpenAI / OpenAI API ကို အသုံးပြု၍ စာသား ထုတ်လုပ်ရေး app တည်ဆောက်ခြင်း                                | [ဗီဒီယို](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 07  | [Chat တည်ဆောက်မှု အက်ပ်များ ဖန်တီးခြင်း](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **တည်ဆောက်ပါ:** Chat အက်ပ်များကို ထိရောက်စွာ တည်ဆောက်ခြင်းနှင့် ပေါင်းစည်းနည်းများ।               | [ဗီဒီယို](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 08  | [ရှာဖွေရေး အက်ပ်များနှင့် Vector ဒေတာဘေ့စ်များ တည်ဆောက်ခြင်း](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **တည်ဆောက်ပါ:** Embeddings ကို အသုံးပြု၍ ဒေတာရှာဖွေရေး အက်ပ်တစ်ခု ဖန်တီးခြင်း။                        | [ဗီဒီယို](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 09  | [ပုံဖန်တီးရေး အက်ပ်များ တည်ဆောက်ခြင်း](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **တည်ဆောက်ပါ:** ပုံဖန်တီးရေး အက်ပ်တစ်ခု                                                       | [ဗီဒီယို](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 10  | [Low Code AI Applications များ တည်ဆောက်ခြင်း](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **တည်ဆောက်ပါ:** Low Code tools များကို အသုံးပြု၍ ထုတ်လုပ် AI လျှောက်လွှာတစ်ခု                                     | [ဗီဒီယို](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 11  | [Function Calling ဖြင့် ပြင်ပ လျှောက်လွှာများ ပေါင်းစပ်ခြင်း](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **တည်ဆောက်ပါ:** Function calling ဆိုတာဘာလဲ၊ AI လျှောက်လွှာများတွင် အသုံးပြုမှုများ                          | [ဗီဒီယို](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 12  | [AI Applications များအတွက် UX ဒီဇိုင်းဆွဲခြင်း](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **သင်ယူပါ:** ထုတ်လုပ် AI Applications ဖန်တီးစဉ် UX ဒီဇိုင်း သဘောထားများကို ဘယ်လိုအသုံးပြုမလဲ         | [ဗီဒီယို](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 13  | [သင့်ထုတ်လုပ် AI Applications များကို လုံခြုံစေရန်](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **သင်ယူပါ:** AI စနစ်များကို ဖြစ်ပေါ်နိုင်သော အန္တရာယ်များနှင့် လုံခြုံရေးနည်းလမ်းများ             | [ဗီဒီယို](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 14  | [ထုတ်လုပ် AI Application ၏ ဘဝဘောင်နဲ့ ပတ်သက်သော လုပ်ငန်းစဉ်များ](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **သင်ယူပါ:** LLM ဘဝဘောင်နှင့် LLMOps ကို စီမံခန့်ခွဲရန် ကိရိယာများနှင့် မီထရစ်များ                         | [ဗီဒီယို](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 15  | [Retrieval Augmented Generation (RAG) နှင့် Vector ဒေတာဘေ့စ်များ](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **တည်ဆောက်ပါ:** RAG Framework ကို အသုံးပြု၍ Vector ဒေတာဘေ့စ်မှ embeddings များ ရယူသည့် အက်ပ်    | [ဗီဒီယို](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 16  | [အဖွင့်မူရင်း မော်ဒယ်များနှင့် Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **တည်ဆောက်ပါ:** Hugging Face တွင် ရရှိနိုင်သည့် အဖွင့်မူရင်း မော်ဒယ်များကို အသုံးပြုပြီး အက်ပ် ဖန်တီးခြင်း                    | [ဗီဒီယို](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 17  | [AI Agents များ](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                                       | **တည်ဆောက်ပါ:** AI Agent Framework ကို အသုံးပြု၍ အက်ပ်တစ်ခု ဖန်တီးခြင်း                                           | [ဗီဒီယို](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 18  | [LLMs ထိန်းသိမ်း ပြင်ဆင်ခြင်း](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **သင်ယူပါ:** လုပ်ငန်းစဉ်၊ အကြောင်းအရာနှင့် LLMs ကို ဘယ်လို ထိန်းသိမ်း ပြင်ဆင်ကြမလဲ                                            | [ဗီဒီယို](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 19  | [SLMs ဖြင့် တည်ဆောက်ခြင်း](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **သင်ယူပါ:** Small Language Models ဖြင့် တည်ဆောက်ခြင်း၏ အကျိုးကျေးဇူးများ                                            | ဗီဒီယို မကြာခင်ထွက်မည် | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 20  | [Mistral မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **သင်ယူပါ:** Mistral မော်ဒယ်များ မိသားစု၏ အင်္ဂါရပ်များနှင့် ကွာခြားချက်များ                                           | ဗီဒီယို မကြာခင်ထွက်မည် | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
-| 21  | [Meta မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **သင်ယူပါ:** Meta မော်ဒယ်များ မိသားစု၏ အင်္ဂါရပ်များနှင့် ကွာခြားချက်များ                                           | ဗီဒီယို မကြာခင်ထွက်မည် | [နောက်ထပ်သိရှိရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 00  | [သင်တန်း စတင်သတ်မှတ်ခြင်း](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)                                                                 | **လေ့လာရန်:** ဖွံ့ဖြိုးရေးပတ်ဝန်းကျင်ကို စတင်သတ်မှတ်နည်း                                            | ဗီဒီယို မကြာမီလာမည်                                                                 | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 01  | [Generative AI နှင့် LLM များအကြောင်း မိတ်ဆက်](./01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)                              | **လေ့လာရန်:** Generative AI ဆိုသည်မှာ အဘယ်နည်း၊ Large Language Model များ (LLM များ) မည်သို့အလုပ်လုပ်သည်ကို နားလည်ခြင်း။       | [ဗီဒီယို](https://aka.ms/gen-ai-lesson-1-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 02  | [မတူညီသော LLM များကို စူးစမ်းလေ့လာပြီး နှိုင်းယှဉ်ခြင်း](./02-exploring-and-comparing-different-llms/README.md?WT.mc_id=academic-105485-koreyst)             | **လေ့လာရန်:** သင့်အသုံးပြုမှုအတွက် သင့်လျော်သော မော်ဒယ်ကို ရွေးချယ်နည်း                                      | [ဗီဒီယို](https://aka.ms/gen-ai-lesson2-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 03  | [Generative AI ကို တာဝန်ယူမှုရှိစွာ အသုံးပြုခြင်း](./03-using-generative-ai-responsibly/README.md?WT.mc_id=academic-105485-koreyst)                           | **လေ့လာရန်:** Generative AI အက်ပ်များကို တာဝန်ယူမှုရှိစွာ တည်ဆောက်နည်း                                  | [ဗီဒီယို](https://aka.ms/gen-ai-lesson3-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 04  | [Prompt Engineering ၏ အခြေခံများကို နားလည်ခြင်း](./04-prompt-engineering-fundamentals/README.md?WT.mc_id=academic-105485-koreyst)             | **လေ့လာရန်:** Prompt Engineering အတွက် လက်တွေ့အသုံးချ အကောင်းဆုံးနည်းလမ်းများ                                           | [ဗီဒီယို](https://aka.ms/gen-ai-lesson4-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 05  | [အဆင့်မြင့် Prompt များ ဖန်တီးခြင်း](./05-advanced-prompts/README.md?WT.mc_id=academic-105485-koreyst)                                                | **လေ့လာရန်:** သင့် prompt များ၏ ရလဒ်ကို ပိုမိုကောင်းမွန်စေသော prompt engineering နည်းစနစ်များကို အသုံးချနည်း။ | [ဗီဒီယို](https://aka.ms/gen-ai-lesson5-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 06  | [စာသားထုတ်လုပ်သည့် အက်ပ်များ တည်ဆောက်ခြင်း](./06-text-generation-apps/README.md?WT.mc_id=academic-105485-koreyst)                                | **တည်ဆောက်ရန်:** Azure OpenAI ကို အသုံးပြုသည့် စာသားထုတ်လုပ်ရေးအက်ပ် / OpenAI API                                | [ဗီဒီယို](https://aka.ms/gen-ai-lesson6-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 07  | [ချက်တင်အက်ပ်များ တည်ဆောက်ခြင်း](./07-building-chat-applications/README.md?WT.mc_id=academic-105485-koreyst)                                     | **တည်ဆောက်ရန်:** ချက်တင်အက်ပ်များကို ထိရောက်စွာ တည်ဆောက်ပြီး ပေါင်းစည်းရန် နည်းစနစ်များ။               | [ဗီဒီယို](https://aka.ms/gen-ai-lessons7-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 08  | [ရှာဖွေရေးအက်ပ်များနှင့် Vector ဒေတာဘေ့စ်များ တည်ဆောက်ခြင်း](./08-building-search-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **တည်ဆောက်ရန်:** ဒေတာများကို ရှာဖွေရန် Embeddings ကို အသုံးပြုသော ရှာဖွေရေးအက်ပ်။                        | [ဗီဒီယို](https://aka.ms/gen-ai-lesson8-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 09  | [ပုံထုတ်လုပ်သည့် အက်ပ်များ တည်ဆောက်ခြင်း](./09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)                        | **တည်ဆောက်ရန်:** ပုံထုတ်လုပ်ရေးအက်ပ်                                                       | [ဗီဒီယို](https://aka.ms/gen-ai-lesson9-gh?WT.mc_id=academic-105485-koreyst)  | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 10  | [Low Code AI အက်ပ်များ တည်ဆောက်ခြင်း](./10-building-low-code-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                       | **တည်ဆောက်ရန်:** Low Code ကိရိယာများကို အသုံးပြုသော Generative AI အက်ပ်                                     | [ဗီဒီယို](https://aka.ms/gen-ai-lesson10-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 11  | [Function Calling ဖြင့် ပြင်ပအက်ပ်များကို ပေါင်းစည်းခြင်း](./11-integrating-with-function-calling/README.md?WT.mc_id=academic-105485-koreyst) | **တည်ဆောက်ရန်:** Function Calling ဆိုသည်မှာ အဘယ်နည်း၊ အက်ပ်များတွင် မည်သည့်အခါ အသုံးပြုသနည်း                          | [ဗီဒီယို](https://aka.ms/gen-ai-lesson11-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 12  | [AI အက်ပ်များအတွက် UX ဒီဇိုင်းရေးဆွဲခြင်း](./12-designing-ux-for-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **လေ့လာရန်:** Generative AI အက်ပ်များကို တည်ဆောက်ရာတွင် UX ဒီဇိုင်းအခြေခံမူများကို မည်သို့အသုံးချရမည်         | [ဗီဒီယို](https://aka.ms/gen-ai-lesson12-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 13  | [သင်၏ Generative AI အက်ပ်များကို လုံခြုံအောင်ပြုလုပ်ခြင်း](./13-securing-ai-applications/README.md?WT.mc_id=academic-105485-koreyst)                         | **လေ့လာရန်:** AI စနစ်များအတွက် ခြိမ်းခြောက်မှုများနှင့် အန္တရာယ်များ၊ ထိုစနစ်များကို လုံခြုံအောင်ပြုလုပ်သည့် နည်းလမ်းများ။             | [ဗီဒီယို](https://aka.ms/gen-ai-lesson13-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 14  | [Generative AI အက်ပ်၏ ဘဝစက်ဝန်း](./14-the-generative-ai-application-lifecycle/README.md?WT.mc_id=academic-105485-koreyst)           | **လေ့လာရန်:** LLM ဘဝစက်ဝန်းနှင့် LLMOps ကို စီမံခန့်ခွဲရန် ကိရိယာများနှင့် တိုင်းတာချက်များ                         | [ဗီဒီယို](https://aka.ms/gen-ai-lesson14-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 15  | [ပြန်လည်ရှာဖွေမှုကို အခြေခံ၍ ဖြည့်စွက်ထုတ်ပေးခြင်း (RAG) နှင့် Vector ဒေတာဘေ့စ်များ](./15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst)        | **တည်ဆောက်ရန်:** Vector ဒေတာဘေ့စ်များမှ embeddings များကို ရယူရန် RAG Framework ကို အသုံးပြုသည့် အက်ပ်တစ်ခု  | [ဗီဒီယို](https://aka.ms/gen-ai-lesson15-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 16  | [Open Source မော်ဒယ်များနှင့် Hugging Face](./16-open-source-models/README.md?WT.mc_id=academic-105485-koreyst)                                    | **တည်ဆောက်ရန်:** Hugging Face တွင် ရရှိနိုင်သော open source မော်ဒယ်များကို အသုံးပြုသည့် အက်ပ်တစ်ခု                    | [ဗီဒီယို](https://aka.ms/gen-ai-lesson16-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 17  | [AI အေးဂျင့်များ တည်ဆောက်ခြင်း](./17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **တည်ဆောက်ရန်:** Microsoft Agent Framework နှင့် Foundry Agent Service ကို အသုံးပြုသော အေးဂျင့်များ                      | [ဗီဒီယို (ယခင် Framework များ)](https://aka.ms/gen-ai-lesson17-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 18  | [LLM များကို Fine-Tuning ပြုလုပ်ခြင်း](./18-fine-tuning/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **လေ့လာရန်:** LLM များကို Fine-Tuning ပြုလုပ်ခြင်း၏ အကြောင်းရင်း၊ ရည်ရွယ်ချက်နှင့် နည်းလမ်း                                            | [ဗီဒီယို](https://aka.ms/gen-ai-lesson18-gh?WT.mc_id=academic-105485-koreyst) | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 19  | [SLM များဖြင့် တည်ဆောက်ခြင်း](./19-slm/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **လေ့လာရန်:** Small Language Model များဖြင့် တည်ဆောက်ခြင်း၏ အကျိုးကျေးဇူးများ                                            | ဗီဒီယို မကြာမီလာမည် | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 20  | [Mistral မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း](./20-mistral/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **လေ့လာရန်:** Mistral မိသားစုဝင် မော်ဒယ်များ၏ အင်္ဂါရပ်များနှင့် ကွာခြားချက်များ                                           | ဗီဒီယို မကြာမီလာမည် | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
+| 21  | [Meta မော်ဒယ်များဖြင့် တည်ဆောက်ခြင်း](./21-meta/README.md?WT.mc_id=academic-105485-koreyst)                                                              | **လေ့လာရန်:** Meta မိသားစုဝင် မော်ဒယ်များ၏ အင်္ဂါရပ်များနှင့် ကွာခြားချက်များ                                           | ဗီဒီယို မကြာမီလာမည် | [ပိုမိုလေ့လာရန်](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) |
 
-### 🌟 အထူးကျေးဇူးတင်ရှိပါသည်
+### 🌟 အထူးကျေးဇူးတင်ရှိခြင်း
 
-GitHub Actions နှင့် workflows များအားလုံး ဖန်တီးပေးသော [**John Aziz**](https://www.linkedin.com/in/john0isaac/) ဆီသို့ အထူးကျေးဇူးတင်ရှိပါသည်
+အထူးကျေးဇူးတင်ရှိပါသည်၊ [**John Aziz**](https://github.com/john0isaac?WT.mc_id=academic-105485-koreyst) GitHub Actions နှင့် workflows အားလုံးကို ဖန်တီးပေးသည့်အတွက်
 
-[**Bernhard Merkle**](https://www.linkedin.com/in/bernhard-merkle-738b73/) ဆီသို့ သင်ယူသူနှင့် ကုဒ်အတွေ့အကြုံ တိုးတက်စေရန် တစ်ခုချင်းစီသင်ခန်းစာများတွင် အရေးပါသော အထောက်အကူပြုမှုများ ပေးထားခြင်းအတွက်ကျေးဇူးတင်ရှိပါသည်။ 
+[**Bernhard Merkle**](https://github.com/bmerkle?WT.mc_id=academic-105485-koreyst) သင်ခန်းစာတစ်ခုချင်းစီတွင် သင်ယူသူများ၏ အတွေ့အကြုံနှင့် ကုဒ်ရေးသားမှုအတွေ့အကြုံ ပိုမိုကောင်းမွန်စေရန် အရေးပါသော ပံ့ပိုးကူညီမှုများ ပြုလုပ်ပေးသည့်အတွက်။
 
-## 🎒 အခြားကိုးကားသင်ခန်းစာများ
+## 🎒 အခြားသင်တန်းများ
 
-ကျွန်ုပ်တို့အဖွဲ့က အခြားသင်ခန်းစာများကို ထုတ်လုပ်နေပါသည်! စစ်ဆေးကြည့်ပါ:
+ကျွန်ုပ်တို့အဖွဲ့သည် အခြားသင်တန်းများကိုလည်း ဖန်တီးပေးပါသည်! ကြည့်ရှုရန်-
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![အစပြုသူများအတွက် LangChain4j](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![အစပြုသူများအတွက် LangChain.js](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![အစပြုသူများအတွက် LangChain](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
-[![AZD အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agents အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+### Azure / Edge / MCP / အေးဂျင့်များ
+[![အစပြုသူများအတွက် AZD](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် Edge AI](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် MCP](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် AI အေးဂျင့်များ](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### ထုတ်လုပ် AI စီးရီး
-[![ထုတ်လုပ် AI အတွက် စတင်လေ့လာသူများ](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![ထုတ်လုပ် AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
-
+### Generative AI စီးရီး
+[![အစပြုသူများအတွက် Generative AI](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Generative AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
 [![Generative AI (JavaScript)](https://img.shields.io/badge/Generative%20AI%20(JavaScript)-E879F9?style=for-the-badge&labelColor=E5E7EB&color=E879F9)](https://github.com/microsoft/generative-ai-with-javascript?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### အခြေခံသင်ယူမှု
-[![ML for Beginners](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science for Beginners](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
-[![Cybersecurity for Beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web Dev for Beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT for Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
-[![XR Development for Beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
+### အခြေခံလေ့လာမှု
+[![အစပြုသူများအတွက် ML](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် Data Science](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် AI](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် ဆိုက်ဘာလုံခြုံရေး](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
+[![အစပြုသူများအတွက် Web ဖွံ့ဖြိုးတည်ဆောက်မှု](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် IoT](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![အစပြုသူများအတွက် XR ဖွံ့ဖြိုးတည်ဆောက်မှု](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
-### Copilot စီးရီးများ
-[![Copilot for AI Paired Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot for C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Adventure](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+### Copilot စီးရီး
+[![AI နှင့်တွဲဖက် ပရိုဂရမ်ရေးသားခြင်းအတွက် Copilot](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![C အတွက် Copilot#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot စွန့်စားခန်း](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## အကူအညီရယူခြင်း
+## အကူအညီရယူရန်
 
-AI အက်ပ်များတည်ဆောက်ရာတွင် အခက်အခဲတက်ရောက်လျှင် သို့မဟုတ် မေးခွန်းများရှိပါက ဝါသနာပါကျောင်းသားများနှင့် အတွေ့အကြုံရှိ တီထွင်သူများနှင့် MCP သို့ဆွေးနွေးချက်များတွင် ပါဝင်ဆွေးနွေးကြပါ။ ၎င်းသည် မေးခွန်းများကို ကြိုဆိုပြီး အတတ်ပညာကို လွတ်လပ်စွာမျှဝေသော ကူညီပံ့ပိုးသော လူ့အဖွဲ့အစည်းတစ်ရပ် ဖြစ်ပါသည်။
+AI အက်ပ်များ တည်ဆောက်ရာတွင် အခက်အခဲကြုံတွေ့ပါက သို့မဟုတ် မေးခွန်းများရှိပါက MCP အကြောင်း ဆွေးနွေးရန် အခြားသင်ယူသူများနှင့် အတွေ့အကြုံရှိသော developer များထံ ပူးပေါင်းပါ။ ဤနေရာသည် မေးခွန်းများကို ကြိုဆိုပြီး အသိပညာများကို လွတ်လပ်စွာ မျှဝေသည့် အားပေးကူညီသော အသိုင်းအဝိုင်းတစ်ခုဖြစ်သည်။
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-သင်၏ ထုတ်ကုန်အကြံပြုချက်များ သို့မဟုတ် အမှားများကို တည်ဆောက်ချိန်တွင် လေ့လာလိုပါက:
+ထုတ်ကုန်အပေါ် အကြံပြုချက်ပေးလိုပါက သို့မဟုတ် တည်ဆောက်နေစဉ် အမှားအယွင်းများတွေ့ရှိပါက ဤနေရာသို့ ဝင်ရောက်ပါ-
 
-[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum?WT.mc_id=academic-105485-koreyst)
 
 ---
 

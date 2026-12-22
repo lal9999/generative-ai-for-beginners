@@ -1,0 +1,5 @@
+{
+  "path": "15-rag-and-vector-databases/notebook-rag-vector-databases.ipynb",
+  "language": "python",
+  "text": "!pip install openai\n\n# ---\n\nimport os\nimport pandas as pd\nimport numpy as np\nimport openai\n\n# ---\n\npip install azure-cosmos\n\n# ---\n\n## create your cosmoss db on Azure CLI using the following commands\n## az login\n## az group create -n <resource-group-name> -l <location>\n## az cosmosdb create -n <cosmos-db-name> -r <resource-group-name>\n## az cosmosdb list-keys -n <cosmos-db-name> -g <resource-group-name>\n\n## Once done navigate to data explorer and create a new database and a new container"
+}

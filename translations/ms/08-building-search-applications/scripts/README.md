@@ -1,19 +1,19 @@
-# Persiapan data transkripsi
+# Penyediaan data transkripsi
 
-Skrip persiapan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan contoh Carian Semantik menggunakan Penanaman OpenAI dan Fungsi.
+Skrip penyediaan data transkripsi memuat turun transkrip video YouTube dan menyediakannya untuk digunakan dengan sampel Semantic Search with OpenAI Embeddings and Functions.
 
-Skrip persiapan data transkripsi telah diuji pada keluaran terbaru Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
+Skrip penyediaan data transkripsi telah diuji pada keluaran terkini Windows 11, macOS Ventura dan Ubuntu 22.04 (dan ke atas).
 
 ## Cipta sumber Azure OpenAI Service yang diperlukan
 
 > [!IMPORTANT]
-> Kami mengesyorkan anda mengemas kini Azure CLI ke versi terkini untuk memastikan keserasian dengan OpenAI
+> Kami mengesyorkan agar anda mengemas kini Azure CLI kepada versi terkini untuk memastikan keserasian dengan OpenAI
 > Lihat [Dokumentasi](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Cipta kumpulan sumber
 
 > [!NOTE]
-> Untuk arahan ini kami menggunakan kumpulan sumber bernama "semantic-video-search" di East US.
+> Untuk arahan ini, kami menggunakan kumpulan sumber bernama "semantic-video-search" di East US.
 > Anda boleh menukar nama kumpulan sumber, tetapi apabila menukar lokasi sumber, 
 > semak [jadual ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Lancarkan model berikut:
-   - `text-embedding-ada-002` versi `2` atau lebih tinggi, dinamakan `text-embedding-ada-002`
-   - `gpt-5-mini` dinamakan `gpt-5-mini`
+1. Sebarkan model berikut:
+   - `text-embedding-3-small` versi `1`, bernama `text-embedding-3-small`
+   - `gpt-5-mini` bernama `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## Perisian yang diperlukan
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) atau lebih tinggi
+- [Python 3.12 atau lebih baharu](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 disyorkan untuk persekitaran baharu.
 
-## Pembolehubah persekitaran
+## Pemboleh ubah persekitaran
 
-Pembolehubah persekitaran berikut diperlukan untuk menjalankan skrip persiapan data transkripsi YouTube.
+Pemboleh ubah persekitaran berikut diperlukan untuk menjalankan skrip penyediaan data transkripsi YouTube.
 
-### Di Windows
+### Pada Windows
 
-Disyorkan menambah pembolehubah ke pembolehubah persekitaran `user` anda.
+Anda disyorkan untuk menambahkan pemboleh ubah pada `user` pemboleh ubah persekitaran.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` untuk [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- Anda boleh menambah pembolehubah persekitaran ke profil PowerShell anda.
+### Pada Linux dan macOS
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<kunci API Azure OpenAI Service anda>"
-$env:AZURE_OPENAI_ENDPOINT = "<titik akhir Azure OpenAI Service anda>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<nama pelancaran model Azure OpenAI Service anda>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<kunci API pembangun Google anda>"
-``` -->
-
-### Di Linux dan macOS
-
-Disyorkan menambah eksport berikut ke fail `~/.bashrc` atau `~/.zshrc` anda.
+Anda disyorkan untuk menambahkan pernyataan export berikut pada `~/.bashrc` atau `~/.zshrc` fail.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Pasang perpustakaan Python yang diperlukan
+## Pasang pustaka Python yang diperlukan
 
-1. Pasang [klien git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) jika belum dipasang.
-1. Dari tetingkap `Terminal`, klon contoh ke folder repo pilihan anda.
+Skrip penyediaan data disertakan dalam repositori ini; anda tidak perlu mengklon repositori sampel yang berasingan. Dari direktori akar repositori, masuk ke folder scripts dan cipta persekitaran maya.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. Navigasi ke folder `data_prep`.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Cipta persekitaran maya Python.
-
-    Di Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Di macOS dan Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktifkan persekitaran maya Python.
-
-   Di Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Di macOS dan Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Pasang perpustakaan yang diperlukan.
-
-   Di Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Di macOS dan Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Jalankan skrip persiapan data transkripsi YouTube
-
-### Di Windows
+Pada Windows:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### Di macOS dan Linux
+Pada macOS dan Linux:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## Jalankan skrip penyediaan data transkripsi YouTube
+
+Jalankan arahan untuk sistem pengendalian anda daripada `08-building-search-applications/scripts` folder. Skrip ini memanggil YouTube Data API dan Azure OpenAI, yang mungkin dikenakan caj.
+
+### Pada Windows
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### Pada macOS dan Linux
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+Indeks carian tiga minit ditulis ke `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

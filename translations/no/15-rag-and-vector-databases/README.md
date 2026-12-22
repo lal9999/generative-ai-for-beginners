@@ -20,11 +20,11 @@ I denne leksjonen skal vi dekke følgende:
 
 Etter å ha fullført denne leksjonen vil du kunne:
 
-- Forklare betydningen av RAG i datahenting og -behandling.
+- Forklar betydningen av RAG for datahenting og -behandling.
 
-- Sette opp RAG-applikasjon og forankre dine data til en LLM
+- Sett opp en RAG-applikasjon og forankre en LLM med dataene dine
 
-- Effektiv integrering av RAG og vektordatabaser i LLM-applikasjoner.
+- Integrer RAG og vektordatabaser effektivt i LLM-applikasjoner.
 
 ## Vårt scenario: forbedre våre LLM-er med våre egne data
 
@@ -36,7 +36,7 @@ For denne leksjonen ønsker vi å legge til våre egne notater i utdanningsstart
 
 - `Azure AI Search` og `Azure Cosmos DB:` vektordatabase for å lagre våre data og opprette en søkeindeks
 
-Brukere vil kunne lage øvelsesquizzer fra notatene sine, revisjonsflashcards og oppsummere det til konsise oversikter. For å komme i gang, la oss se på hva RAG er og hvordan det fungerer:
+Brukere vil kunne lage øvingsquizer og repetisjonskort fra notatene sine og oppsummere notatene i korte oversikter. La oss begynne med å se på hva RAG er, og hvordan det fungerer:
 
 ## Retrieval Augmented Generation (RAG)
 
@@ -56,9 +56,9 @@ Anta at du vil lansere en chatbot som lager quizzer fra notatene dine, da trenge
 
 - **Utvidet generering:** LLM-en forbedrer sitt svar basert på dataene som er hentet. Dette gjør at svaret som genereres ikke bare baseres på forhåndstrente data, men også på relevant informasjon fra den tilførte konteksten. De innhentede dataene brukes til å utvide LLM-ens svar. LLM-en returnerer så et svar på brukerens spørsmål.
 
-![tegning som viser hvordan RAG-arkitektur fungerer](../../../translated_images/no/encoder-decode.f2658c25d0eadee2.webp)
+![Diagram som viser RAG-arkitektur](../../../translated_images/no/encoder-decode.f2658c25d0eadee2.webp?WT.mc_id=academic-105485-koreyst)
 
-Arkitekturen for RAG implementeres ved hjelp av transformere bestående av to deler: en encoder og en decoder. For eksempel, når en bruker stiller et spørsmål, blir inndata-teksten 'kodet' til vektorer som fanger meningen i ordene, og vektorene blir 'dekodet' inn i dokumentindeksen vår og genererer ny tekst basert på brukerforespørselen. LLM bruker både en encoder-decoder-modell for å generere utdata.
+RAG kombinerer en søkekomponent med en generator: Spørringen konverteres til en vektor, matches mot dokumentindeksen for å finne relevante tekstbiter, og disse tekstbitene brukes som kontekst for en LLM, som genererer svaret. Søkekomponenten og generatoren kan bruke ulike modeller; RAG krever ikke en encoder-decoder-transformer.
 
 To tilnærminger ved implementering av RAG i henhold til det foreslåtte papiret: [Retrieval-Augmented Generation for Knowledge intensive NLP (natural language processing software) Tasks](https://arxiv.org/pdf/2005.11401.pdf?WT.mc_id=academic-105485-koreyst) er:
 
@@ -76,13 +76,13 @@ To tilnærminger ved implementering av RAG i henhold til det foreslåtte papiret
 
 ## Lage en kunnskapsbase
 
-Vår applikasjon er basert på våre personlige data, altså leksjonen om nevrale nettverk i AI For Beginners-kurset.
+Applikasjonen vår er basert på våre personlige data, dvs. leksjonen om nevrale nettverk fra AI for Beginners-pensumet.
 
 ### Vektordatabaser
 
 En vektordatabase, i motsetning til tradisjonelle databaser, er en spesialisert database designet for å lagre, håndtere og søke i innebygde vektorer. Den lagrer numeriske representasjoner av dokumenter. Å bryte ned data til numeriske embeddings gjør det enklere for vårt AI-system å forstå og behandle dataene.
 
-Vi lagrer våre embeddings i vektordatabaser fordi LLM-er har en grense for hvor mange tokens de aksepterer som inndata. Siden du ikke kan sende hele embeddingene til en LLM, må vi dele dem opp i biter, og når en bruker stiller et spørsmål, blir embeddingene som best matcher spørsmålet returnert sammen med prompten. Oppdeling reduserer også kostnader på antall tokens som sendes gjennom en LLM.
+Fordi LLM-er har en grense for antall inndatatokener, deler vi dokumenter opp i deler før vi lager embeddingene deres. Når en bruker stiller et spørsmål, identifiserer embeddingene som ligner mest på forespørselen, de relevante tekstdelene, som returneres sammen med prompten. Oppdeling i deler reduserer også antallet tokener som sendes til LLM-en, og kan dermed redusere kostnadene.
 
 Noen populære vektordatabaser inkluderer Azure Cosmos DB, Clarifyai, Pinecone, Chromadb, ScaNN, Qdrant og DeepLake. Du kan opprette en Azure Cosmos DB-modell ved å bruke Azure CLI med følgende kommando:
 
@@ -141,9 +141,9 @@ En utfordring med innhenting oppstår når det ikke finnes lignende svar på sp�
 
 ### Vektorlignendehet
 
-Innhenteren søker gjennom kunnskapsdatabasen etter embeddings som ligger nær hverandre, nærmeste nabo, siden de er tekster som er like. I scenariet hvor en bruker stiller et spørsmål, embedes det først og matches deretter med lignende embeddings. Den vanlige målingen som brukes for å finne hvor like ulike vektorer er, er cosinuslikhet basert på vinkelen mellom to vektorer.
+Henteren søker gjennom kunnskapsdatabasen etter vektorreprensentasjoner som ligger nær hverandre – de nærmeste naboene – siden de representerer tekster som ligner på hverandre. I dette scenarioet blir et brukerinnsendt søk først konvertert til en vektorreprensentasjon og deretter matchet med lignende vektorreprensentasjoner. Det vanligste målet som brukes til å sammenligne vektorlikhet, er kosinuslikhet, som er basert på vinkelen mellom to vektorer.
 
-Alternativer vi kan bruke for å måle likhet er Euklidisk avstand, som er den rette linjen mellom vektorenes endepunkter, og prikkprodukt som måler summen av produktene av tilsvarende elementer i to vektorer.
+Andre metrikker vi kan bruke til å måle likhet, omfatter euklidsk avstand, som er den rette linjen mellom vektorenes endepunkter, og skalarprodukt, som måler summen av produktene av tilsvarende elementer i to vektorer.
 
 ### Søkeindeks
 
@@ -166,20 +166,26 @@ distances, indices = nbrs.kneighbors(embeddings)
 Når du har spurt databasen, kan det være nødvendig å sortere resultatene fra de mest relevante. En omrangerings-LLM bruker maskinlæring for å forbedre relevansen av søkeresultater ved å sortere dem fra mest relevant. Ved bruk av Azure AI Search gjøres omrangering automatisk for deg ved hjelp av en semantisk omrangering. Et eksempel på hvordan omrangering fungerer ved nærmeste naboer:
 
 ```python
-# Finn de mest lignende dokumentene
+# Find the most similar documents
 distances, indices = nbrs.kneighbors([query_vector])
 
-index = []
-# Skriv ut de mest lignende dokumentene
-for i in range(3):
-    index = indices[0][i]
-    for index in indices[0]:
-        print(flattened_df['chunks'].iloc[index])
-        print(flattened_df['path'].iloc[index])
-        print(flattened_df['distances'].iloc[index])
-    else:
-        print(f"Index {index} not found in DataFrame")
+# Print the three most similar documents with their distance to the question
+for distance, index in zip(distances[0][:3], indices[0][:3]):
+    print(flattened_df['chunks'].iloc[index])
+    print(flattened_df['path'].iloc[index])
+    print(distance)
 ```
+
+### Valgfri øvelse: avvis spørsmål uten støttende tekstpassasjer
+
+Indeksen ovenfor bruker standard euklidsk avstand: **kortere avstander er bedre**. `kneighbors` returnerer fortsatt de nærmeste passasjene selv når ingen av dem besvarer spørsmålet. Prøv å angi en maksimal avstand før du bruker disse passasjene:
+
+1. Lag et merket kalibreringssett med flere spørsmål som kan besvares ut fra dataene i leksjonen, for eksempel «Hvilken type klassifisering utfører en perceptron?» og «Hvilke rammeverk for nevrale nettverk omtales?», og flere spørsmål som bevisst ikke kan besvares ut fra dataene, for eksempel «Hva er hovedstaden i Japan?» og «Hvordan baker jeg surdeigsbrød?» Sjekk kildetekstene for å bekrefte merkingene.
+2. Bygg inn hvert spørsmål med `create_embeddings`, spør `nbrs.kneighbors([query_vector])`, og registrer den nærmeste avstanden (`distances[0][0]`) sammen med merkingen. Sammenlign avstandene og velg en maksimumsverdi blant disse merkede eksemplene. Det kan være overlapp, så ta hensyn til både spørsmål som kan besvares, men blir avvist, og spørsmål som ikke kan besvares, men blir godtatt.
+3. Test den valgte maksimumsverdien på separate spørsmål som kan og ikke kan besvares, og som ikke ble brukt til kalibrering. Undersøk de hentede tekstutdragene og sammenlign avgjørelsene med merkingene. Hvis resultatene er dårlige, gå gjennom kalibreringssettet på nytt og evaluer igjen med nye spørsmål som er holdt tilbake.
+4. Som en utvidelse av chatboten nedenfor kan du pare hver returnerte avstand med indeksen dens og bare inkludere tekstbiter med en avstand som er **mindre enn eller lik** maksimumsverdien din. Hvis ingen tekstbiter oppfyller kravet, returner en melding som «Det finnes ikke tilstrekkelig dokumentasjon i de oppgitte dokumentene til å besvare dette spørsmålet.» før du kaller modellen. Ellers bruker du bare tekstbitene som oppfyller kravet, som kontekst.
+
+Avstand er en heuristikk, ikke et bevis på at et tekstutdrag besvarer et spørsmål. Kalibrer maksimumsverdien på nytt hvis korpuset eller embeddingene endres; ikke bruk en terskel fra en annen avstands- eller likhetsmetrik om igjen.
 
 ## Sette det hele sammen
 
@@ -236,7 +242,7 @@ chatbot(user_input)
 
 ## Bruksområder for å bruke RAG (Retrieval Augmented Generation) og vektordatabaser
 
-Det finnes mange ulike bruksområder hvor funksjonskall kan forbedre appen din, slik som:
+Det finnes mange ulike bruksområder der RAG kan forbedre appen din, for eksempel:
 
 - Spørsmål og svar: forankre selskapets data til en chat som ansatte kan bruke til å stille spørsmål.
 
@@ -248,7 +254,7 @@ Det finnes mange ulike bruksområder hvor funksjonskall kan forbedre appen din, 
 
 ## Oppsummering
 
-Vi har dekket de grunnleggende områdene av RAG fra å legge til våre data i applikasjonen, brukerspørsmål og utdata. For å forenkle opprettelse av RAG kan du bruke rammeverk som Semantic Kernel, Langchain eller Autogen.
+Denne leksjonen dekket det grunnleggende om RAG, fra å legge til data i applikasjonen din til å behandle en spørring og generere et svar. Rammeverk som Semantic Kernel og LangChain kan hjelpe med å organisere henteprosesser. Hvis applikasjonen din trenger en agent som kan velge når den skal hente informasjon eller kalle andre verktøy, kan du fortsette med [Leksjon 17: Bygging av AI-agenter](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), som bruker Microsoft Agent Framework og Microsoft Foundry.
 
 ## Oppgave
 

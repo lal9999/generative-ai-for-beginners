@@ -1,34 +1,34 @@
-# Maandalizi ya data ya uandishi wa maandishi
+# Maandalizi ya data ya unukuzi
 
-Skripti za maandalizi ya data ya uandishi wa maandishi hupakua maandishi ya video za YouTube na kuziandaa kwa matumizi na mfano wa Semantic Search with OpenAI Embeddings and Functions.
+Hati za maandalizi ya data ya unukuzi hupakua nakala za video za YouTube na kuzitayarisha zitumike katika mfano wa Utafutaji wa Kisemantiki wenye Embeddings na Functions za OpenAI.
 
-Skripti za maandalizi ya data ya uandishi wa maandishi zimejaribiwa kwenye matoleo ya hivi karibuni ya Windows 11, macOS Ventura na Ubuntu 22.04 (na juu zaidi).
+Hati za maandalizi ya data ya unukuzi zimejaribiwa kwenye matoleo mapya zaidi ya Windows 11, macOS Ventura na Ubuntu 22.04 (na matoleo mapya zaidi).
 
-## Tengeneza rasilimali za huduma ya Azure OpenAI zinazohitajika
+## Unda rasilimali zinazohitajika za Azure OpenAI Service
 
 > [!IMPORTANT]
-> Tunapendekeza uusasishe Azure CLI hadi toleo la hivi karibuni ili kuhakikisha ulinganifu na OpenAI
-> Tazama [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Tunapendekeza usasishe Azure CLI hadi toleo jipya zaidi ili kuhakikisha inaoana na OpenAI
+> Angalia [hati](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Tengeneza kundi la rasilimali
+1. Unda kikundi cha rasilimali
 
 > [!NOTE]
-> Kwa maelekezo haya tunatumia kundi la rasilimali linaloitwa "semantic-video-search" kusini mwa Mashariki ya Marekani.
-> Unaweza kubadilisha jina la kundi la rasilimali, lakini unapotoboa eneo la rasilimali, 
-> angalia [jedwali la upatikanaji wa modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Kwa maagizo haya tunatumia kikundi cha rasilimali kinachoitwa "semantic-video-search" katika East US.
+> Unaweza kubadilisha jina la kikundi cha rasilimali, lakini unapobadilisha eneo la rasilimali, 
+> hakikisha umeangalia [jedwali la upatikanaji wa modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Tengeneza rasimali ya huduma ya Azure OpenAI.
+1. Unda rasilimali ya Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Pata kiunganishi na funguo kwa matumizi katika programu hii
+1. Pata endpoint na funguo za kutumia katika programu hii
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Sambaza modeli zifuatazo:
-   - toleo la `text-embedding-ada-002` `2` au zaidi, jina `text-embedding-ada-002`
-   - `gpt-5-mini` jina `gpt-5-mini`
+   - `text-embedding-3-small` toleo `1`, inayoitwa `text-embedding-3-small`
+   - `gpt-5-mini` inayoitwa `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## Programu zinazohitajika
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) au zaidi
+- [Python 3.12 au toleo jipya zaidi](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); Python 3.14.11 inapendekezwa kwa mazingira mapya.
 
-## Mabadiliko ya mazingira
+## Vigeu vya mazingira
 
-Mabadiliko ya mazingira yafuatayo yanahitajika kuendesha skripti za maandalizi ya data ya uandishi wa maandishi wa YouTube.
+Vigeu vifuatavyo vya mazingira vinahitajika ili kuendesha hati za maandalizi ya data ya unukuzi wa YouTube.
 
 ### Kwenye Windows
 
-Tunapendekeza kuongeza mabadiliko kwenye mabadiliko ya mazingira ya `user`.
+Inapendekezwa kuongeza vigeu hivyo kwenye `user` vigeu vya mazingira.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` kwa [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Unaweza kuongeza mabadiliko ya mazingira kwenye wasifu wako wa PowerShell.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<funguo yako ya API ya Huduma ya Azure OpenAI>"
-$env:AZURE_OPENAI_ENDPOINT = "<kiunganishi chako cha Huduma ya Azure OpenAI>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<jina la usambazaji wa modeli ya Huduma ya Azure OpenAI>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<funguo yako ya API ya mtengenezaji wa Google>"
-``` -->
 
 ### Kwenye Linux na macOS
 
-Tunapendekeza kuongeza amri zifuatazo kwenye faili yako ya `~/.bashrc` au `~/.zshrc`.
+Inapendekezwa kuongeza amri zifuatazo za export kwenye `~/.bashrc` au `~/.zshrc` faili.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
 ## Sakinisha maktaba za Python zinazohitajika
 
-1. Sakinisha [klenti ya git](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst ikiwa bado haijasakinishwa.
-1. Kutoka kwenye dirisha la `Terminal`, nakili mfano katika folda ya repo unayopendelea.
+Hati za maandalizi ya data zimejumuishwa kwenye hazina hii; huhitaji kuiga hazina tofauti ya mfano. Kutoka kwenye mzizi wa hazina, nenda kwenye folda ya hati na uunde mazingira pepe.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. Nenda kwenye folda ya `data_prep`.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Tengeneza mazingira ya dhihirisho ya Python.
-
-    Kwenye Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Kwenye macOS na Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Washa mazingira ya dhihirisho ya Python.
-
-   Kwenye Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Kwenye macOS na Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Sakinisha maktaba zinazohitajika.
-
-   Kwenye windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Kwenye macOS na Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Endesha skripti za maandalizi ya data ya uandishi wa maandishi wa YouTube
-
-### Kwenye windows
+Kwenye Windows:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Kwenye macOS na Linux:
+
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+## Endesha hati za maandalizi ya data ya unukuzi wa YouTube
+
+Endesha amri ya mfumo wako wa uendeshaji kutoka kwenye folda ya `08-building-search-applications/scripts` . Hati hizi hutumia YouTube Data API na Azure OpenAI, ambazo zinaweza kusababisha gharama.
+
+### Kwenye Windows
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Kwenye macOS na Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Faharasa ya utafutaji ya dakika tatu huandikwa kwenye `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

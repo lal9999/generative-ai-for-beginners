@@ -1,7 +1,7 @@
 import { AzureOpenAI } from "openai";
 import * as dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const endpoint = process.env.AZURE_OPENAI_ENDPOINT || "";
 const azureApiKey = process.env.AZURE_OPENAI_API_KEY || "";
@@ -32,7 +32,7 @@ function cosineSimilarity(vector1: number[], vector2: number[]): number {
 /**
  * Main function to execute the document similarity comparison.
  */
-async function main() {
+async function main(): Promise<void> {
     try {
         
         console.log("== Building Search Applications with Azure OpenAI ==");

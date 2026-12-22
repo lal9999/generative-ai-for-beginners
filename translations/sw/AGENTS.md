@@ -2,324 +2,336 @@
 
 ## Muhtasari wa Mradi
 
-Hifadhi hii ina mitaala kamili ya masomo 21 inayofundisha misingi ya AI za Uzalishaji na uendelezaji wa matumizi. Kozi hii imetengenezwa kwa wanaoanza na inashughulikia kila kitu kuanzia dhana za msingi hadi kujenga matumizi yanayoweza kutumika.
+Hifadhi hii ina mtaala mpana wa masomo 21 unaofundisha misingi ya Generative AI na uundaji wa programu. Kozi hii imeundwa kwa wanaoanza na inashughulikia kila kitu kuanzia dhana za msingi hadi kuunda programu zilizo tayari kwa matumizi ya uzalishaji.
 
 **Teknolojia Muhimu:**
-- Python 3.9+ na maktaba: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript na Node.js na maktaba: `openai` (Azure OpenAI kupitia sehemu ya v1 + API ya Majibu), `@azure-rest/ai-inference` (Microsoft Foundry Models)
-- Huduma ya Azure OpenAI, API ya OpenAI, na Microsoft Foundry Models (GitHub Models itakoma mwishoni mwa Julai 2026)
-- Daftari la Jupyter kwa kujifunza kwa mwingiliano
-- Dev Containers kwa mazingira ya maendeleo thabiti
+- Python 3.12+ (Python 3.14.11 inapendekezwa) pamoja na maktaba: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript yenye Node.js na maktaba: `openai` (Azure OpenAI na Microsoft Foundry Models, zote kupitia `/openai/v1/` endpoint)
+- Beta ya `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK iliacha kutumika tarehe 2026-08-26; usiitumie - tumia `openai` SDK kupitia Foundry `/openai/v1/` endpoint badala yake
+- Azure OpenAI Service, OpenAI API na Microsoft Foundry Models (GitHub Models iliacha kutumika mwishoni mwa Julai 2026)
+- Jupyter Notebooks kwa ajili ya kujifunza kwa mwingiliano
+- Dev Containers kwa mazingira thabiti ya uendelezaji
 
 **Muundo wa Hifadhi:**
-- Taka la masomo yaliyo na nambari 21 (00-21) lina README, mifano ya msimbo, na kazi za nyumbani
-- Utekelezaji mwingi: mifano ya Python, TypeScript, na wakati mwingine .NET
-- Saraka ya Tafsiri na toleo la lugha zaidi ya 40
-- Mipangilio midogo kupitia faili `.env` (tumieni `.env.copy` kama kiolezo)
+- Saraka 21 za masomo zenye nambari (00-21) zenye README, mifano ya msimbo na kazi za mazoezi
+- Utekelezaji mbalimbali: mifano ya Python, TypeScript na wakati mwingine .NET
+- Saraka ya tafsiri yenye matoleo ya lugha zaidi ya 40
+- Usanidi wa kati kupitia faili ya `.env` faili (tumia `.env.copy` kama kiolezo)
 
-## Amri za Kusanidi
+## Amri za Usanidi
 
-### Kusanidi Hifadhi ya Awali
+### Usanidi wa Awali wa Hifadhi
 
 ```bash
-# Nakili hifadhi
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Nakili kiolezo cha mazingira
+# Copy environment template
 cp .env.copy .env
-# Hariri .env na funguo zako za API na vituo vya mwisho
+# Edit .env with your API keys and endpoints
 ```
 
-### Kusanidi Mazingira ya Python
+### Usanidi wa Mazingira ya Python
+
+Tumia Python 3.14.11 kwa mazingira mapya. Python 3.12 ndiyo toleo la chini kabisa linaloungwa mkono.
+Unda mazingira tofauti kwa masomo yaliyo na faili zao za mahitaji.
 
 ```bash
-# Unda mazingira ya virtual
+# Create virtual environment
 python3 -m venv venv
 
-# Washa mazingira ya virtual
-# Kwenye macOS/Linux:
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# Kwenye Windows:
+# On Windows:
 venv\Scripts\activate
 
-# Sakinisha utegemezi
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Kusanidi Node.js/TypeScript
+### Node.js/Usanidi wa TypeScript
 
 ```bash
-# Sakinisha utegemezi wa ngazi ya mzizi (kwa zana za nyaraka)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# Kwa mifano ya TypeScript ya somo binafsi, nenda kwenye somo maalum:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Kusanidi Dev Container (Inapendekezwa)
+### Usanidi wa Dev Container (Inapendekezwa)
 
-Hifadhi ina usanidi wa `.devcontainer` kwa GitHub Codespaces au VS Code Dev Containers:
+Hifadhi hii inajumuisha usanidi wa `.devcontainer` kwa GitHub Codespaces au VS Code Dev Containers:
 
-1. Fungua hifadhi katika GitHub Codespaces au VS Code na kiendelezi cha Dev Containers
-2. Dev Container ita:
-   - Sajili tegemezi za Python kutoka `requirements.txt`
-   - Endesha script ya baadaye-uundaji (`.devcontainer/post-create.sh`)
+1. Fungua hifadhi katika GitHub Codespaces au VS Code yenye kiendelezi cha Dev Containers
+2. Dev Container itafanya kiotomatiki:
+   - Sakinisha vitegemezi vya Python kutoka `requirements.txt`
+   - Endesha hati ya baada ya uundaji (`.devcontainer/post-create.sh`)
    - Sanidi kernel ya Jupyter
 
-## Mtiririko wa Maendeleo
+## Mtiririko wa Kazi ya Uendelezaji
 
-### Mabadiliko ya Mazingira
+### Vigeu vya Mazingira
 
-Masomo yote yanayohitaji upatikanaji wa API hutumia mabadiliko ya mazingira yaliyobainishwa katika `.env`:
+Masomo yote yanayohitaji ufikiaji wa API hutumia vigeu vya mazingira vilivyofafanuliwa katika `.env`:
 
-- `OPENAI_API_KEY` - Kwa API ya OpenAI
-- `AZURE_OPENAI_API_KEY` - Kwa Azure OpenAI katika Microsoft Foundry (Huduma ya Azure OpenAI sasa ni sehemu ya Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL ya sehemu ya mwisho ya Azure OpenAI (sehemu ya rasilimali Foundry)
-- `AZURE_OPENAI_DEPLOYMENT` - Jina la usambazaji wa mfano wa mazungumzo (chaguo-msingi cha kozi: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Jina la usambazaji wa mfano wa embeddings (chaguo-msingi cha kozi: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Toleo la API (chaguo-msingi: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Kwa mifano ya Hugging Face
-- `AZURE_INFERENCE_ENDPOINT` - Sehemu ya Microsoft Foundry Models (katalogi ya mfano wa wanatoa wengi)
-- `AZURE_INFERENCE_CREDENTIAL` - Kitufe cha API cha Microsoft Foundry Models (kinachochukua nafasi ya `GITHUB_TOKEN` inayostaafu)
-- `AZURE_INFERENCE_CHAT_MODEL` - Mfano usiotumia uamuzi (km. `Llama-3.3-70B-Instruct`) unaotumika katika mifano ya `temperature`, kwani mifano ya uamuzi haiji na udhibiti wa sampuli
+- `OPENAI_API_KEY` - Kwa OpenAI API
+- `AZURE_OPENAI_API_KEY` - Kwa Azure OpenAI katika Microsoft Foundry (Azure OpenAI Service sasa ni sehemu ya Microsoft Foundry: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - URL ya endpoint ya Azure OpenAI (endpoint ya rasilimali ya Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Jina la deployment ya modeli ya kukamilisha gumzo (chaguomsingi ya kozi: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Jina la deployment ya modeli ya embeddings (chaguomsingi ya kozi: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Toleo la API (chaguomsingi: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Kwa modeli za Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` - URL msingi ya rasilimali ya Microsoft Foundry (kwa mfano `https://<resource-name>.services.ai.azure.com`, bila kiambishi tamati `/models` kiambishi tamati) kwa katalogi ya modeli za watoa huduma wengi; mifano huongeza `/openai/v1/` na kutumia `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Ufunguo wa API ya Microsoft Foundry Models (unachukua nafasi ya ile iliyoacha kutumika ya `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Modeli isiyotumia reasoning (kwa mfano `Llama-3.3-70B-Instruct`) inayotumiwa na mifano ya `temperature` kwa kuwa modeli za reasoning haziungi mkono vidhibiti vya sampling
 
-### Kanuni za Mfano (muhimu)
+### Mikataba ya Modeli (muhimu)
 
-- **Mfano wa mazungumzo wa chaguo-msingi ni `gpt-5-mini`** - mfano wa sasa, usioachwa kwa ajili ya **uamuzi**. Kuanzia 2026 mifano ya awali ya "mini" yenye uwezo wa joto (`gpt-4o-mini`, `gpt-4.1-mini`) zinaondolewa, hivyo mitaala huweka viwango vya familia ya GPT-5.
-- **Mifano ya uamuzi hailali `temperature` na `top_p`**, na hutumia `max_output_tokens` (API ya Majibu) / `max_completion_tokens` (ukamilishaji wa mazungumzo) badala ya `max_tokens`. Usiongeze `temperature`/`top_p`/`max_tokens` kwa mifano inayopita kwenye `gpt-5-mini`.
-- **Ili kuonyesha `temperature`**, mifano hutumia mfano wa **Llama** (`Llama-3.3-70B-Instruct`) kupitia sehemu ya Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Elekeza mifano ya uamuzi kwa uhandisi wa maelekezo + udhibiti wa uamuzi badala ya viashiria vya sampuli.
-- **Urekebishaji (somo la 18)** unaongeza `gpt-4.1-mini`: GPT-5 inaunga mkono tu urekebishaji wa kuimarisha (RFT), si urekebishaji wa chini ya usimamizi (SFT) unaooneshwa hapo.
-- Masomo 20 (Mistral) na 21 (Meta) bado yanatumia `temperature`/`max_tokens` kwa sababu yanawalenga mifano ya Mistral/Llama, ambayo inaunga mkono hayo.
+- **Modeli chaguomsingi ya gumzo ni `gpt-5-mini`** - modeli ya sasa, isiyoachwa kutumika ya **reasoning** modeli. Kufikia mwaka 2026 modeli za zamani za "mini" zinazokubali temperature (`gpt-4o-mini`, `gpt-4.1-mini`) zinaanza *kuachwa kutumika*, kwa hivyo mtaala unatumia familia ya GPT-5 kama kiwango.
+- **Modeli za reasoning hukataa `temperature` na `top_p`**, na hutumia `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) badala ya `max_tokens`. Us **iongeze** kwa `temperature`/`top_p`/`max_tokens` mifano inayotumia `gpt-5-mini`.
+- **Ili kuonyesha `temperature`**, mifano hutumia modeli ya **Llama** kupitia endpoint ya Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) ya Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Elekeza modeli za reasoning kwa kutumia uhandisi wa vidokezo pamoja na vidhibiti vya reasoning badala ya vidhibiti vya sampling.
+- **Fine-tuning (somo la 18)** linahifadhi `gpt-4.1-mini`: GPT-5 inaauni reinforcement fine-tuning pekee (RFT), si supervised fine-tuning (SFT) inayoonyeshwa humo.
+- Masomo ya 20 (Mistral) na 21 (Meta) yanahifadhi `temperature`/`max_tokens` kwa sababu yanalenga modeli za Mistral/na Llama, ambazo zinaziunga mkono.
 
 ### Kuendesha Mifano ya Python
 
 ```bash
-# Naviga kwenye saraka ya somo
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Endesha script ya Python
+# Run a Python script
 python aoai-app.py
 ```
 
 ### Kuendesha Mifano ya TypeScript
 
 ```bash
-# Elekea kwenye saraka ya programu ya TypeScript
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Jenga msimbo wa TypeScript
+# Build the TypeScript code
 npm run build
 
-# Endesha programu
+# Run the application
 npm start
 ```
 
-### Kuendesha Daftari la Jupyter
+### Kuendesha Jupyter Notebooks
 
 ```bash
-# Anza Jupyter katika mzizi wa hifadhidata
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Au tumia VS Code na programu-jalizi ya Jupyter
+# Or use VS Code with Jupyter extension
 ```
 
-### Kufanya kazi na Aina Tofauti za Masomo
+### Kufanya Kazi na Aina Tofauti za Masomo
 
-- **Masomo ya "Jifunze"**: Lenga kwenye nyaraka za README.md na dhana
-- **Masomo ya "Jenga"**: Yanajumuisha mifano ya kazi kwa Python na TypeScript
-- Kila somo lina README.md yenye nadharia, maelezo ya msimbo, na viungo vya maudhui ya video
+- **"Masomo ya "Learn**: Lenga hati za README.md na dhana
+- **"Masomo ya "Build**: Jumuisha mifano ya msimbo inayofanya kazi katika Python na TypeScript
+- Kila somo lina README.md yenye nadharia, maelezo ya msimbo na viungo vya maudhui ya video
 
-## Miongozo ya Mtindo wa Msimbo
+## Mwongozo wa Mtindo wa Msimbo
 
 ### Python
 
-- Tumia `python-dotenv` kwa usimamizi wa mabadiliko ya mazingira
-- Ingiza maktaba `openai` kwa mwingiliano wa API
-- Tumia `pylint` kwa ukaguzi wa msimbo (mifano mingine ina `# pylint: disable=all` kwa urahisi)
-- Fuata kanuni za uandishi wa PEP 8
-- Hifadhi taarifa za API katika faili `.env`, kamwe si msimbos
+- Tumia `python-dotenv` kwa usimamizi wa vigeu vya mazingira
+- Ingiza maktaba ya `openai` kwa mawasiliano na API
+- Tumia `pylint` kwa uchanganuzi tuli wa msimbo (baadhi ya mifano inajumuisha `# pylint: disable=all` kwa ajili ya kurahisisha)
+- Fuata kanuni za majina za PEP 8
+- Hifadhi vitambulisho vya API katika faili ya `.env` , kamwe usiviweke kwenye msimbo
 
 ### TypeScript
 
-- Tumia kifurushi `dotenv` kwa mabadiliko ya mazingira
-- Usanidi wa TypeScript katika `tsconfig.json` kwa kila app
-- Tumia kifurushi `openai` kwa Azure OpenAI (elekeza mteja kwa sehemu ya mwisho `/openai/v1/` na piga `client.responses.create`); tumia `@azure-rest/ai-inference` kwa Microsoft Foundry Models
-- Tumia `nodemon` kwa maendeleo na upakiaji wa mara kwa mara
-- Tafuta kabla ya kuendesha: `npm run build` kisha `npm start`
+- Tumia kifurushi cha `dotenv` kwa vigeu vya mazingira
+- Usanidi wa TypeScript katika `tsconfig.json` kwa kila programu
+- Tumia kifurushi cha `openai` kwa Azure OpenAI na Microsoft Foundry Models (elekeza mteja kwenye `/openai/v1/` endpoint). Tumia `client.responses.create` kwa modeli za OpenAI kama vile `gpt-5-mini`; tumia `client.chat.completions.create` kwa modeli zisizo za OpenAI (kwa mfano Llama, Mistral) na kwa maonyesho ya `temperature` majaribio
+- Tumia `nodemon` kwa uendelezaji wenye upakiaji upya wa kiotomatiki
+- Jenga kabla ya kuendesha: `npm run build` kisha `npm start`
 
-### Kanuni za Jumla
+### Mikataba ya Jumla
 
-- Fanya mifano ya msimbo iwe rahisi na elimu
-- Jumuisha maelezo ya maoni yanayofafanua dhana kuu
-- Msimbo wa kila somo unapaswa kujitegemea na kuweza kuendesha
-- Tumia majina thabiti: kiambatanisho `aoai-` kwa Azure OpenAI, `oai-` kwa API ya OpenAI, `githubmodels-` kwa Microsoft Foundry Models (kiambatanisho cha zamani kinachohifadhiwa kutoka enzi za GitHub Models)
+- Weka mifano ya msimbo kuwa rahisi na yenye kuelimisha
+- Jumuisha maoni yanayoeleza dhana muhimu
+- Msimbo wa kila somo unapaswa kujitosheleza na kuweza kuendeshwa
+- Tumia majina yanayolingana: `aoai-` kiambishi awali kwa Azure OpenAI, `oai-` kwa OpenAI API, `githubmodels-` kwa Microsoft Foundry Models (kiambishi awali cha zamani kilichobaki kutoka kipindi cha GitHub Models)
 
-## Miongozo ya Nyaraka
+## Mwongozo wa Hati
 
 ### Mtindo wa Markdown
 
-- URL zote lazima ziwe zimefungwa ndani ya muundo wa `[text](../../url)` bila nafasi za ziada
+- Tumia viungo vya Markdown vinavyoeleza vizuri, maandishi ya kiungo yakiwa ndani ya mabano ya mraba na URL ndani ya mabano ya kawaida
 - Viungo vya ndani lazima vianze na `./` au `../`
-- Viungo vyote kwa maeneo ya Microsoft lazima viwe na kitambulisho cha ufuatiliaji: `?WT.mc_id=academic-105485-koreyst`
-- Epuka maeneo ya lugha maalum ya nchi katika URL (epuka `/en-us/`)
-- Picha zimehifadhiwa katika saraka `./images` zikiwa na majina ya kuelezea
-- Tumia herufi za Kiingereza, nambari, na dashini katika majina ya faili
+- Viungo vyote vya vikoa vya Microsoft lazima viwe na kitambulisho cha ufuatiliaji: `?WT.mc_id=academic-105485-koreyst`
+- Viungo vinavyoelekea kwenye saraka ya `translations/` iliyotengenezwa havihitaji vitambulisho vya ufuatiliaji; faili lengwa lazima bado ziwepo
+- Usitumie mipangilio ya lugha ya nchi mahususi katika URL (epuka `/en-us/`)
+- Picha zihifadhiwe katika folda ya `./images` zikiwa na majina yanayoeleza vizuri
+- Tumia herufi za Kiingereza, nambari na vistari katika majina ya faili
 
-### Msaada wa Tafsiri
+### Usaidizi wa Tafsiri
 
-- Hifadhi inaunga mkono lugha zaidi ya 40 kupitia GitHub Actions moja kwa moja
-- Tafsiri zimehifadhiwa katika saraka `translations/`
-- Usitume tafsiri zisizokamilika
-- Tafsiri za mashine hazikubaliwa
-- Picha zilizotafsiriwa zinahifadhiwa katika saraka `translated_images/`
+- Hifadhi hii inaunga mkono zaidi ya lugha 40 kupitia GitHub Actions za kiotomatiki
+- Tafsiri zihifadhiwe katika saraka ya `translations/` saraka
+- Usiwasilishe tafsiri zisizokamilika
+- Tafsiri za mashine hazikubaliki
+- Picha zilizotafsiriwa zihifadhiwe katika saraka ya `translated_images/` saraka
 
 ## Upimaji na Uthibitishaji
 
-### Ukaguzi wa Kabla ya Kuwasilisha
+### Ukaguzi Kabla ya Kuwasilisha
 
-Hifadhi hii inatumia GitHub Actions kwa uthibitishaji. Kabla ya kuwasilisha PR:
+Hifadhi hii hutumia GitHub Actions kwa uthibitishaji. Kabla ya kuwasilisha PR:
 
 1. **Kagua Viungo vya Markdown**:
    ```bash
-   # Kazi ya validate-markdown.yml inakagua:
-   # - Njia za uhusiano zilizovunjika
-   # - Vitambulisho vya ufuatiliaji vinavyokosekana kwenye njia
-   # - Vitambulisho vya ufuatiliaji vinavyokosekana kwenye URL
-   # - URL zilizo na eneo la nchi
-   # - URL za nje zilizovunjika
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
-2. **Upimaji wa Mikono**:
-   - Jaribu mifano ya Python: Weka venv na endesha skripti
+2. **Upimaji wa Mwongozo**:
+   - Jaribu mifano ya Python: Washa venv na uendeshe hati
    - Jaribu mifano ya TypeScript: `npm install`, `npm run build`, `npm start`
-   - Hakikisha mabadiliko ya mazingira yamepangwa ipasavyo
-   - Angalia kama funguo za API zinafanya kazi na mifano ya msimbo
+   - Thibitisha kuwa vigeu vya mazingira vimesanidiwa ipasavyo
+   - Hakikisha funguo za API zinafanya kazi na mifano ya msimbo
 
 3. **Mifano ya Msimbo**:
-   - Hakikisha msimbo wote unaendesha bila makosa
-   - Jaribu na Azure OpenAI na API ya OpenAI inapobidi
-   - Hakikisha mifano inafanya kazi na Microsoft Foundry Models pale inapoungwa mkono
+   - Hakikisha msimbo wote unaendeshwa bila hitilafu
+   - Jaribu kwa Azure OpenAI na OpenAI API inapofaa
+   - Thibitisha kuwa mifano inafanya kazi na Microsoft Foundry Models pale inapoungwa mkono
 
-### Hakuna Majaribio ya Moja kwa Moja
+### Majaribio ya Kiotomatiki
 
-Hii ni hifadhi ya elimu inayojikita kwenye mafunzo na mifano. Hakuna majaribio ya kitengo au utekelezaji wa pamoja wa kuendesha. Uthibitishaji ni hasa:
-- Upimaji wa mikono wa mifano ya msimbo
-- GitHub Actions kwa uthibitishaji wa Markdown
-- Mapitio ya jamii ya maudhui ya elimu
+Endesha majaribio ya huduma za pamoja na ukaguzi wa urejeshaji wa mifano ya kisayansi kutoka kwenye mzizi wa hifadhi:
 
-## Miongozo ya Omba Mchango
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Ukaguzi wa kisayansi huendesha msimbo wa notebook kwa kutumia maktaba halisi za nambari na majibu bandia ya
+watoa huduma. Hauhakiki upatikanaji wa modeli zinazotumika moja kwa moja, vitambulisho au
+tabia ya huduma. Tenganisha ukaguzi wa watoa huduma wa moja kwa moja na usiwahi kuwasilisha siri zao.
+
+## Mwongozo wa Pull Request
 
 ### Kabla ya Kuwasilisha
 
-1. Jaribu mabadiliko ya msimbo kwa Python na TypeScript inapowezekana
-2. Endesha uthibitishaji wa Markdown (hufanyika moja kwa moja wakati wa PR)
-3. Hakikisha vitambulisho vya ufuatiliaji vipo kwa URL zote za Microsoft
-4. Kagua viungo vya ndani ni halali
-5. Hakikisha picha zimetajwa ipasavyo
+1. Jaribu mabadiliko ya msimbo katika Python na TypeScript inapofaa
+2. Endesha uthibitishaji wa Markdown (huanzishwa kiotomatiki kwenye PR)
+3. Hakikisha vitambulisho vya ufuatiliaji vipo kwenye URL zote za Microsoft
+4. Hakikisha viungo vya ndani ni sahihi
+5. Thibitisha kuwa marejeleo ya picha ni sahihi
 
 ### Muundo wa Kichwa cha PR
 
-- Tumia vichwa vinavyoelezea: `[Lesson 06] Rekebisha kosa la somo la Python` au `Sasisha README kwa somo la 08`
-- Taja nambari za masuala inapobidi: `Fixes #123`
+- Tumia vichwa vinavyoeleza vizuri: `[Lesson 06] Fix Python example typo` au `Update README for lesson 08`
+- Taja nambari za issue inapofaa: `Fixes #123`
 
 ### Maelezo ya PR
 
 - Eleza kilichobadilishwa na kwa nini
-- Taja masuala yanayohusiana
+- Weka kiungo cha issue zinazohusiana
 - Kwa mabadiliko ya msimbo, taja mifano iliyojaribiwa
-- Kwa PR za tafsiri, jumuisha faili zote kwa tafsiri kamili
+- Kwa PR za tafsiri, jumuisha faili zote ili tafsiri ikamilike
 
-### Mahitaji ya Michango
+### Masharti ya Kuchangia
 
-- Saini Microsoft CLA (hufanyika moja kwa moja kwenye PR ya kwanza)
-- Fanya fork ya hifadhi kwa akaunti yako kabla ya kufanya mabadiliko
-- PR moja kwa mabadiliko mantiki (usichanganye marekebisho yasiyohusiana)
-- Fanya PR zihakikishwe na ndogo inapowezekana
+- Saini Microsoft CLA (hufanyika kiotomatiki kwenye PR ya kwanza)
+- Nakili hifadhi kwenye akaunti yako kabla ya kufanya mabadiliko
+- PR moja kwa kila mabadiliko ya kimantiki (usiunganishe marekebisho yasiyohusiana)
+- Ikiwezekana, weka PR zikiwa na upeo finyu na ndogo
 
 ## Mtiririko wa Kazi wa Kawaida
 
 ### Kuongeza Mfano Mpya wa Msimbo
 
-1. Nenda kwenye saraka inayohusika ya somo
-2. Unda mfano ndani ya saraka ndogo ya `python/` au `typescript/`
+1. Nenda kwenye saraka ya somo husika
+2. Unda mfano katika `python/` au `typescript/` saraka ndogo
 3. Fuata kanuni ya majina: `{provider}-{example-name}.{py|ts|js}`
-4. Jaribu kwa kutumia funguo halisi za API
-5. Andika mabadiliko yoyote ya mazingira kwenye README ya somo
+4. Jaribu kwa kutumia vitambulisho halisi vya API
+5. Andika nyaraka za vigeu vipya vya mazingira katika README ya somo
 
-### Kusasisha Nyaraka
+### Kusasisha Hati
 
 1. Hariri README.md katika saraka ya somo
-2. Fuata miongozo ya Markdown (vitambulisho vya kufuatilia, viungo vya ndani)
-3. Sasisho la tafsiri hufanywa na GitHub Actions (usihariri kwa mikono)
-4. Jaribu viungo vyote ni halali
+2. Fuata miongozo ya Markdown (vitambulisho vya ufuatiliaji, viungo vya ndani)
+3. Usasishaji wa tafsiri hushughulikiwa na GitHub Actions (usiuhariri mwenyewe)
+4. Jaribu ili kuhakikisha viungo vyote ni sahihi
 
-### Kufanya kazi na Dev Containers
+### Kufanya Kazi na Dev Containers
 
-1. Hifadhi ina `.devcontainer/devcontainer.json`
-2. Script ya baada ya uundaji inasakinisha tegemezi za Python kiotomatiki
-3. Viendelezi vya Python na Jupyter vimesanidiwa awali
-4. Mazingira yanatokana na `mcr.microsoft.com/devcontainers/universal:2.11.2`
+1. Hifadhi hii inajumuisha `.devcontainer/devcontainer.json`
+2. Hati ya baada ya uundaji husakinisha vitegemezi vya Python kiotomatiki
+3. Viendelezi vya Python na Jupyter vimesanidiwa mapema
+4. Mazingira yanategemea `mcr.microsoft.com/devcontainers/universal:2.13`, huku Python 3.14.11 ikichaguliwa na kipengele cha Python
 
-## Ueneaji na Kuchapisha
+## Uwekaji na Uchapishaji
 
-Hii ni hifadhi ya kujifunza - hakuna mchakato wa ueneaji. Mitaala hutumiwa na:
+Hii ni hifadhi ya kujifunzia - haina mchakato wa uwekaji. Mtaala huu hutumiwa kupitia:
 
-1. **Hifadhi ya GitHub**: Upatikanaji wa moja kwa moja kwa msimbo na nyaraka
-2. **GitHub Codespaces**: Mazingira ya maendeleo ya papo hapo yenye usanidi wa awali
-3. **Microsoft Learn**: Maudhui yanaweza kusambazwa kwenye jukwaa rasmi la kujifunza
-4. **docsify**: Tovuti ya nyaraka inayojengwa kutoka Markdown (angalia `docsifytopdf.js` na `package.json`)
+1. **Hifadhi ya GitHub**: Ufikiaji wa moja kwa moja wa msimbo na hati
+2. **GitHub Codespaces**: Mazingira ya uendelezaji ya papo hapo yenye usanidi uliosanidiwa mapema
+3. **Microsoft Learn**: Maudhui yanaweza kusambazwa kwenye jukwaa rasmi la kujifunzia
+4. **docsify**: Tovuti ya hati iliyoundwa kutoka Markdown (tazama `docsifytopdf.js` na `package.json`)
 
-### Kujenga Tovuti ya Nyaraka
+### Kujenga Tovuti ya Hati
 
 ```bash
-# Tengeneza PDF kutoka kwa nyaraka (ikiwa inahitajika)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Utaftaji wa Matatizo
+## Utatuzi wa Matatizo
 
-### Masuala ya Kawaida
+### Matatizo ya Kawaida
 
-**Makosa ya Kuingiza Python**:
-- Hakikisha mazingira ya kibinafsi yamewashwa
+**Hitilafu za Uingizaji wa Python**:
+- Hakikisha mazingira ya mtandaoni yamewashwa
 - Endesha `pip install -r requirements.txt`
-- Kagua toleo la Python lisiwe chini ya 3.9
+- Hakikisha toleo la Python ni 3.12 au la baadaye (Python 3.14.11 inapendekezwa)
 
-**Makosa ya Kujengea TypeScript**:
-- Endesha `npm install` katika saraka maalum ya app
-- Hakikisha toleo la Node.js linafaa
-- Safisha `node_modules` na usakinishe tena inapobidi
+**Hitilafu za Ujenzi wa TypeScript**:
+- Endesha `npm install` katika saraka mahususi ya programu
+- Hakikisha toleo la Node.js linaoana
+- Futa `node_modules` na usakinishe upya ikihitajika
 
-**Makosa ya Uthibitishaji wa API**:
-- Hakikisha faili `.env` ipo na ina thamani sahihi
-- Kagua funguo za API zikiwa halali na hazijapungua muda wake
-- Hakikisha URL za sehemu za mwisho ni sahihi kwa eneo lako
+**Hitilafu za Uthibitishaji wa API**:
+- Thibitisha kuwa faili ya `.env` ipo na ina thamani sahihi
+- Hakikisha funguo za API ni halali na muda wake haujaisha
+- Hakikisha URL za endpoint ni sahihi kwa eneo lako
 
-**Mabadiliko ya Mazingira Yaliyokosekana**:
-- Nakili `.env.copy` hadi `.env`
+**Vigeu vya Mazingira Vinavyokosekana**:
+- Nakili `.env.copy` kwenda `.env`
 - Jaza thamani zote zinazohitajika kwa somo unalofanyia kazi
-- Anzisha tena programu baada ya kusasisha `.env`
+- Anzisha upya programu yako baada ya kusasisha `.env`
 
-## Rasilimali Zaidi
+## Rasilimali za Ziada
 
-- [Mwongozo wa Kusanidi Kozi](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Miongozo ya Kuchangia](./CONTRIBUTING.md)
-- [Kanuni za Tabia](./CODE_OF_CONDUCT.md)
-- [Sera ya Usalama](./SECURITY.md)
-- [Discord ya Azure AI](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Mkusanyiko wa Mifano ya Msimbo wa Juu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Mwongozo wa Usanidi wa Kozi](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Miongozo ya Kuchangia](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Kanuni za Maadili](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Sera ya Usalama](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
+- [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+- [Mkusanyiko wa Mifano ya Msimbo ya Kina](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Vidokezo Maalum vya Mradi
+## Vidokezo Mahususi vya Mradi
 
-- Hii ni **hifadhi ya elimu** inayolenga kujifunza, si msimbo wa uzalishaji
-- Mifano ni rahisi kwa makusudi na inalenga kufundisha dhana
-- Ubora wa msimbo umeunganishwa na uwazi wa elimu
-- Kila somo ni huru na linaweza kukamilishwa kwa kujitegemea
-- Hifadhi inaunga mkono watoa huduma wa API wengi: Azure OpenAI, OpenAI, Microsoft Foundry Models, na watoa huduma wa nje kama Foundry Local na Ollama
-- Maudhui ni mengi kwa lugha na yana mizunguko ya tafsiri ya moja kwa moja
-- Jumuiya hai kwenye Discord kwa maswali na msaada
+- Hii ni hifadhi ya **elimu** inayolenga kujifunza, si msimbo wa uzalishaji
+- Mifano imerahisishwa kimakusudi na kulenga kufundisha dhana
+- Ubora wa msimbo unasawazishwa na uwazi wa kielimu
+- Kila somo linajitosheleza na linaweza kukamilishwa kivyake
+- Hifadhi hii inaunga mkono watoa huduma wengi wa API: Azure OpenAI, OpenAI, Microsoft Foundry Models na watoa huduma wa nje ya mtandao kama Foundry Local na Ollama
+- Maudhui yanapatikana katika lugha nyingi kupitia mtiririko wa kazi wa tafsiri otomatiki
+- Jumuiya hai kwenye Discord kwa maswali na usaidizi
 
 ---
 

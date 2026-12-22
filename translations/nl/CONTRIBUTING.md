@@ -1,126 +1,146 @@
 # Bijdragen
 
-Dit project verwelkomt bijdragen en suggesties. Voor de meeste bijdragen moet je akkoord gaan met een Contributor License Agreement (CLA) waarin je verklaart dat je het recht hebt om, en daadwerkelijk, ons de rechten verleent om jouw bijdrage te gebruiken. Voor meer informatie, bezoek <https://cla.microsoft.com>.
+Dit project verwelkomt bijdragen en suggesties. Voor de meeste bijdragen moet je
+akkoord gaan met een Contributor License Agreement (CLA) waarin je verklaart dat je het recht hebt om
+en ons daadwerkelijk de rechten verleent om je bijdrage te gebruiken. Meer informatie vind je op
+<https://cla.microsoft.com>.
 
-> Belangrijk: bij het vertalen van tekst in deze repository, zorg er alsjeblieft voor dat je geen machinevertaling gebruikt. We zullen vertalingen via de community controleren, dus meld je alleen aan voor vertalingen in talen waarin je goed bent.
+> Belangrijk: gebruik bij het vertalen van tekst in deze repository geen machinevertaling. We controleren vertalingen via de community. Meld je daarom alleen aan om te vertalen naar talen die je goed beheerst.
 
-Wanneer je een pull request indient, bepaalt een CLA-bot automatisch of je een CLA moet aanleveren en voorziet het PR van de juiste aanduidingen (bijv. label, commentaar). Volg gewoon de instructies van de bot. Dit hoef je maar één keer te doen voor alle repositories die onze CLA gebruiken.
+Wanneer je een pull request indient, bepaalt een CLA-bot automatisch of je
+een CLA moet indienen en past de PR hierop aan (bijvoorbeeld met een label of opmerking). Volg gewoon de
+instructies van de bot. Dit hoef je maar één keer te doen voor alle repositories die onze CLA gebruiken.
 
 ## Gedragscode
 
-Dit project heeft de [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) aangenomen.  
-Voor meer informatie lees de [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) of neem contact op met [opencode@microsoft.com](mailto:opencode@microsoft.com) voor aanvullende vragen of opmerkingen.
+Dit project heeft de [Gedragscode voor opensourceprojecten van Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Lees voor meer informatie de [veelgestelde vragen over de Gedragscode](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) of neem contact op met [opencode@microsoft.com](mailto:opencode@microsoft.com) als je nog vragen of opmerkingen hebt.
 
 ## Vraag of probleem?
 
-Open alsjeblieft geen GitHub-issues voor algemene ondersteuningsvragen, aangezien de GitHub-lijst bedoeld is voor functieverzoeken en bugrapporten. Zo kunnen we daadwerkelijke problemen of bugs in de code beter volgen en houden we de algemene discussie gescheiden van de code zelf.
+Open geen GitHub-issues voor algemene ondersteuningsvragen. Gebruik de GitHub-lijst voor functieverzoeken en bugmeldingen. Zo kunnen we daadwerkelijke problemen of bugs in de code eenvoudiger bijhouden en algemene discussies gescheiden houden van de code zelf.
 
 ## Typfouten, problemen, bugs en bijdragen
 
-Wanneer je wijzigingen indient voor de Generative AI for Beginners repository, volg dan deze aanbevelingen:
+Volg deze aanbevelingen wanneer je wijzigingen indient voor de repository Generative AI for Beginners.
 
-* Fork altijd de repository naar je eigen account voordat je wijzigingen aanbrengt  
-* Combineer geen meerdere wijzigingen in één pull request. Dien bijvoorbeeld bugfixes en documentatie-updates in via aparte PR’s  
-* Als je pull request merge-conflicten toont, zorg er dan voor dat je lokale main een exacte kopie is van de main repository voordat je wijzigingen aanbrengt  
-* Als je een vertaling indient, maak dan één PR voor alle vertaalde bestanden, want we accepteren geen gedeeltelijke vertalingen van de inhoud  
-* Als je een typfout of documentatiecorrectie indient, kun je waar passend meerdere aanpassingen combineren in één PR
+* Fork de repository altijd naar je eigen account voordat je wijzigingen aanbrengt
+* Combineer geen meerdere wijzigingen in één pull request. Dien bijvoorbeeld bugfixes en documentatie-updates in afzonderlijke PR's in
+* Als er mergeconflicten optreden in je pull request, zorg er dan voor dat je lokale main overeenkomt met de main in de hoofdrepository voordat je wijzigingen aanbrengt
+* Als je een vertaling indient, maak dan één PR voor alle vertaalde bestanden. We accepteren geen gedeeltelijke vertalingen van de inhoud
+* Als je een typefout of documentatiefout corrigeert, kun je waar passend wijzigingen combineren in één PR
 
-## Algemene richtlijnen voor schrijven
+## Redactionele reikwijdte en producten van derden
 
-- Zorg dat al je URL’s tussen vierkante haken staan gevolgd door haakjes zonder extra spaties `[](../..)`.  
-- Zorg dat relatieve links (links naar andere bestanden en mappen in de repository) beginnen met `./` voor een bestand of map in de huidige werkmap, of `../` voor een bestand of map in een bovenliggende werkmap.  
-- Zorg dat relatieve links een tracking-ID bevatten (bijv. `?` of `&` gevolgd door `wt.mc_id=` of `WT.mc_id=`) aan het einde.  
-- Zorg dat URL’s van de volgende domeinen _github.com, microsoft.com, visualstudio.com, aka.ms, en azure.com_ een tracking-ID bevatten (bijv. `?` of `&` gevolgd door `wt.mc_id=` of `WT.mc_id=`) aan het einde.  
-- Zorg dat je links geen land-specifieke locale bevatten (bijv. `/en-us/` of `/en/`).  
-- Zorg dat alle afbeeldingen in de map `./images` staan.  
-- Zorg dat afbeeldingen beschrijvende namen hebben met Engelse letters, cijfers en streepjes.
+Deze leergang richt zich op Microsoft-technologieën en leveranciersneutrale open standaarden. Bijdragen moeten een duidelijk educatief doel dienen en mogen niet hoofdzakelijk bedoeld zijn om een commercieel product, gehoste service, modelrouter, SDK, MCP-server of ander leveranciersspecifiek aanbod van derden te introduceren of te promoten.
 
-## GitHub Workflows
+Er mag worden verwezen naar opensourcesoftware en afhankelijkheden van derden wanneer die nodig zijn om een open standaard of interoperabiliteitsscenario uit te leggen, neutraal worden gepresenteerd en niet draaien om het product of gehoste eindpunt van een leverancier. Bevat je voorgestelde bijdrage een leveranciersspecifiek product of een leveranciersspecifieke service, open dan een issue en vraag toestemming aan de maintainers voordat je een pull request indient.
 
-Wanneer je een pull request indient, worden vier verschillende workflows geactiveerd om bovenstaande regels te controleren.  
-Volg gewoon de instructies hieronder om de workflow-controles te doorstaan.
+Bijdragers moeten relevante dienstverbanden, eigendom, sponsoring of andere banden met een product of service waarnaar in hun bijdrage wordt verwezen, bekendmaken. Doe geen ongefundeerde uitspraken over prijzen, prestaties, beveiliging, privacy of vergelijkingen. Uitvoerbare voorbeelden mogen niet standaard gegevens van cursisten verzenden of via een externe service van derden openbare acties uitvoeren.
 
-- [Check Broken Relative Paths](../..)  
-- [Check Paths Have Tracking](../..)  
-- [Check URLs Have Tracking](../..)  
-- [Check URLs Don't Have Locale](../..)
+## Algemene schrijfrichtlijnen
 
-### Check Broken Relative Paths
+- Zorg ervoor dat al je URL's tussen vierkante haken staan, gevolgd door haakjes, zonder extra spaties eromheen of erin `[]()`.
+- Zorg ervoor dat elke relatieve link (dat wil zeggen, links naar andere bestanden en mappen in de repository) begint met een `./` die verwijst naar een bestand of map in de huidige werkmap, of met een `../` die verwijst naar een bestand of map in een bovenliggende werkmap.
+- Zorg ervoor dat elke relatieve link (dat wil zeggen, links naar andere bestanden en mappen in de repository) een tracking-ID bevat (namelijk `?` of `&` dan `wt.mc_id=` of `WT.mc_id=`) aan het einde ervan. Links naar de gegenereerde `translations/` map zijn vrijgesteld van tracking-ID's, maar moeten nog steeds naar bestaande bestanden verwijzen.
+- Zorg ervoor dat URL's van de volgende domeinen _github.com, microsoft.com, visualstudio.com, aka.ms en azure.com_ een tracking-ID bevatten (namelijk `?` of `&` dan `wt.mc_id=` of `WT.mc_id=`) aan het einde ervan.
+- Zorg ervoor dat je links geen landgebonden taalinstelling bevatten (namelijk `/en-us/` of `/en/`).
+- Zorg ervoor dat alle afbeeldingen worden opgeslagen in de `./images` map.
+- Geef afbeeldingen beschrijvende namen met Engelse letters, cijfers en streepjes.
 
-Deze workflow controleert of relatieve paden in je bestanden werken.  
-Deze repository wordt gehost op GitHub Pages, dus je moet heel zorgvuldig zijn bij het typen van links die alles aan elkaar verbinden, zodat niemand naar de verkeerde plek wordt geleid.
+## GitHub-workflows
 
-Om te controleren of je links goed werken, gebruik je gewoon VS Code.
+Zie voor het instellen van PDF-export en het onderhoud van TypeScript-afhankelijkheden
+[Repositoryhulpmiddelen](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-Bijvoorbeeld, als je met je muis over een link in je bestanden zweeft, krijg je de optie om de link te volgen door op **ctrl + klik** te drukken.
+Wanneer je een pull request indient, worden vier verschillende workflows gestart om de bovenstaande regels te controleren.
+Volg gewoon de instructies hier om de workflowcontroles te doorstaan.
 
-![VS code follow links screenshot](../../translated_images/nl/vscode-follow-link.85520ab6a1237adc.webp)
+- [Controleren op ongeldige relatieve paden](#check-broken-relative-paths)
+- [Controleren op tracking in paden](#check-paths-have-tracking)
+- [Controleren op tracking in URL's](#check-urls-have-tracking)
+- [Controleren of URL's geen taalinstelling bevatten](#check-urls-dont-have-locale)
 
-Als je op een link klikt en deze werkt lokaal niet, dan zal de workflow ook falen en werkt het niet op GitHub.
+### Controleren op ongeldige relatieve paden
 
-Om dit op te lossen, probeer de link te typen met behulp van VS Code.
+Deze workflow controleert of alle relatieve paden in je bestanden werken.
+Deze repository wordt gepubliceerd op GitHub Pages. Let dus goed op wanneer je links invoert die alles met elkaar verbinden, zodat je niemand naar de verkeerde plek verwijst.
 
-Wanneer je `./` of `../` typt, zal VS Code je opties tonen op basis van wat je hebt getypt.
+Controleer eenvoudig met VS Code of je links goed werken.
 
-![VS code select relative path screenshot](../../translated_images/nl/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Wanneer je bijvoorbeeld de aanwijzer op een link in je bestanden houdt, krijg je de optie om de link te volgen door te klikken met **Ctrl**
 
-Volg het pad door te klikken op het gewenste bestand of map, zo weet je zeker dat je pad niet verbroken is.
+![Schermafbeelding van het volgen van links in VS Code](../../translated_images/nl/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Zodra je het juiste relatieve pad hebt toegevoegd, sla je op en push je je wijzigingen. De workflow wordt dan opnieuw geactiveerd om je wijzigingen te controleren.  
-Als je de controle doorstaat, ben je klaar.
+Als je op een link klikt en deze lokaal niet werkt, zal de workflow zeker mislukken en werkt de link ook niet op GitHub.
 
-### Check Paths Have Tracking
+Probeer de link met behulp van VS Code in te voeren om dit probleem op te lossen.
 
-Deze workflow controleert of relatieve paden tracking bevatten.  
-Deze repository wordt gehost op GitHub Pages, dus we moeten het verkeer tussen verschillende bestanden en mappen volgen.
+Wanneer je `./` of `../` typt, vraagt VS Code je een van de beschikbare opties te kiezen op basis van wat je hebt ingevoerd.
 
-Controleer of je relatieve paden de tekst `?wt.mc_id=` aan het einde bevatten.  
-Als dit is toegevoegd, slaag je voor deze controle.
+![Schermafbeelding van het selecteren van een relatief pad in VS Code](../../translated_images/nl/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Zo niet, dan krijg je mogelijk de volgende foutmelding.
+Volg het pad door op het gewenste bestand of de gewenste map te klikken. Zo weet je zeker dat je pad geldig is.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/nl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+Nadat je het juiste relatieve pad hebt toegevoegd, sla je je wijzigingen op en push je ze. De workflow wordt dan opnieuw gestart om je wijzigingen te controleren.
+Als je de controle doorstaat, kun je verder.
 
-Om dit op te lossen, open je het bestandspad dat de workflow heeft gemarkeerd en voeg je de tracking-ID toe aan het einde van de relatieve paden.
+### Controleren op tracking in paden
 
-Sla op en push je wijzigingen, de workflow wordt opnieuw geactiveerd om te controleren.  
-Als je slaagt, ben je klaar.
+Deze workflow controleert of relatieve paden tracking-ID's bevatten, behalve links naar de gegenereerde `translations/` map. De controle op ongeldige paden controleert deze vertaaldoelen nog steeds.
+Deze repository wordt gepubliceerd op GitHub Pages. Daarom moeten we de verplaatsingen tussen de verschillende bestanden en mappen bijhouden.
 
-### Check URLs Have Tracking
+Controleer eenvoudig of je relatieve paden tracking bevatten door te kijken of de volgende tekst `?wt.mc_id=` aan het einde van het pad staat.
+Als deze aan je relatieve paden is toegevoegd, slaag je voor deze controle.
 
-Deze workflow controleert of web-URL’s tracking bevatten.  
-Deze repository is voor iedereen toegankelijk, dus je moet het verkeer kunnen volgen om te weten waar het vandaan komt.
+Anders krijg je mogelijk de volgende foutmelding.
 
-Controleer of je URL’s de tekst `?wt.mc_id=` aan het einde bevatten.  
-Als dit is toegevoegd, slaag je voor deze controle.
+![Schermafbeelding van een GitHub-opmerking over ontbrekende tracking in paden](../../translated_images/nl/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Zo niet, dan krijg je mogelijk de volgende foutmelding.
+Open het bestandspad dat de workflow heeft gemarkeerd en voeg de tracking-ID aan het einde van de relatieve paden toe om dit probleem op te lossen.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/nl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+Nadat je de tracking-ID hebt toegevoegd, sla je je wijzigingen op en push je ze. De workflow wordt dan opnieuw gestart om je wijzigingen te controleren.
+Als je de controle doorstaat, kun je verder.
 
-Om dit op te lossen, open je het bestandspad dat de workflow heeft gemarkeerd en voeg je de tracking-ID toe aan het einde van de URL’s.
+### Controleren op tracking in URL's
 
-Sla op en push je wijzigingen, de workflow wordt opnieuw geactiveerd om te controleren.  
-Als je slaagt, ben je klaar.
+Deze workflow controleert of elke web-URL tracking bevat.
+Deze repository is voor iedereen beschikbaar. Zorg er daarom voor dat de toegang wordt bijgehouden, zodat we weten waar het verkeer vandaan komt.
 
-### Check URLs Don't Have Locale
+Controleer eenvoudig of je URL's tracking bevatten door te kijken of de volgende tekst `?wt.mc_id=` aan het einde van de URL staat.
+Als deze aan je URL's is toegevoegd, slaag je voor deze controle.
 
-Deze workflow controleert of web-URL’s geen land-specifieke locale bevatten.  
-Deze repository is wereldwijd beschikbaar, dus je moet ervoor zorgen dat je geen land-specifieke locale in URL’s opneemt.
+Anders krijg je mogelijk de volgende foutmelding.
 
-Controleer of je URL’s niet de tekst `/en-us/` of `/en/` of een andere taal-locale bevatten.  
-Als dit niet voorkomt, slaag je voor deze controle.
+![Schermafbeelding van een GitHub-opmerking over ontbrekende tracking in URL's](../../translated_images/nl/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Zo niet, dan krijg je mogelijk de volgende foutmelding.
+Open het bestandspad dat de workflow heeft gemarkeerd en voeg de tracking-ID aan het einde van de URL's toe om dit probleem op te lossen.
 
-![GitHub check country locale comment screenshot](../../translated_images/nl/github-check-country-locale-comment.2f4fe93228161dee.webp)
+Nadat je de tracking-ID hebt toegevoegd, sla je je wijzigingen op en push je ze. De workflow wordt dan opnieuw gestart om je wijzigingen te controleren.
+Als je de controle doorstaat, kun je verder.
 
-Om dit op te lossen, open je het bestandspad dat de workflow heeft gemarkeerd en verwijder je de land-specifieke locale uit de URL’s.
+### Controleren of URL's geen taalinstelling bevatten
 
-Sla op en push je wijzigingen, de workflow wordt opnieuw geactiveerd om te controleren.  
-Als je slaagt, ben je klaar.
+Deze workflow controleert of web-URL's geen landgebonden taalinstelling bevatten.
+Deze repository is overal ter wereld beschikbaar. Zorg er daarom voor dat URL's niet de taalinstelling van je land bevatten.
+
+Controleer eenvoudig of je URL's geen landgebonden taalinstelling bevatten door te kijken of de volgende tekst `/en-us/` of `/en/` of een andere taalinstelling ergens in de URL voorkomt.
+Als deze niet in je URL's voorkomt, slaag je voor deze controle.
+
+Anders krijg je mogelijk de volgende foutmelding.
+
+![Schermafbeelding van een GitHub-opmerking over een landgebonden taalinstelling](../../translated_images/nl/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+
+Open het bestandspad dat de workflow heeft gemarkeerd en verwijder de landgebonden taalinstelling uit de URL's om dit probleem op te lossen.
+
+Nadat je de landgebonden taalinstelling hebt verwijderd, sla je je wijzigingen op en push je ze. De workflow wordt dan opnieuw gestart om je wijzigingen te controleren.
+Als je de controle doorstaat, kun je verder.
 
 Gefeliciteerd! We nemen zo snel mogelijk contact met je op met feedback over je bijdrage.
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsdienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

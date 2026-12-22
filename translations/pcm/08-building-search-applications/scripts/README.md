@@ -1,34 +1,34 @@
-# Transcription data prep
+# Prepare transcription data
 
-Di transcription data prep scripts dey download YouTube video transcripts and prepare dem for use wit di Semantic Search wit OpenAI Embeddings and Functions sample.
+The transcription data prep scripts dey download transcripts for YouTube videos and prepare dem make dem fit work with the Semantic Search with OpenAI Embeddings and Functions sample.
 
-Di transcription data prep scripts don tested for di latest releases Windows 11, macOS Ventura and Ubuntu 22.04 (and above).
+Dem don test the transcription data prep scripts for the latest releases of Windows 11, macOS Ventura and Ubuntu 22.04 (and newer).
 
-## Create required Azure OpenAI Service resources
+## Create the Azure OpenAI Service resources wey you need
 
 > [!IMPORTANT]
-> We dey suggest make you update di Azure CLI to di latest version so dat e go fit work well wit OpenAI
+> We suggest make you update Azure CLI to the latest version so e go work well with OpenAI
 > See [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Create resource group
+1. Create one resource group
 
 > [!NOTE]
-> For dis instructions, we dey use di resource group wey dem call "semantic-video-search" for East US.
-> You fit change di name of di resource group, but if you dey change di location for di resources,
-> make you check di [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> For these instructions, we dey use the resource group wey dem name "semantic-video-search" for East US.
+> You fit change the resource group name, but if you dey change the location for the resources, 
+> check [the model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Create Azure OpenAI Service resource.
+1. Create one Azure OpenAI Service resource.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Get di endpoint and keys wey you go use for dis application
+1. Get the endpoint and keys wey this application go use
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Deploy di models wey follow:
-   - `text-embedding-ada-002` version `2` or higher, wey dem name `text-embedding-ada-002`
+1. Deploy these models:
+   - `text-embedding-3-small` version `1`, wey dem name `text-embedding-3-small`
    - `gpt-5-mini` wey dem name `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Required software
+## Software wey you need
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) or higher
+- [Python 3.12 or newer](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); we recommend Python 3.14.11 for a new environment.
 
 ## Environment variables
 
-Di following environment variables you need to run di YouTube transcription data prep scripts.
+You need these environment variables to run the YouTube transcription data prep scripts.
 
 ### For Windows
 
-We recommend say add di variables to your `user` environment variables.
+We recommend make you add the variables to your `user` environment variables.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` for [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- You fit add di environment variables to your PowerShell profile.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### For Linux and macOS
 
-We recommend say add di following exports to your `~/.bashrc` or `~/.zshrc` file.
+We recommend make you add these exports to your `~/.bashrc` or `~/.zshrc` file.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Install di required Python libraries
+## Install the Python libraries wey you need
 
-1. Install di [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) if e never install before.
-1. From `Terminal` window, clone di sample to your preferred repo folder.
+The data-preparation scripts dey inside this repository; you no need to clone another sample repository. From the repository root, go inside the scripts folder and create one virtual environment.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+For Windows:
 
-1. Enter di `data_prep` folder.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+For macOS and Linux:
 
-1. Create Python virtual environment.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    For Windows:
+## Run the YouTube transcription data prep scripts
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    For macOS and Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Activate di Python virtual environment.
-
-   For Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   For macOS and Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Install di required libraries.
-
-   For Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   For macOS and Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Run di YouTube transcription data prep scripts
+Run the command for your operating system from the `08-building-search-applications/scripts` folder. The scripts dey call the YouTube Data API and Azure OpenAI, and this fit cost money.
 
 ### For Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### For macOS and Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Dem dey write the three-minute search index to `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

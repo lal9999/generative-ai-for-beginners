@@ -1,21 +1,21 @@
-# Подготовка на данни за транскрипция
+# Подготовка на данните за транскрипция
 
-Скриптовете за подготовка на данни за транскрипция изтеглят транскрипции на видеоклипове от YouTube и ги подготвят за използване с примера Semantic Search с OpenAI Embeddings и Функции.
+Скриптовете за подготовка на данните за транскрипция изтеглят транскрипции на видеоклипове от YouTube и ги подготвят за използване с примерното приложение за семантично търсене с вграждания и функции на OpenAI.
 
-Скриптовете за подготовка на данни за транскрипция са тествани под последните версии на Windows 11, macOS Ventura и Ubuntu 22.04 (и по-нови).
+Скриптовете за подготовка на данните за транскрипция са тествани с най-новите версии на Windows 11, macOS Ventura и Ubuntu 22.04 (и по-нови версии).
 
 ## Създаване на необходимите ресурси в Azure OpenAI Service
 
 > [!IMPORTANT]
-> Препоръчваме да актуализирате Azure CLI до последната версия, за да осигурите съвместимост с OpenAI
-> Вижте [Документация](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Препоръчваме да актуализирате Azure CLI до най-новата версия, за да осигурите съвместимост с OpenAI
+> Вижте [документацията](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Създайте група ресурси
+1. Създаване на група ресурси
 
 > [!NOTE]
-> За тези инструкции използваме групата ресурси с име "semantic-video-search" в регион East US.
-> Можете да промените името на групата ресурси, но при смяна на местоположението на ресурсите,
-> проверете [таблицата с наличност на модели](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> За тези инструкции използваме групата ресурси с име „semantic-video-search“ в региона East US.
+> Можете да промените името на групата ресурси, но когато променяте местоположението на ресурсите, 
+> проверете [таблицата за наличност на моделите](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Получете крайна точка и ключове за използване в това приложение
+1. Получете крайната точка и ключовете за използване в това приложение
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Разположете следните модели:
-   - `text-embedding-ada-002` версия `2` или по-нова, с име `text-embedding-ada-002`
+   - `text-embedding-3-small` версия `1`, с име `text-embedding-3-small`
    - `gpt-5-mini` с име `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Изискван софтуер
+## Необходим софтуер
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) или по-нова версия
+- [Python 3.12 или по-нова версия](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); за нова среда се препоръчва Python 3.14.11.
 
 ## Променливи на средата
 
-Следните променливи на средата са необходими за стартиране на скриптовете за подготовка на данните за транскрипция от YouTube.
+За изпълнението на скриптовете за подготовка на данните за транскрипция от YouTube са необходими следните променливи на средата.
 
 ### В Windows
 
-Препоръчваме да добавите променливите към потребителските променливи на средата.
+Препоръчваме да добавите променливите към вашите `user` променливи на средата.
 `Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` за [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Можете да добавите променливите на средата към вашия PowerShell профил.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<your Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<your Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<your Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<your Google developer API key>"
-``` -->
 
 ### В Linux и macOS
 
-Препоръчваме да добавите следните експорти във вашия файл `~/.bashrc` или `~/.zshrc`.
+Препоръчваме да добавите следните команди за експортиране към вашия `~/.bashrc` или `~/.zshrc` файл.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Инсталиране на необходимите Python библиотеки
+## Инсталиране на необходимите библиотеки на Python
 
-1. Инсталирайте [git клиент](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), ако още не е инсталиран.
-1. Отворете прозорец `Terminal` и клонирайте примера в предпочитаната от вас папка за репо.
+Скриптовете за подготовка на данните са включени в това хранилище; не е необходимо да клонирате отделно примерно хранилище. От основната директория на хранилището отворете папката със скриптовете и създайте виртуална среда.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+В Windows:
 
-1. Отидете в папката `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+В macOS и Linux:
 
-1. Създайте виртуална Python среда.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    В Windows:
+## Изпълнение на скриптовете за подготовка на данните за транскрипция от YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    В macOS и Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Активирайте виртуалната Python среда.
-
-   В Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   В macOS и Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Инсталирайте необходимите библиотеки.
-
-   В Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   В macOS и Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Стартирайте скриптовете за подготовка на данни за транскрипция от YouTube
+Изпълнете командата за вашата операционна система от папката `08-building-search-applications/scripts` папка. Скриптовете извикват YouTube Data API и Azure OpenAI, което може да доведе до такси.
 
 ### В Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### В macOS и Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Триминутният индекс за търсене се записва в `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

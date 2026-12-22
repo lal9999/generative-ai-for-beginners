@@ -1,101 +1,101 @@
-# Membangun Aplikasi Carian
+# Membina Aplikasi Carian
 
-[![Pengenalan kepada AI Generatif dan Model Bahasa Besar](../../../translated_images/ms/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Pengenalan kepada AI Generatif dan Model Bahasa Besar](../../../translated_images/ms/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
 > > _Klik imej di atas untuk menonton video pelajaran ini_
 
-Ada lebih banyak lagi mengenai LLM selain chatbot dan penjanaan teks. Anda juga boleh membina aplikasi carian menggunakan Embeddings. Embeddings adalah representasi berangka bagi data yang juga dikenali sebagai vektor, dan boleh digunakan untuk carian semantik bagi data.
+LLM bukan sekadar chatbot dan penjanaan teks. Anda juga boleh membina aplikasi carian menggunakan Embedding. Embedding ialah perwakilan berangka bagi data, yang juga dikenali sebagai vektor, dan boleh digunakan untuk carian semantik data.
 
-Dalam pelajaran ini, anda akan membina aplikasi carian untuk syarikat permulaan pendidikan kami. Syarikat permulaan kami adalah sebuah organisasi bukan berkeuntungan yang menyediakan pendidikan percuma kepada pelajar di negara membangun. Syarikat permulaan kami mempunyai sejumlah besar video YouTube yang boleh digunakan oleh pelajar untuk belajar tentang AI. Syarikat permulaan kami ingin membina aplikasi carian yang membolehkan pelajar mencari video YouTube dengan menaip soalan.
+Dalam pelajaran ini, anda akan membina aplikasi carian untuk syarikat pemula pendidikan kami. Syarikat pemula kami ialah organisasi bukan untung yang menyediakan pendidikan percuma kepada pelajar di negara membangun. Syarikat pemula kami mempunyai banyak video YouTube yang boleh digunakan oleh pelajar untuk belajar tentang AI. Syarikat pemula kami ingin membina aplikasi carian yang membolehkan pelajar mencari video YouTube dengan menaip soalan.
 
-Contohnya, seorang pelajar mungkin menaip 'Apakah Jupyter Notebooks?' atau 'Apakah Azure ML' dan aplikasi carian akan memaparkan senarai video YouTube yang berkaitan dengan soalan tersebut, dan lebih baik lagi, aplikasi carian akan memaparkan pautan ke tempat dalam video di mana jawapan bagi soalan tersebut terletak.
+Contohnya, pelajar mungkin menaip 'Apakah Jupyter Notebooks?' atau 'Apakah Azure ML' dan aplikasi carian akan memaparkan senarai video YouTube yang berkaitan dengan soalan tersebut. Lebih baik lagi, aplikasi carian akan memaparkan pautan ke bahagian dalam video yang mengandungi jawapan kepada soalan itu.
 
 ## Pengenalan
 
 Dalam pelajaran ini, kita akan membincangkan:
 
-- Carian Semantik vs Carian Kata Kunci.
-- Apakah Text Embeddings.
-- Membina Indeks Text Embeddings.
-- Mencari dalam Indeks Text Embeddings.
+- Carian semantik berbanding carian kata kunci.
+- Apakah itu Text Embeddings.
+- Mencipta indeks Text Embeddings.
+- Mencari dalam indeks Text Embeddings.
 
 ## Matlamat Pembelajaran
 
-Selepas menyelesaikan pelajaran ini, anda akan mampu:
+Selepas melengkapkan pelajaran ini, anda akan dapat:
 
-- Membezakan antara carian semantik dan carian kata kunci.
-- Menjelaskan apa itu Text Embeddings.
-- Membangun aplikasi menggunakan Embeddings untuk mencari data.
+- Membezakan carian semantik daripada carian kata kunci.
+- Menerangkan maksud Text Embeddings.
+- Mencipta aplikasi yang menggunakan Embedding untuk mencari data.
 
 ## Mengapa membina aplikasi carian?
 
-Membangun aplikasi carian akan membantu anda memahami cara menggunakan Embeddings untuk mencari data. Anda juga akan belajar bagaimana membina aplikasi carian yang boleh digunakan oleh pelajar untuk mendapatkan maklumat dengan cepat.
+Mencipta aplikasi carian akan membantu anda memahami cara menggunakan Embedding untuk mencari data. Anda juga akan belajar cara membina aplikasi carian yang boleh digunakan oleh pelajar untuk mencari maklumat dengan cepat.
 
-Pelajaran ini termasuk Indeks Embedding bagi transkrip YouTube untuk saluran YouTube Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1). AI Show adalah saluran YouTube yang mengajar anda tentang AI dan pembelajaran mesin. Indeks Embedding mengandungi Embeddings bagi setiap transkrip YouTube sehingga Okt 2023. Anda akan menggunakan Indeks Embedding untuk membina aplikasi carian bagi syarikat permulaan kami. Aplikasi carian mengembalikan pautan ke tempat dalam video di mana jawapan kepada soalan ditemui. Ini adalah cara terbaik untuk pelajar mendapatkan maklumat yang mereka perlukan dengan cepat.
+Pelajaran ini menyertakan indeks Embedding bagi transkrip YouTube daripada saluran [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) . AI Show ialah saluran YouTube yang mengajar anda tentang AI dan pembelajaran mesin. Indeks Embedding mengandungi Embedding bagi setiap transkrip YouTube sehingga Oktober 2023. Anda akan menggunakan Indeks Embedding untuk membina aplikasi carian bagi syarikat pemula kami. Aplikasi carian ini memaparkan pautan ke bahagian dalam video yang mengandungi jawapan kepada soalan tersebut. Ini cara yang bagus untuk pelajar mencari maklumat yang diperlukan dengan cepat.
 
-Berikut adalah contoh pertanyaan semantik bagi soalan 'bolehkah anda menggunakan rstudio dengan azure ml?'. Semak url YouTube, anda akan melihat url mengandungi cap masa yang membawa anda ke tempat dalam video di mana jawapan bagi soalan itu terletak.
+Berikut ialah contoh pertanyaan semantik untuk soalan 'bolehkah anda menggunakan rstudio dengan azure ml?'. Lihat URL YouTube itu; anda akan nampak URL tersebut mengandungi cap masa yang membawa anda ke bahagian dalam video yang mengandungi jawapan kepada soalan itu.
 
-![Pertanyaan semantik untuk soalan "bolehkah anda menggunakan rstudio dengan Azure ML"](../../../translated_images/ms/query-results.bb0480ebf025fac6.webp)
+![Pertanyaan semantik untuk soalan "bolehkah anda menggunakan rstudio dengan Azure ML"](../../../translated_images/ms/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
-## Apakah carian semantik?
+## Apakah itu carian semantik?
 
-Kini anda mungkin tertanya-tanya, apakah carian semantik? Carian semantik adalah teknik carian yang menggunakan semantik, atau maksud, perkataan dalam pertanyaan untuk memaparkan hasil yang relevan.
+Anda mungkin tertanya-tanya, apakah itu carian semantik? Carian semantik ialah teknik carian yang menggunakan semantik, atau maksud, perkataan dalam pertanyaan untuk memaparkan hasil yang berkaitan.
 
-Berikut adalah contoh carian semantik. Katakan anda ingin membeli kereta, anda mungkin mencari 'kereta impian saya', carian semantik memahami bahawa anda bukan `bermimpi` tentang kereta, tetapi sebenarnya anda sedang mencari kereta `ideal` anda. Carian semantik memahami niat anda dan memaparkan hasil yang relevan. Pilihan lain ialah `carian kata kunci` yang akan mencari secara literal mimpi mengenai kereta dan sering mengembalikan hasil yang tidak relevan.
+Berikut ialah contoh carian semantik. Katakan anda ingin membeli kereta. Anda mungkin mencari 'kereta idaman saya'; carian semantik memahami bahawa anda bukan `dreaming` mencari mimpi tentang kereta, sebaliknya anda ingin membeli kereta idaman anda `ideal` . Carian semantik memahami niat anda lalu memaparkan hasil yang berkaitan. Alternatifnya ialah `keyword search` yang akan mencari secara literal mimpi tentang kereta dan sering memaparkan hasil yang tidak berkaitan.
 
-## Apakah Text Embeddings?
+## Apakah itu Text Embeddings?
 
-[Text embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) adalah teknik representasi teks yang digunakan dalam [natural language processing](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Text embeddings adalah representasi berangka semantik bagi teks. Embeddings digunakan untuk mewakili data dalam cara yang mudah difahami mesin. Terdapat banyak model untuk membina text embeddings, dalam pelajaran ini, kita akan fokus pada menjana embeddings menggunakan Model Embedding OpenAI.
+[Text embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) ialah teknik perwakilan teks yang digunakan dalam [pemprosesan bahasa semula jadi](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Text embeddings ialah perwakilan berangka semantik bagi teks. Embedding digunakan untuk mewakili data dengan cara yang mudah difahami oleh mesin. Terdapat banyak model untuk membina text embeddings; dalam pelajaran ini, kita akan menumpukan pada penjanaan embedding menggunakan OpenAI Embedding Model.
 
-Berikut adalah contoh, bayangkan teks berikut adalah dalam transkrip daripada satu episod di saluran YouTube AI Show:
+Sebagai contoh, bayangkan teks berikut terdapat dalam transkrip salah satu episod di saluran YouTube AI Show:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Kami akan menghantar teks kepada OpenAI Embedding API dan ia akan mengembalikan embedding berikut terdiri daripada 1536 nombor iaitu vektor. Setiap nombor dalam vektor mewakili aspek berbeza bagi teks tersebut. Untuk ringkasan, berikut adalah 10 nombor pertama dalam vektor itu.
+Kita akan menghantar teks itu kepada OpenAI Embedding API, yang akan memulangkan embedding berikut yang terdiri daripada 1536 nombor, atau dikenali sebagai vektor. Setiap nombor dalam vektor mewakili aspek teks yang berbeza. Untuk ringkasnya, berikut ialah 10 nombor pertama dalam vektor tersebut.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Bagaimana Indeks Embedding dicipta?
+## Bagaimanakah indeks Embedding dicipta?
 
-Indeks Embedding bagi pelajaran ini dicipta dengan beberapa skrip Python. Anda boleh menemui skrip ini bersama arahan dalam [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) dalam folder 'scripts' bagi pelajaran ini. Anda tidak perlu menjalankan skrip ini untuk menyelesaikan pelajaran kerana Indeks Embedding disediakan untuk anda.
+Indeks Embedding untuk pelajaran ini dicipta menggunakan beberapa skrip Python. Anda akan menemui skrip tersebut bersama arahan dalam [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) dalam folder 'scripts` bagi pelajaran ini. Anda tidak perlu menjalankan skrip ini untuk melengkapkan pelajaran kerana Indeks Embedding telah disediakan untuk anda.
 
-Skrip melakukan operasi berikut:
+Skrip tersebut menjalankan operasi berikut:
 
-1. Transkrip setiap video YouTube dalam senarai main [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) dimuat turun.
-2. Menggunakan [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), cubaan dibuat untuk mengekstrak nama penceramah dari 3 minit pertama transkrip YouTube. Nama penceramah bagi setiap video disimpan dalam Indeks Embedding yang dinamakan `embedding_index_3m.json`.
-3. Teks transkrip kemudian dibahagikan kepada **segmen teks 3 minit**. Segmen itu termasuk kira-kira 20 perkataan bertindih dari segmen seterusnya untuk memastikan Embedding bagi segmen itu tidak terputus dan memberi konteks carian yang lebih baik.
-4. Setiap segmen teks dihantar ke OpenAI Chat API untuk meringkaskan teks kepada 60 perkataan. Ringkasan juga disimpan dalam Indeks Embedding `embedding_index_3m.json`.
-5. Akhir sekali, teks segmen dihantar ke OpenAI Embedding API. Embedding API mengembalikan vektor 1536 nombor yang mewakili makna semantik segmen itu. Segmen bersama vektor Embedding OpenAI disimpan dalam Indeks Embedding `embedding_index_3m.json`.
+1. Transkrip bagi setiap video YouTube dalam senarai main [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) akan dimuat turun.
+2. Dengan menggunakan [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), nama penceramah cuba diekstrak daripada tiga minit pertama transkrip YouTube. Nama penceramah bagi setiap video disimpan dalam Indeks Embedding bernama `embedding_index_3m.json`.
+3. Teks transkrip kemudian dibahagikan kepada segmen teks sepanjang **3 minit**. Segmen tersebut merangkumi kira-kira 20 perkataan yang bertindih daripada segmen seterusnya untuk memastikan Embedding bagi segmen itu tidak terpotong dan memberikan konteks carian yang lebih baik.
+4. Setiap segmen teks kemudian dihantar kepada OpenAI Chat API untuk diringkaskan menjadi 60 perkataan. Ringkasan itu juga disimpan dalam Indeks Embedding `embedding_index_3m.json`.
+5. Akhir sekali, teks segmen dihantar kepada OpenAI Embedding API. Embedding API memulangkan vektor yang mengandungi 1536 nombor yang mewakili maksud semantik segmen tersebut. Segmen itu bersama vektor OpenAI Embedding disimpan dalam Indeks Embedding `embedding_index_3m.json`.
 
 ### Pangkalan Data Vektor
 
-Untuk memudahkan pelajaran, Indeks Embedding disimpan dalam fail JSON dinamakan `embedding_index_3m.json` dan dimuatkan ke dalam Pandas DataFrame. Walau bagaimanapun, dalam produksi, Indeks Embedding akan disimpan dalam pangkalan data vektor seperti [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), antaranya.
+Untuk memudahkan pelajaran ini, Indeks Embedding disimpan dalam fail JSON bernama `embedding_index_3m.json` dan dimuatkan ke dalam Pandas DataFrame. Walau bagaimanapun, dalam persekitaran pengeluaran, Indeks Embedding akan disimpan dalam pangkalan data vektor seperti [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), antara beberapa contoh.
 
-## Memahami Persamaan Kosinus
+## Memahami keserupaan kosinus
 
-Kita telah belajar tentang text embeddings, langkah seterusnya adalah belajar bagaimana menggunakan text embeddings untuk mencari data dan khususnya mencari embeddings yang paling serupa dengan pertanyaan yang diberikan menggunakan persamaan kosinus.
+Kita telah mempelajari tentang text embeddings. Langkah seterusnya ialah mempelajari cara menggunakan text embeddings untuk mencari data, khususnya mencari embedding yang paling serupa dengan pertanyaan tertentu menggunakan keserupaan kosinus.
 
-### Apakah persamaan kosinus?
+### Apakah itu keserupaan kosinus?
 
-Persamaan kosinus ialah ukuran kesamaan antara dua vektor, anda juga akan terdengar ini dirujuk sebagai `carian jiran terdekat`. Untuk melakukan carian persamaan kosinus anda perlu _menukar ke vektor_ untuk teks _pertanyaan_ menggunakan OpenAI Embedding API. Kemudian kira _persamaan kosinus_ antara vektor pertanyaan dengan setiap vektor di Indeks Embedding. Ingat, Indeks Embedding mempunyai vektor bagi setiap segmen teks transkrip YouTube. Akhirnya, susun hasil mengikut persamaan kosinus dan segmen teks dengan persamaan kosinus tertinggi adalah yang paling mirip dengan pertanyaan.
+Keserupaan kosinus ialah ukuran keserupaan antara dua vektor. Anda juga akan mendengar istilah ini disebut sebagai `nearest neighbor search`. Untuk melakukan carian keserupaan kosinus, anda perlu _menukarkan kepada vektor_ untuk _pertanyaan_ teks menggunakan OpenAI Embedding API. Kemudian kira _keserupaan kosinus_ antara vektor pertanyaan dengan setiap vektor dalam Indeks Embedding. Ingat, Indeks Embedding mempunyai satu vektor bagi setiap segmen teks transkrip YouTube. Akhir sekali, susun hasil mengikut keserupaan kosinus. Segmen teks dengan keserupaan kosinus tertinggi ialah yang paling serupa dengan pertanyaan tersebut.
 
-Dari perspektif matematik, persamaan kosinus mengukur kosinus sudut antara dua vektor yang diproyeksikan dalam ruang pelbagai dimensi. Ukuran ini bermanfaat kerana jika dua dokumen jauh antara satu sama lain mengikut jarak Euclidean kerana saiz, mereka masih boleh mempunyai sudut yang lebih kecil antara satu sama lain dan oleh itu persamaan kosinus yang lebih tinggi. Untuk maklumat lanjut tentang persamaan kosinus, lihat [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+Dari sudut matematik, keserupaan kosinus mengukur kosinus sudut antara dua vektor yang dipetakan dalam ruang berbilang dimensi. Ukuran ini berguna kerana dua dokumen yang berjauhan dari segi jarak Euclidean disebabkan saiznya mungkin tetap mempunyai sudut yang lebih kecil antara satu sama lain, lalu menghasilkan keserupaan kosinus yang lebih tinggi. Untuk maklumat lanjut tentang persamaan keserupaan kosinus, lihat [Keserupaan kosinus](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
 ## Membina aplikasi carian pertama anda
 
-Seterusnya, kita akan belajar cara membina aplikasi carian menggunakan Embeddings. Aplikasi carian akan membolehkan pelajar mencari video dengan menaip soalan. Aplikasi carian akan memaparkan senarai video yang berkaitan dengan soalan tersebut. Aplikasi carian juga akan memaparkan pautan ke tempat dalam video di mana jawapan bagi soalan itu terletak.
+Seterusnya, kita akan belajar cara membina aplikasi carian menggunakan Embedding. Aplikasi carian ini membolehkan pelajar mencari video dengan menaip soalan. Aplikasi tersebut akan memaparkan senarai video yang berkaitan dengan soalan itu. Aplikasi carian ini juga akan memaparkan pautan ke bahagian dalam video yang mengandungi jawapan kepada soalan tersebut.
 
-Penyelesaian ini dibina dan diuji pada Windows 11, macOS, dan Ubuntu 22.04 menggunakan Python 3.10 atau lebih baru. Anda boleh memuat turun Python dari [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Gunakan Python 3.12 atau yang lebih baharu untuk penyelesaian ini; Python 3.14.11 disyorkan untuk persekitaran baharu. Ikuti [panduan persediaan setempat](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) pada Windows, macOS atau Linux, dan pasang keperluan pelajaran ini dalam persekitaran yang berasingan.
 
-## Tugasan - membina aplikasi carian, untuk memudahkan pelajar
+## Tugasan - membina aplikasi carian untuk membantu pelajar
 
-Kami memperkenalkan syarikat permulaan kami pada permulaan pelajaran ini. Kini tiba masa untuk memudahkan pelajar membina aplikasi carian untuk penilaian mereka.
+Kita telah memperkenalkan syarikat pemula kami pada awal pelajaran ini. Kini tiba masanya untuk membolehkan pelajar membina aplikasi carian bagi penilaian mereka.
 
-Dalam tugasan ini, anda akan mencipta Perkhidmatan Azure OpenAI yang akan digunakan untuk membina aplikasi carian. Anda akan mencipta Perkhidmatan Azure OpenAI berikut. Anda memerlukan langganan Azure untuk menyelesaikan tugasan ini.
+Dalam tugasan ini, anda akan mencipta Azure OpenAI Services yang akan digunakan untuk membina aplikasi carian. Anda akan mencipta Azure OpenAI Services berikut. Anda memerlukan langganan Azure untuk melengkapkan tugasan ini.
 
 ### Mulakan Azure Cloud Shell
 
@@ -105,7 +105,7 @@ Dalam tugasan ini, anda akan mencipta Perkhidmatan Azure OpenAI yang akan diguna
 
 #### Cipta kumpulan sumber
 
-> Untuk arahan ini, kami menggunakan kumpulan sumber yang bernama "semantic-video-search" di East US.
+> Untuk arahan ini, kita menggunakan kumpulan sumber bernama "semantic-video-search" di East US.
 > Anda boleh menukar nama kumpulan sumber, tetapi apabila menukar lokasi sumber,
 > semak [jadual ketersediaan model](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -113,18 +113,18 @@ Dalam tugasan ini, anda akan mencipta Perkhidmatan Azure OpenAI yang akan diguna
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Cipta sumber Perkhidmatan Azure OpenAI
+#### Cipta sumber Azure OpenAI Service
 
-Dari Azure Cloud Shell, jalankan arahan berikut untuk mencipta sumber Perkhidmatan Azure OpenAI.
+Daripada Azure Cloud Shell, jalankan perintah berikut untuk mencipta sumber Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Dapatkan titik akhir dan kunci untuk kegunaan dalam aplikasi ini
+#### Dapatkan titik akhir dan kunci untuk digunakan dalam aplikasi ini
 
-Dari Azure Cloud Shell, jalankan arahan berikut untuk mendapatkan titik akhir dan kunci untuk sumber Perkhidmatan Azure OpenAI.
+Daripada Azure Cloud Shell, jalankan perintah berikut untuk mendapatkan titik akhir dan kunci bagi sumber Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,17 +133,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### Laksanakan model OpenAI Embedding
+#### Sebarkan model OpenAI Embedding
 
-Dari Azure Cloud Shell, jalankan arahan berikut untuk melaksanakan model OpenAI Embedding.
+Daripada Azure Cloud Shell, jalankan perintah berikut untuk menyebarkan model OpenAI Embedding.
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
@@ -152,15 +152,15 @@ az cognitiveservices account deployment create \
 
 Buka [notebook penyelesaian](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) dalam GitHub Codespaces dan ikuti arahan dalam Jupyter Notebook.
 
-Apabila anda menjalankan notebook, anda akan diminta untuk memasukkan pertanyaan. Kotak input akan kelihatan seperti ini:
+Apabila anda menjalankan notebook, anda akan diminta memasukkan pertanyaan. Kotak input akan kelihatan seperti ini:
 
-![Kotak input untuk pengguna memasukkan pertanyaan](../../../translated_images/ms/notebook-search.1e320b9c7fcbb0bc.webp)
+![Kotak input untuk pengguna memasukkan pertanyaan](../../../translated_images/ms/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
-## Kerja yang Bagus! Teruskan Pembelajaran Anda
+## Syabas! Teruskan Pembelajaran Anda
 
-Selepas menyelesaikan pelajaran ini, lihat koleksi [Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan AI Generatif anda!
+Selepas melengkapkan pelajaran ini, lihat [koleksi Pembelajaran AI Generatif kami](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) untuk terus meningkatkan pengetahuan anda tentang AI Generatif!
 
-Teruskan ke Pelajaran 9 di mana kita akan melihat bagaimana untuk [membina aplikasi penjanaan imej](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Pergi ke Pelajaran 9, yang akan membincangkan cara [membina aplikasi penjanaan imej](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

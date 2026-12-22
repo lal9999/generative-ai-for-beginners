@@ -1,130 +1,130 @@
-# ရှာဖွေရေးလျှောက်လွှာများ တည်ဆောက်ခြင်း
+# ရှာဖွေရေး အက်ပလီကေးရှင်းများ တည်ဆောက်ခြင်း
 
-[![Generative AI နှင့် အကြီးစားစာလုံးမော်ဒယ်များအတွက် နိဒါန်း](../../../translated_images/my/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Generative AI နှင့် Large Language Models မိတ်ဆက်](../../../translated_images/my/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _ဒီသင်ခန်းစာ၏ ဗီဒီယိုကိုကြည့်ရန် ပုံကိုနှိပ်ပါ_
+> > _ဤသင်ခန်းစာ၏ ဗီဒီယိုကို ကြည့်ရန် အပေါ်ကပုံကို နှိပ်ပါ_
 
-LLM များသည် စကားပြောစက်များနှင့် စာသားထုတ်လုပ်ခြင်းထက်ပိုပြီး ရှိသည်။ Embeddings ကို အသုံးပြု၍ ရှာဖွေရေးလျှောက်လွှာများကိုလည်း တည်ဆောက်နိုင်ပါသည်။ Embeddings သည် ဒေတာ၏ နံပါတ်လက္ခဏာဆိုင်ရာ ဖော်ပြချက်ဖြစ်ပြီး ဗက်တာများဟုလည်း သိရှိကြပြီး ဒေတာအတွက်မြန်ဆန်စွာ semantic ရှာဖွေရေးအတွက် အသုံးပြုနိုင်ပါသည်။
+LLM များသည် chatbot များနှင့် စာသားထုတ်လုပ်ခြင်းထက် ပိုမိုကျယ်ပြန့်သည်။ Embeddings ကို အသုံးပြု၍ ရှာဖွေရေး အက်ပလီကေးရှင်းများကိုလည်း တည်ဆောက်နိုင်သည်။ Embeddings များသည် vector ဟုလည်းခေါ်သော အချက်အလက်များ၏ ကိန်းဂဏန်းကိုယ်စားပြုမှုများဖြစ်ပြီး၊ အချက်အလက်များကို အဓိပ္ပာယ်အခြေပြု ရှာဖွေရန် အသုံးပြုနိုင်သည်။
 
-ဒီသင်ခန်းစာတွင် ကျွန်တော်တို့ပညာရေး စတားတပ်အတွက် ရှာဖွေရေးလျှောက်လွှာ တစ်ခုတည်ဆောက်မည်ဖြစ်သည်။ ကျွန်တော်တို့စတားတပ်သည် တိုးတက်လာနေသောနိုင်ငံများမှ ကျောင်းသား/သူများ အတွက် အခမဲ့ပညာရေးပေးသော အကျိုးပြုအဖွဲ့အစည်းတစ်ခုဖြစ်သည်။ ကျွန်တော်တို့စတားတပ်တွင် AI ကိုလေ့လာနိုင်ရန် အတွက် သင်ကြားမှု YouTube ဗီဒီယိုများ အမျိုးမျိုးရှိသည်။ ကျွန်တော်တို့စတားတပ်သည် ကျောင်းသားများက မေးခွန်း ရိုက်ထည့်ခြင်းဖြင့် YouTube ဗီဒီယိုရှာဖွေရေး လျှောက်လွှာတစ်ခုတည်ဆောက်လိုသည်။
+ဤသင်ခန်းစာတွင် ကျွန်ုပ်တို့၏ ပညာရေး startup အတွက် ရှာဖွေရေး အက်ပလီကေးရှင်းတစ်ခုကို တည်ဆောက်သွားမည်ဖြစ်သည်။ ကျွန်ုပ်တို့၏ startup သည် ဖွံ့ဖြိုးဆဲနိုင်ငံများရှိ ကျောင်းသားများကို အခမဲ့ပညာရေးပေးအပ်သည့် အကျိုးအမြတ်မယူသော အဖွဲ့အစည်းတစ်ခုဖြစ်သည်။ ကျွန်ုပ်တို့၏ startup တွင် ကျောင်းသားများက AI အကြောင်း လေ့လာရန် အသုံးပြုနိုင်သည့် YouTube ဗီဒီယိုများစွာ ရှိသည်။ ကျောင်းသားများက မေးခွန်းတစ်ခုကို ရိုက်ထည့်ခြင်းဖြင့် YouTube ဗီဒီယိုကို ရှာဖွေနိုင်သည့် အက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်လိုပါသည်။
 
-ဥပမာ၊ ကျောင်းသားတစ်ဦးသည် 'Jupyter Notebooks ဆိုတာ ဘာလဲ?' သို့မဟုတ် 'Azure ML ဆိုတာဘာလဲ' ဟူ၍ ရိုက်ထည့်နိုင်ပြီး ရှာဖွေရေးလျှောက်လွှာသည် မေးခွန်းနှင့် သက်ဆိုင်သော YouTube ဗီဒီယိုစာရင်းများကို ပြန်လည်ပေးပို့ပါသည်။ ထို့အပြင် ရှာဖွေရေးလျှောက်လွှာမှာ မေးခွန်းဖြေချက်တွေ့ရှိရာ ဗီဒီယိုအပိုင်းမှာ တိုက်ရိုက်လင့်ခ်ကိုလည်း ပြန်ပေးပို့ပါသည်။
+ဥပမာ၊ ကျောင်းသားတစ်ဦးသည် 'Jupyter Notebooks ဆိုတာဘာလဲ။' သို့မဟုတ် 'Azure ML ဆိုတာဘာလဲ။' ဟု ရိုက်ထည့်နိုင်ပြီး၊ ရှာဖွေရေးအက်ပလီကေးရှင်းက မေးခွန်းနှင့်သက်ဆိုင်သည့် YouTube ဗီဒီယိုများစာရင်းကို ပြသပေးမည်ဖြစ်သည်။ ထို့ထက်ကောင်းသည်မှာ မေးခွန်း၏အဖြေပါရှိသည့် ဗီဒီယိုအပိုင်းသို့ တိုက်ရိုက်ရောက်ရှိစေမည့် လင့်ခ်ကိုလည်း ပြသပေးမည်ဖြစ်သည်။
 
-## နိဒါန်း
+## မိတ်ဆက်
 
-ဒီသင်ခန်းစာတွင် ကျွန်တော်တို့ ပြုလုပ်မည့်အရာများမှာ -
+ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာပါမည်-
 
-- Semantic နှင့် Keyword ရှာဖွေရေးကွာခြားချက်။
+- အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုနှင့် သော့ချက်စကားလုံးအခြေပြု ရှာဖွေမှု။
 - Text Embeddings ဆိုတာဘာလဲ။
-- Text Embeddings Index ကိုဖန်တီးခြင်း။
-- Text Embeddings Index တွင် ရှာဖွေရေး။
+- Text Embeddings အညွှန်းတစ်ခု ဖန်တီးခြင်း။
+- Text Embeddings အညွှန်းတစ်ခုကို ရှာဖွေခြင်း။
 
-## သင်ယူရမည့် ရည်မှန်းချက်များ
+## သင်ယူမှု ရည်မှန်းချက်များ
 
-ဒီသင်ခန်းစာ ပြီးစီးပြီးနောက် သင်သည် အောက်ပါအရာများကို ပြုလုပ်နိုင်မှာဖြစ်သည်။
+ဤသင်ခန်းစာကို ပြီးဆုံးပါက အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်ဖြစ်သည်-
 
-- Semantic နှင့် keyword ရှာဖွေရေး တို့၏ ကွာခြားချက်ကို ရှင်းပြနိုင်မည်။
-- Text Embeddings များဆိုတာ သော့လှမ်းလို့ ရှင်းပြနိုင်မည်။
-- Embeddings ကို အသုံးပြုကာ ဒေတာရှာဖွေရာတွင် လျှောက်လွှာ တစ်ခုကို ဖန်တီးနိုင်မည်။
+- အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုနှင့် သော့ချက်စကားလုံးအခြေပြု ရှာဖွေမှုတို့၏ ကွာခြားချက်ကို ပြောပြနိုင်ခြင်း။
+- Text Embeddings ဆိုတာဘာလဲဆိုသည်ကို ရှင်းပြနိုင်ခြင်း။
+- အချက်အလက်များကို Embeddings အသုံးပြု၍ ရှာဖွေသော အက်ပလီကေးရှင်းတစ်ခု ဖန်တီးနိုင်ခြင်း။
 
-## ရှာဖွေရေး လျှောက်လွှာ တည်ဆောက်ရခြင်း အကြောင်းရင်း
+## ဘာကြောင့် ရှာဖွေရေး အက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်သင့်သလဲ။
 
-ရှာဖွေရေးလျှောက်လွှာ တစ်ခု တည်ဆောက်ခြင်းဖြင့် Embeddings အသုံးပြုပြီး ဒေတာရှာဖွေရေးကို နားလည်သဘော ပိုမိုကောင်းမွန်စေနိုင်သည်။ ထို့အပြင် ကျောင်းသားများအတွက် အမြန်ဆုံး အချက်အလက် ရှာဖွေရေး လျှောက်လွှာတစ်ခု တည်ဆောက်နည်းကိုလည်း သင်ယူနိုင်ပါသည်။
+ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခု ဖန်တီးခြင်းက အချက်အလက်များကို ရှာဖွေရန် Embeddings ကို မည်သို့အသုံးပြုရမည်ကို နားလည်စေမည်ဖြစ်သည်။ ကျောင်းသားများက အချက်အလက်များကို လျင်မြန်စွာ ရှာဖွေနိုင်ရန် အသုံးပြုမည့် ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခုကို မည်သို့တည်ဆောက်ရမည်ကိုလည်း လေ့လာရမည်ဖြစ်သည်။
 
-သင်ခန်းစာတွင် Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) YouTube ချန်နယ်အတွက် YouTube transcript များ၏ Embedding Index ပါဝင်သည်။ AI Show သည် AI နှင့် machine learning ပညာပေးတဲ့ YouTube ချန်နယ်တစ်ခုဖြစ်သည်။ Embedding Index မှာ ၂၀၂၃ အောက်တိုဘာအထိ YouTube transcript များအတွက် Embeddings များပါဝင်သည့် စုစည်းမှုဖြစ်သည်။ သင်သည် ဒီ Embedding Index ကို အသုံးပြုကာ ကျွန်တော်တို့စတားတပ်အတွက် ရှာဖွေရေး လျှောက်လွှာ တည်ဆောက်မှာဖြစ်သည်။ ရှာဖွေရေး လျှောက်လွှာမှာ မေးခွန်းဖြေကြားမှုရှိရာ ဗီဒီယိုအပိုင်းကို တိုက်ရိုက်လင့်ခ် လည်း ပြန်ပေးပို့ပါသည်။ ကျောင်းသားများ အချက်အလက် ဘာသာရှာဖွေရန် စျေးနူန်းမြန်သာစေသည်။
+ဤသင်ခန်းစာတွင် Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) YouTube channel မှ ဗီဒီယိုစာသားမှတ်တမ်းများအတွက် Embedding အညွှန်းတစ်ခု ပါဝင်သည်။ AI Show သည် AI နှင့် machine learning အကြောင်း သင်ကြားပေးသည့် YouTube channel တစ်ခုဖြစ်သည်။ Embedding အညွှန်းတွင် ၂၀၂၃ ခုနှစ် အောက်တိုဘာလအထိ YouTube ဗီဒီယိုစာသားမှတ်တမ်းတစ်ခုစီအတွက် Embeddings များ ပါဝင်သည်။ ကျွန်ုပ်တို့၏ startup အတွက် ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်ရာတွင် ဤ Embedding အညွှန်းကို အသုံးပြုမည်ဖြစ်သည်။ ရှာဖွေရေးအက်ပလီကေးရှင်းက မေးခွန်း၏အဖြေပါရှိသည့် ဗီဒီယိုအပိုင်းသို့ တိုက်ရိုက်ရောက်ရှိစေမည့် လင့်ခ်ကို ပြန်ပေးသည်။ ဤနည်းလမ်းသည် ကျောင်းသားများ လိုအပ်သည့် အချက်အလက်များကို လျင်မြန်စွာ ရှာဖွေနိုင်ရန် အလွန်အသုံးဝင်သည်။
 
-အောက်မှာ 'can you use rstudio with azure ml?' ဆိုတဲ့ မေးခွန်းအတွက် semantic query ဥပမာပါ။ YouTube URL ကိုကြည့်ပါ၊ URL ထဲတွင် မေးခွန်းဖြေစာရင်းပါသော ဗီဒီယိုအပိုင်းသို့ ချိန်ညှိထားမှုရှိသည်။
+အောက်တွင် 'azure ml နဲ့ rstudio ကို သုံးလို့ရသလား။' ဟူသော မေးခွန်းအတွက် အဓိပ္ပာယ်အခြေပြု မေးမြန်းမှု ဥပမာတစ်ခုကို ဖော်ပြထားသည်။ YouTube URL ကို ကြည့်ပါ။ ထို URL တွင် မေးခွန်း၏အဖြေပါရှိသည့် ဗီဒီယိုအပိုင်းသို့ သင့်ကို ခေါ်ဆောင်သွားမည့် အချိန်မှတ်တမ်း ပါဝင်သည်ကို တွေ့ရပါမည်။
 
-![Semantic query for the question "can you use rstudio with Azure ML"](../../../translated_images/my/query-results.bb0480ebf025fac6.webp)
+!["Azure ML နဲ့ rstudio ကို သုံးလို့ရသလား" ဟူသော မေးခွန်းအတွက် အဓိပ္ပာယ်အခြေပြု မေးမြန်းမှု](../../../translated_images/my/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
-## Semantic search ဆိုတာဘာလဲ?
+## အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုဆိုတာဘာလဲ။
 
-ယခု သင်စဉ်းစားမည့်အရာမှာ semantic search ဆိုတာဘာလဲဆိုတာဖြစ်သည်။ Semantic search သည် မေးခွန်းထဲ စကားလုံးများ၏ အဓိပ္ပာယ်ကို အသုံးပြုကာ သက်ဆိုင်သော ရလဒ်များပြန်လည်ပေးသည့် ရှာဖွေရေးနည်းပညာဖြစ်သည်။
+အခုဆိုရင် အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုဆိုတာ ဘာလဲဟု မေးချင်နေပါလိမ့်မည်။ အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုဆိုသည်မှာ မေးမြန်းချက်တစ်ခုရှိ စကားလုံးများ၏ အဓိပ္ပာယ်ကို အသုံးပြုပြီး သက်ဆိုင်ရာရလဒ်များကို ပြန်ပေးသည့် ရှာဖွေနည်းတစ်မျိုးဖြစ်သည်။
 
-Semantic search ဥပမာတစ်ခုကို ပြပါရစို့။ သင်မော်တော်ကားဝယ်လိုသောအခါ 'my dream car' ဟု ရှာဖွေပါက semantic search သည် သင်ကားတွင် `အိပ်မက်` မျှော်မှန်းနေခြင်းမဟုတ်ပဲ သင့်အကြိုက်ဆုံးကားကို ဝယ်လိုသည်ဟု နားလည်လိမ့်မည်။ Semantic search သည် သင့်ရည်ရွယ်ချက်ကို နားလည်ပြီး သက်ဆိုင်ရာရလဒ်ကို ပြန်ပေးသည်။ တခြားနည်းမှာ `keyword search` ဖြစ်ပြီး literally ကားအိပ်မက်များကိုသာ ရှာဖွေသဖြင့် မသက်ဆိုင်ဘဲ ရလဒ်များပေါ်လာခြင်း ဖြစ်တတ်သည်။
+အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှု ဥပမာတစ်ခုကို ကြည့်ကြပါစို့။ သင်ကားတစ်စီး ဝယ်ရန်ရှာနေသည်ဟု ယူဆပါ။ သင်သည် ကားတစ်စီးအကြောင်း `dreaming` ရှာဖွေနေခြင်းမဟုတ်ဘဲ သင်၏ `ideal` ကားကို ဝယ်ယူလိုနေခြင်းဖြစ်ကြောင်း အဓိပ္ပာယ်အခြေပြု ရှာဖွေမှုက နားလည်သည်။ ၎င်းသည် သင့်ရည်ရွယ်ချက်ကို နားလည်ပြီး သက်ဆိုင်ရာရလဒ်များကို ပြန်ပေးသည်။ အခြားနည်းလမ်းမှာ `keyword search` ဖြစ်ပြီး၊ ထိုနည်းလမ်းက ကားများအကြောင်း အိပ်မက်များကို စာသားအတိုင်း ရှာဖွေသဖြင့် သက်ဆိုင်မှုမရှိသော ရလဒ်များကို မကြာခဏ ပြန်ပေးသည်။
 
-## Text Embeddings ဆိုတာဘာလဲ?
+## Text Embeddings ဆိုတာဘာလဲ။
 
-[Text embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) သည် [ဘာသာစကား သဘာဝ ထုတ်လုပ်မှု](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst) မှာ အသုံးပြုသည့် စာသားကို ဖော်ပြပုံနည်းတစ်ခုဖြစ်သည်။ Text embeddings သည် စာသား၏ semantic နံပါတ်ဖော်ပြချက်ဖြစ်သည်။ Embeddings တွင် ဒေတာကို စက်များနားလည်ရလွယ်ကူသော ပုံစံဖြင့် ကိုယ်စားပြုသည်။ Text embeddings ဖန်တီးရန် မော်ဒယ်များစွာရှိပါသေးသည်။ ဒါပေမယ့် ဒီသင်ခန်းစာတွင် OpenAI Embedding Model အသုံးပြုပြီး Embedding များ ဖန်တီးပုံကို အာရုံစိုက် သင်ယူမည်။
+[Text embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) များသည် [သဘာဝဘာသာစကား လုပ်ဆောင်ခြင်း](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst)တွင် အသုံးပြုသော စာသားကိုယ်စားပြုနည်းတစ်မျိုးဖြစ်သည်။ Text embeddings များသည် စာသား၏ အဓိပ္ပာယ်ကို ကိန်းဂဏန်းများဖြင့် ကိုယ်စားပြုထားခြင်းဖြစ်သည်။ Embeddings များကို စက်တစ်ခုက အလွယ်တကူ နားလည်နိုင်သည့်ပုံစံဖြင့် အချက်အလက်များကို ကိုယ်စားပြုရန် အသုံးပြုသည်။ Text embeddings များ ဖန်တီးရန် မော်ဒယ်များစွာရှိပြီး၊ ဤသင်ခန်းစာတွင် OpenAI Embedding Model ကို အသုံးပြု၍ embeddings ထုတ်လုပ်ခြင်းကို အဓိကထား လေ့လာပါမည်။
 
-ဥပမာအနေနှင့် AI Show YouTube ချန်နယ်၏ အပိုင်းတစ်ခုမှ transcript ထဲရှိ စာသားကိုစဉ်းစားပါစို့။
+ဥပမာတစ်ခုကို ကြည့်ပါ။ အောက်ပါစာသားသည် AI Show YouTube channel ၏ ဇာတ်လမ်းတွဲတစ်ခုမှ စာသားမှတ်တမ်းတွင် ပါရှိသည်ဟု စိတ်ကူးကြည့်ပါ-
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-ကျွန်တော်တို့ဒီစာသားကို OpenAI Embedding API မှတဆင့် ပေးပို့မည်ဖြစ်ပြီး ၁၅၃၆ ဂဏန်းပါသော embedding vector တစ်ခုကို ပြန်လည်ရရှိမည်။ ဗက်တာတစ်ခု၏ ဂဏန်းတစ်ခုစီသည် စာသား၏ အချက်အလက် အပိုင်းအခြားတစ်ချို့ကို ကိုယ်စားပြုသည်။ ရှင်းလင်းစေရန် ဗက်တာ၏ ပထမ ၁၀ ဂဏန်းကို ပြထားသည်။
+ထိုစာသားကို OpenAI Embedding API သို့ ပေးပို့ပါက ကိန်းဂဏန်း ၁၅၃၆ ခုပါဝင်သည့် embedding တစ်ခု၊ တစ်နည်းအားဖြင့် vector တစ်ခုကို ပြန်ပေးမည်ဖြစ်သည်။ vector အတွင်းရှိ ကိန်းဂဏန်းတစ်ခုစီသည် စာသား၏ မတူညီသော ရှုထောင့်တစ်ခုကို ကိုယ်စားပြုသည်။ အတိုချုံးဖော်ပြရန် vector ထဲမှ ပထမဆုံး ကိန်းဂဏန်း ၁၀ ခုကို ဤနေရာတွင် ဖော်ပြထားသည်။
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Embedding index ကို မည်သို့ ဖန်တီးမည်နည်း?
+## Embedding အညွှန်းကို မည်သို့ဖန်တီးထားသလဲ။
 
-ဒီသင်ခန်းစာအတွက် Embedding index ကို Python script များအစုလိုက် အသုံးပြုပြီး ဖန်တီးခဲ့သည်။ Scripts များနှင့် လမ်းညွှန်ချက်များကို ဒီသင်ခန်းစာ၏ 'scripts' ဖောဒါအတွင်းရှိ [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) တွင် ရှာဖွေနိုင်သည်။ ဒီသင်ခန်းစာ ပြီးစီးရန် Scripts မလိုအပ်ပါသည်။ အဲဒါကြောင့် Embedding Index ကို ကြိုတင်ထည့်ပေးထားသည်။
+ဤသင်ခန်းစာအတွက် Embedding အညွှန်းကို Python script များစွာဖြင့် ဖန်တီးထားသည်။ ညွှန်ကြားချက်များနှင့်အတူ script များကို [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) ထဲတွင် ဤသင်ခန်းစာ၏ 'scripts` ဖိုလ်ဒါအောက်၌ တွေ့နိုင်သည်။ ဤသင်ခန်းစာကို ပြီးမြောက်ရန် ဤ script များကို သင်လုပ်ဆောင်ရန် မလိုအပ်ပါ၊ အကြောင်းမှာ Embedding အညွှန်းကို သင့်အတွက် ပေးထားပြီးဖြစ်သောကြောင့်ဖြစ်သည်။
 
-Scripts များမှ ပြုလုပ်သော လုပ်ဆောင်ချက်များမှာ -
+ဤ script များသည် အောက်ပါလုပ်ဆောင်ချက်များကို ဆောင်ရွက်သည်-
 
-၁။ [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) playlist အတွင်းရှိ YouTube ဗီဒီယိုတစ်ခုချင်းစီ၏ transcript ကို ဒေါင်းလုဒ် ခြင်း။
-၂။ [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst) ကို အသုံးပြုကာ YouTube transcript ၏ ပထမ ၃ မိနစ်အတွင်းမှ မိန့်ခွန်းပြောသူ အမည်ကို ထုတ်ယူရန် ကြိုးပမ်းခြင်း။ မိန့်ခွန်းပြောသူ အမည်ကို embedding_index_3m.json အဖြစ် Embedding Index ထဲသိမ်းဆည်းခြင်း။
-၃။ Transcript စာသားကို **၃ မိနစ်စာ စာသားဗဟိုများသို့** ခွဲခြားခြင်း။ segment တစ်ခုစီတွင် နောက် segment မှ စကား ၂၀ ကျော်ကို ထပ်တိုးထည့်သွင်းပြီး Embedding ပြတ်ခြင်းမရှိစေရန်နှင့် ရှာဖွေရေးအချိုးအဆ အတိုးပေးရန်။
-၄။ Segment တစ်ခုစီကို OpenAI Chat API မှတဆင့် ၆၀ စကားလုံးစာ အကျဉ်းချုပ် ပြုလုပ်၍ Embedding Index embedding_index_3m.json တွင် သိမ်းဆည်းခြင်း။
-၅။ အဆုံးဆုံးတွင် Segment စာသားများကို OpenAI Embedding API သို့ ပေးပို့ခြင်း။ Embedding API က ၁၅၃၆ ဂဏန်းပါသော Vector ကို ပြန်ပေးပြီး Semantic အဓိပ္ပာယ်ကို ကိုယ်စားပြုသည်။ Segment နှင့် OpenAI Embedding vector ကို Embedding Index embedding_index_3m.json တွင် သိမ်းဆည်းခြင်း။
+1. YouTube ဗီဒီယိုတစ်ခုစီ၏ စာသားမှတ်တမ်းကို [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) playlist မှ ဒေါင်းလုဒ်လုပ်သည်။
+2. အသုံးပြု၍ [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst)YouTube စာသားမှတ်တမ်း၏ ပထမ ၃ မိနစ်မှ ပြောသူအမည်ကို ထုတ်ယူရန် ကြိုးစားသည်။ ဗီဒီယိုတစ်ခုစီ၏ ပြောသူအမည်ကို Embedding အညွှန်းတွင် သိမ်းဆည်းထားသည်။ `embedding_index_3m.json`.
+3. ထို့နောက် စာသားမှတ်တမ်းကို **၃ မိနစ်စာ စာသားအပိုင်းများ**. အဖြစ် ပိုင်းခြားသည်။ အပိုင်းတစ်ခုစီ၏ Embedding မပြတ်တောက်စေရန်နှင့် ပိုမိုကောင်းမွန်သော ရှာဖွေမှုအကြောင်းအရာ ရရှိစေရန် နောက်အပိုင်းမှ စကားလုံး ၂၀ ခန့်ကို ထပ်တူပါဝင်စေသည်။
+4. ထို့နောက် စာသားအပိုင်းတစ်ခုစီကို OpenAI Chat API သို့ ပေးပို့ပြီး စာသားကို စကားလုံး ၆၀ ဖြင့် အကျဉ်းချုပ်စေသည်။ အကျဉ်းချုပ်ကိုလည်း Embedding အညွှန်းတွင် သိမ်းဆည်းထားသည်။ `embedding_index_3m.json`.
+5. နောက်ဆုံးတွင် အပိုင်း၏စာသားကို OpenAI Embedding API သို့ ပေးပို့သည်။ Embedding API သည် အပိုင်း၏ အဓိပ္ပာယ်ကို ကိုယ်စားပြုသည့် ကိန်းဂဏန်း ၁၅၃၆ ခုပါ vector တစ်ခုကို ပြန်ပေးသည်။ အပိုင်းစာသားနှင့် OpenAI Embedding vector ကို Embedding အညွှန်းတွင် သိမ်းဆည်းထားသည်။ `embedding_index_3m.json`.
 
-### Vector ဒေတာဘေ့(စ်)
+### Vector Database များ
 
-သင်ခန်းစာလွယ်ကူစေရန် Embedding Index ကို JSON ဖိုင် embedding_index_3m.json အနေဖြင့် သိမ်းဆည်းပြီး Pandas DataFrame သို့ လုပ်ဆောင်ထားသည်။ ပြီးတော့ အသေးစိတ်ထုတ်လုပ်မှုတွင် Embedding Index ကို [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst) ကဲ့သို့သော vector database များတွင် သိမ်းဆည်းမည်ဖြစ်ပါသည်။
+သင်ခန်းစာကို ရိုးရှင်းစေရန် Embedding အညွှန်းကို အမည်ပေးထားသော JSON ဖိုင်တစ်ခုတွင် သိမ်းဆည်းပြီး `embedding_index_3m.json` Pandas DataFrame ထဲသို့ ထည့်သွင်းထားသည်။ သို့သော် လက်တွေ့အသုံးပြုမှုတွင် Embedding အညွှန်းကို အောက်ပါတို့ကဲ့သို့သော vector database တစ်ခုတွင် သိမ်းဆည်းမည်ဖြစ်သည်- [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst)တို့အပါအဝင် အခြားအရာများစွာ။
 
-## cosine similarity ကိုနားလည်ခြင်း
+## Cosine similarity ကို နားလည်ခြင်း
 
-Text embeddings ကိုသင်ယူပြီးနောက်မှာ အဆိုပါ embeddings အသုံးပြုပြီး cosine similarity အသုံးပြုကာ မေးခွန်းတစ်ခုနှင့် အလားတူဆုံး embedding ကို ရှာဖွေခြင်းကိုလေ့လာပါမည်။
+Text embeddings အကြောင်းကို လေ့လာပြီးဖြစ်သဖြင့် နောက်တစ်ဆင့်အနေဖြင့် အချက်အလက်များကို ရှာဖွေရန် text embeddings ကို မည်သို့အသုံးပြုရမည်နှင့် cosine similarity ကို အသုံးပြု၍ ပေးထားသော မေးမြန်းချက်တစ်ခုနှင့် အနီးစပ်ဆုံး embeddings များကို မည်သို့ရှာရမည်ကို လေ့လာပါမည်။
 
-### cosine similarity ဆိုတာဘာလဲ?
+### Cosine similarity ဆိုတာဘာလဲ။
 
-Cosine similarity သည် vector နှစ်ခုကြား ဆွဲဆန့်ထောင့်၏ ကိုဇိုင်းတန်ဖိုးကို တိုင်းတာခြင်းဖြစ်သည်။ အဲဒါကို `nearest neighbor search` ဟုလည်း ခေါ်သည်။ Cosine similarity ရှာဖွေမှုက လုပ်ဖို့ Query စာသားကို OpenAI Embedding API ဖြင့် vectorize ပြုလုပ်ရမည်။ ထို့နောက် ကျွန်တော်တို့ Embedding Index ထဲရှိ vector တစ်ခုချင်းစီနှင့် Query vector ကြား cosine similarity ကိုတွက်ချက်မည်။ Embedding Index တွင် YouTube transcript စာသား segment တစ်ခုစီအတွက် vector ရှိပြီးလာမည်ဖြစ်သည်။ နောက်ဆုံးတွင် cosine similarity အရ အမြင့်ဆုံး ထိပ်တန်း segment များကို အဆင့်ခင်းပြသမည်။
+Cosine similarity သည် vector နှစ်ခုကြားရှိ ဆင်တူမှုကို တိုင်းတာခြင်းဖြစ်ပြီး၊ ၎င်းကို `nearest neighbor search`ဟုလည်း ခေါ်သည်။ Cosine similarity ဖြင့် ရှာဖွေရန် _vectorize_ လုပ်ရမည် _ဖြစ်သော_ မေးမြန်းချက်စာသားကို OpenAI Embedding API ဖြင့်။ ထို့နောက် _cosine similarity_ ကို မေးမြန်းချက် vector နှင့် Embedding အညွှန်းရှိ vector တစ်ခုစီအကြား တွက်ချက်ပါ။ Embedding အညွှန်းတွင် YouTube စာသားမှတ်တမ်း၏ စာသားအပိုင်းတစ်ခုစီအတွက် vector တစ်ခုစီ ရှိကြောင်း သတိပြုပါ။ နောက်ဆုံးတွင် ရလဒ်များကို cosine similarity အလိုက် စီပါ။ cosine similarity အမြင့်ဆုံးရှိသည့် စာသားအပိုင်းများသည် မေးမြန်းချက်နှင့် အနီးစပ်ဆုံးဖြစ်သည်။
 
-သင်္ချာနည်းဖြင့် cosine similarity သည် multidimensional ရှိ vector နှစ်ခုကြား ထောင့်တစ်ခု၏ ကိုဇိုင်းကို တိုင်းတာသည်။ size ကြောင့် Euclidean မီတာစားမ်းများနည်းပညာဖြင့် Document နှစ်ခုသည် ဝေးလွန်းပါကလည်း သဘောတူ angle မွနည်းခြင်းကြောင့် ရလဒ်မှာ cosine similarity သာ  အထက်တန်းရှိနိုင်သည်။ Cosine similarity နည်းနိဒါန်း/နိယာမများအတွက် [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst) ကိုကြည့်နိုင်ပါသည်။
+သင်္ချာရှုထောင့်မှကြည့်လျှင် cosine similarity သည် ဘက်ပေါင်းစုံပါဝင်သော အာကာသအတွင်း ပုံဖော်ထားသည့် vector နှစ်ခုကြားရှိ ထောင့်၏ cosine တန်ဖိုးကို တိုင်းတာခြင်းဖြစ်သည်။ ဤတိုင်းတာမှုသည် အသုံးဝင်သည်၊ အကြောင်းမှာ စာရွက်စာတမ်းနှစ်ခုသည် အရွယ်အစားကြောင့် Euclidean အကွာအဝေးအရ ဝေးကွာနေနိုင်သော်လည်း ၎င်းတို့ကြားရှိ ထောင့်မှာ သေးငယ်နိုင်ပြီး ထို့ကြောင့် cosine similarity ပိုမြင့်နိုင်သောကြောင့်ဖြစ်သည်။ Cosine similarity ညီမျှခြင်းများအကြောင်း ပိုမိုသိရှိရန် [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## မိမိ၏ ပထမဆုံး ရှာဖွေရေးလျှောက်လွှာ တည်ဆောက်ခြင်း
+## သင်၏ ပထမဆုံး ရှာဖွေရေးအက်ပလီကေးရှင်းကို တည်ဆောက်ခြင်း
 
-နောက်တစ်ဆင့်မှာ Embeddings ကူညီပေးသော ရှာဖွေရေး လျှောက်လွှာ တည်ဆောက်နည်းကို သင်ယူမှာ ဖြစ်သည်။ ရှာဖွေရေး လျှောက်လွှာက ကျောင်းသားများ အတွက် မေးခွန်း ရိုက်ထည့်ခြင်းဖြင့် ဗီဒီယိုရှာဖွေခွင့်ပေးမည်။ ဗီဒီယိုစာရင်းများကို မေးခွန်းနှင့် သက်ဆိုင်မှုရှိသောအတိုင်း ပြန်ပေးပြီး မေးခွန်းဖြေချက် ပါဝင်သော ဗီဒီယိုအပိုင်းကိုလည်း တိုက်ရိုက် လင့်ခ်ပေးမည်။
+နောက်တစ်ဆင့်တွင် Embeddings ကို အသုံးပြု၍ ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်နည်းကို လေ့လာပါမည်။ ထိုအက်ပလီကေးရှင်းက ကျောင်းသားများကို မေးခွန်းတစ်ခု ရိုက်ထည့်၍ ဗီဒီယိုတစ်ခု ရှာဖွေနိုင်စေမည်ဖြစ်သည်။ ၎င်းသည် မေးခွန်းနှင့်သက်ဆိုင်သည့် ဗီဒီယိုများစာရင်းကို ပြန်ပေးမည်ဖြစ်ပြီး မေးခွန်း၏အဖြေပါရှိသည့် ဗီဒီယိုအပိုင်းသို့ တိုက်ရိုက်ရောက်ရှိစေမည့် လင့်ခ်ကိုလည်း ပေးမည်ဖြစ်သည်။
 
-ဒီ ဖြေရှင်းနည်းကို Windows 11, macOS, Ubuntu 22.04 သုံးပြီး Python 3.10 သို့မဟုတ်နောက်ကျော ဗားရှင်းဖြင့် ဖန်တီးစွမ်းဆောင်စေတာဖြစ်သည်။ Python ကို [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) မှ ဒေါင်းလုပ်လုပ်နိုင်ပါသည်။
+ဤဖြေရှင်းချက်အတွက် Python 3.12 နှင့်အထက်ကို အသုံးပြုပါ။ ပတ်ဝန်းကျင်အသစ်အတွက် Python 3.14.11 ကို အသုံးပြုရန် အကြံပြုပါသည်။ [စက်တွင်းတပ်ဆင်မှု လမ်းညွှန်](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) ကို လိုက်နာပြီး Windows၊ macOS သို့မဟုတ် Linux တွင် ဤသင်ခန်းစာ၏ လိုအပ်ချက်များကို သီးခြားပတ်ဝန်းကျင်တစ်ခု၌ တပ်ဆင်ပါ။
 
-## အလုပ်အပ် - ကျောင်းသားများအတွက် ရှာဖွေရေးလျှောက်လွှာ တည်ဆောက်ခြင်း
+## တာဝန် - ကျောင်းသားများအတွက် ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်ခြင်း
 
-ဒီသင်ခန်းစာအစပိုင်းတွင် ကျွန်တော်တို့ စတားတပ်ကို မိတ်ဆက်ခဲ့သည်။ ယခု ကျောင်းသားများအား သူတို့၏ စမ်းသပ်ချက်များအတွက် ရှာဖွေရေး လျှောက်လွှာ တည်ဆောက်ခွင့် ပေးပါမည်။
+ဤသင်ခန်းစာအစတွင် ကျွန်ုပ်တို့၏ startup ကို မိတ်ဆက်ခဲ့သည်။ ယခုအခါ ကျောင်းသားများအား ၎င်းတို့၏ အကဲဖြတ်မှုများအတွက် ရှာဖွေရေးအက်ပလီကေးရှင်းတစ်ခု တည်ဆောက်နိုင်စေမည့် အချိန်ဖြစ်သည်။
 
-ဒီအလုပ်အပ်မှာ Azure OpenAI Services များ ဖန်တီးပေးရမည် ဖြစ်သည်။ Azure subscription လိုအပ်ပြီး အောက်ပါ Azure OpenAI Services များ ဖန်တီးသွားပါမည်။
+ဤတာဝန်တွင် ရှာဖွေရေးအက်ပလီကေးရှင်းတည်ဆောက်ရန် အသုံးပြုမည့် Azure OpenAI Services များကို ဖန်တီးရမည်ဖြစ်သည်။ အောက်ပါ Azure OpenAI Services များကို ဖန်တီးပါမည်။ ဤတာဝန်ကို ပြီးမြောက်ရန် Azure subscription တစ်ခု လိုအပ်ပါသည်။
 
-### Azure Cloud Shell ဖြင့် စတင်ခြင်း
+### Azure Cloud Shell ကို စတင်ဖွင့်ပါ
 
-၁။ [Azure portal](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst) သို့ စာရင်းဝင်ပါ။
-၂။ Azure portal ထဲက ထိပ်ညာဘက်မှ Cloud Shell icon ကို နှိပ်ပါ။
-၃။ Environment အမျိုးအစားအဖြစ် **Bash** ကို ရွေးချယ်ပါ။
+1. ဝင်ရောက်ပါ [Azure portal](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
+2. Azure portal ၏ အပေါ်ညာဘက်ထောင့်ရှိ Cloud Shell အိုင်ကွန်ကို ရွေးပါ။
+3. ရွေးပါ **Bash** ပတ်ဝန်းကျင်အမျိုးအစားအဖြစ်။
 
-#### Resource group တည်ဆောက်ခြင်း
+#### အရင်းအမြစ်အုပ်စုတစ်ခု ဖန်တီးပါ
 
-> ဤညွှန်ကြားချက်များတွင် "semantic-video-search" ဟူသော East US ရှိ resource group ကို အသုံးပြုခဲ့သည်။
-> သင် resource group အမည်ကို ပြောင်းလဲနိုင်သော်လည်း တည်နေရာ ပြောင်းလဲရလျှင်,
-> [model availability table](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) ကို စစ်ဆေးပါ။
+> ဤညွှန်ကြားချက်များတွင် East US ရှိ "semantic-video-search" ဟု အမည်ပေးထားသော အရင်းအမြစ်အုပ်စုကို အသုံးပြုထားသည်။
+> အရင်းအမြစ်အုပ်စု၏ အမည်ကို ပြောင်းလဲနိုင်သော်လည်း အရင်းအမြစ်များ၏ တည်နေရာကို ပြောင်းလဲသည့်အခါ
+> စစ်ဆေးပါ [မော်ဒယ်ရရှိနိုင်မှုဇယား](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```shell
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Azure OpenAI Service resource တည်ဆောက်ခြင်း
+#### Azure OpenAI Service အရင်းအမြစ်တစ်ခု ဖန်တီးပါ
 
-Azure Cloud Shell မှ အောက်ပါ command ဖြင့် Azure OpenAI Service resource တည်ဆောက်ပါ။
+Azure Cloud Shell မှ အောက်ပါ command ကို လုပ်ဆောင်၍ Azure OpenAI Service အရင်းအမြစ်တစ်ခု ဖန်တီးပါ။
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### ဒီလျှောက်လွှာတွင် အသုံးပြုရန် endpoint နှင့် keys ရယူခြင်း
+#### ဤအက်ပလီကေးရှင်းတွင် အသုံးပြုရန် endpoint နှင့် key များကို ရယူပါ
 
-Azure Cloud Shell မှ အောက်ပါ command များကို ပြေး၍ Azure OpenAI Service resource ၏ endpoint နှင့် keys ကို ရယူပါ။
+Azure Cloud Shell မှ အောက်ပါ command များကို လုပ်ဆောင်၍ Azure OpenAI Service အရင်းအမြစ်အတွက် endpoint နှင့် key များကို ရယူပါ။
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,34 +133,34 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### OpenAI Embedding model ကို တပ်ဆင်ခြင်း
+#### OpenAI Embedding model ကို deploy လုပ်ပါ
 
-Azure Cloud Shell မှ အောက်ပါ command ဖြင့် OpenAI Embedding model ကို တပ်ဆင်ပါ။
+Azure Cloud Shell မှ အောက်ပါ command ကို လုပ်ဆောင်၍ OpenAI Embedding model ကို deploy လုပ်ပါ။
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
 
-## ဖြေရှင်းနည်း
+## ဖြေရှင်းချက်
 
-GitHub Codespaces တွင်ရှိသော [solution notebook](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) ကိုဖွင့်ပြီး Jupyter Notebook ကို လမ်းညွှန်ချက်အတိုင်း လိုက်နာပါ။
+ဖွင့်ပါ [ဖြေရှင်းချက် notebook](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) ကို GitHub Codespaces တွင် ဖွင့်ပြီး Jupyter Notebook ရှိ ညွှန်ကြားချက်များကို လိုက်နာပါ။
 
-notebook ကို run လုပ်သောအခါ မေးခွန်းတစ်ခုရိုက်ရန်  ဖိတ်ခေါ်မည်။ input box သည် အောက်ပါအတိုင်း ဖြစ်ပါမည်။
+notebook ကို လုပ်ဆောင်သည့်အခါ မေးမြန်းချက်တစ်ခု ထည့်သွင်းရန် တောင်းဆိုခံရမည်ဖြစ်သည်။ ထည့်သွင်းရန်အကွက်သည် အောက်ပါအတိုင်း မြင်ရမည်ဖြစ်သည်-
 
-![Input box for the user to input a query](../../../translated_images/my/notebook-search.1e320b9c7fcbb0bc.webp)
+![အသုံးပြုသူက မေးမြန်းချက်ထည့်သွင်းရန် အကွက်](../../../translated_images/my/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
-## ကောင်းမွန်သော အလုပ်လုပ်ဆောင်မှု! သင့်သင်ယူမှုကို ဆက်လက်လုပ်ဆောင်ပါ
+## အလွန်ကောင်းမွန်ပါတယ်! ဆက်လက်လေ့လာပါ
 
-ဒီသင်ခန်းစာ အပြီး သင်၏ Generative AI သတင်းအချက်အလက်များကို အဆင့်မြှင့်ရန် ကျွန်တော်တို့ရဲ့ [Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို ကြည့်ရှုပါ။
+ဤသင်ခန်းစာကို ပြီးဆုံးပြီးနောက် ကျွန်ုပ်တို့၏ [Generative AI သင်ယူမှုစုစည်းမှု](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ကို လေ့လာ၍ Generative AI အကြောင်း သင်၏ဗဟုသုတကို ဆက်လက်တိုးတက်စေပါ။!
 
-Lesson 9 သို့သွား၍ [ပုံဓာတ်ပုံ ထုတ်လုပ်မှု လျှောက်လွှာများ တည်ဆောက်ခြင်း](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst) ကို လေ့လာကြည့်ပါ။
+သင်ခန်းစာ ၉ သို့ သွားပြီး အောက်ပါတို့ကို လေ့လာပါ [ပုံထုတ်လုပ်သည့် အက်ပလီကေးရှင်းများ တည်ဆောက်ခြင်း](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

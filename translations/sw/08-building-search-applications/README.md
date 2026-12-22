@@ -1,111 +1,111 @@
-# Kujenga Programu za Utafutaji
+# Kuunda Programu za Utafutaji
 
-[![Utangulizi wa AI Janitivi na Modeli Kubwa za Lugha](../../../translated_images/sw/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Utangulizi wa AI Zalishi na Miundo Mikubwa ya Lugha](../../../translated_images/sw/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _Bofya picha hapo juu kutazama video ya somo hili_
+> > _Bofya picha iliyo hapo juu ili kutazama video ya somo hili_
 
-Kuna zaidi ya LLM kuliko roboti wa mazungumzo na kizazi cha maandishi. Pia inawezekana kujenga programu za utafutaji kwa kutumia Embeddings. Embeddings ni uwakilishi wa nambari za data unaojulikana pia kama vectors, na zinaweza kutumika kwa utafutaji wa maana kwa data.
+LLM zina matumizi mengi zaidi ya chatbots na uzalishaji wa maandishi. Pia inawezekana kuunda programu za utafutaji kwa kutumia embeddings. Embeddings ni uwakilishaji wa data kwa nambari, unaojulikana pia kama vekta, na unaweza kutumika kutafuta data kwa maana.
 
-Katika somo hili, utajenga programu ya utafutaji kwa ajili ya kuanzisha biashara yetu ya elimu. Biashara yetu ni shirika lisilo la faida linalotoa elimu ya bure kwa wanafunzi katika nchi zinazoendelea. Biashara yetu ina idadi kubwa ya video za YouTube ambazo wanafunzi wanaweza kutumia kujifunza kuhusu AI. Biashara yetu inataka kujenga programu ya utafutaji ambayo inaruhusu wanafunzi kutafuta video ya YouTube kwa kuandika swali.
+Katika somo hili, utaenda kuunda programu ya utafutaji kwa ajili ya shirika letu jipya la elimu. Shirika letu jipya ni lisilo la faida linalotoa elimu bila malipo kwa wanafunzi katika nchi zinazoendelea. Shirika letu lina idadi kubwa ya video za YouTube ambazo wanafunzi wanaweza kutumia kujifunza kuhusu AI. Shirika letu linataka kuunda programu ya utafutaji inayowaruhusu wanafunzi kutafuta video ya YouTube kwa kuandika swali.
 
-Kwa mfano, mwanafunzi anaweza kuandika 'Nini ni Jupyter Notebooks?' au 'Nini ni Azure ML' na programu ya utafutaji itarudisha orodha ya video za YouTube zinazohusiana na swali, na bora zaidi, programu ya utafutaji itarudisha kiungo kwa sehemu ndani ya video ambapo jibu la swali lipo.
+Kwa mfano, mwanafunzi anaweza kuandika 'Jupyter Notebooks ni nini?' au 'Azure ML ni nini?' na programu ya utafutaji itarudisha orodha ya video za YouTube zinazohusiana na swali hilo. Bora zaidi, programu itarudisha kiungo cha sehemu ya video ambako jibu la swali linapatikana.
 
 ## Utangulizi
 
-Katika somo hili, tutajifunza:
+Katika somo hili, tutajadili:
 
-- Tofauti kati ya utafutaji wa maana na utafutaji wa maneno muhimu.
-- Nini ni Text Embeddings.
-- Kuunda Faharasa ya Text Embeddings.
-- Kufanya utafutaji kwenye Faharasa ya Text Embeddings.
+- Utafutaji wa kisemantiki dhidi ya utafutaji wa maneno muhimu.
+- Embeddings za maandishi ni nini.
+- Kuunda faharasa ya embeddings za maandishi.
+- Kutafuta katika faharasa ya embeddings za maandishi.
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utaweza:
+Baada ya kukamilisha somo hili, utaweza:
 
-- Tofautisha kati ya utafutaji wa maana na utafutaji wa maneno muhimu.
-- Eleza ni nini Text Embeddings.
-- Tengeneza programu kwa kutumia Embeddings kutafuta data.
+- Kutofautisha utafutaji wa kisemantiki na utafutaji wa maneno muhimu.
+- Kueleza embeddings za maandishi ni nini.
+- Kuunda programu inayotumia embeddings kutafuta data.
 
-## Kwanini kujenga programu ya utafutaji?
+## Kwa nini uunde programu ya utafutaji?
 
-Kujenga programu ya utafutaji kutakusaidia kuelewa jinsi ya kutumia Embeddings kutafuta data. Pia utajifunza jinsi ya kujenga programu ya utafutaji ambayo wanafunzi wanaweza kutumia kupata taarifa kwa haraka.
+Kuunda programu ya utafutaji kutakusaidia kuelewa jinsi ya kutumia embeddings kutafuta data. Pia utajifunza jinsi ya kuunda programu ya utafutaji ambayo wanafunzi wanaweza kutumia kupata taarifa kwa haraka.
 
-Somo linajumuisha Faharasa ya Embedding ya manukuu za YouTube za kituo cha [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) cha YouTube cha Microsoft. AI Show ni kituo cha YouTube kinachokufundisha kuhusu AI na ujifunzaji wa mashine. Faharasa ya Embedding ina Embeddings za kila manukuu ya YouTube hadi Oktoba 2023. Utatumia Faharasa ya Embedding kujenga programu ya utafutaji kwa ajili ya startup yetu. Programu ya utafutaji itarudisha kiungo kwa sehemu ndani ya video ambapo jibu la swali lipo. Huu ni njia nzuri kwa wanafunzi kupata taarifa wanazohitaji kwa haraka.
+Somo hili linajumuisha faharasa ya embeddings ya manukuu ya video za YouTube za [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) ya YouTube. AI Show ni chaneli ya YouTube inayokufundisha kuhusu AI na ujifunzaji wa mashine. Faharasa ya Embeddings ina embeddings za kila manukuu ya video za YouTube hadi Oktoba 2023. Utatumia faharasa hiyo kuunda programu ya utafutaji kwa ajili ya shirika letu jipya. Programu ya utafutaji hurejesha kiungo cha sehemu ya video ambako jibu la swali linapatikana. Hii ni njia nzuri ya kuwasaidia wanafunzi kupata haraka taarifa wanayohitaji.
 
-Hapa chini ni mfano wa swali la maana kuhusu swali 'je, unaweza kutumia rstudio na azure ml?'. Angalia URL ya YouTube, utaona URL ina timestamp inayokupeleka sehemu ndani ya video ambapo jibu la swali lipo.
+Ifuatayo ni mfano wa swali la kisemantiki kwa swali 'je, unaweza kutumia rstudio na azure ml?'. Angalia URL ya YouTube; utaona ina muhuri wa muda unaokupeleka kwenye sehemu ya video ambako jibu la swali linapatikana.
 
-![Swali la maana kwa swali "je, unaweza kutumia rstudio na Azure ML"](../../../translated_images/sw/query-results.bb0480ebf025fac6.webp)
+![Swali la kisemantiki kwa swali "je, unaweza kutumia rstudio na Azure ML"](../../../translated_images/sw/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
-## Utafutaji wa maana ni nini?
+## Utafutaji wa kisemantiki ni nini?
 
-Sasa unaweza kuwa unajiuliza, utafutaji wa maana ni nini? Utafutaji wa maana ni mbinu ya utafutaji inayotumia maana, au semantiki, ya maneno katika swali ili kurudisha matokeo yanayohusiana.
+Huenda sasa unajiuliza, utafutaji wa kisemantiki ni nini? Utafutaji wa kisemantiki ni mbinu ya utafutaji inayotumia semantiki, au maana, ya maneno katika swali ili kurejesha matokeo yanayohusiana.
 
-Hapa kuna mfano wa utafutaji wa maana. Tukisema unatafuta kununua gari, unaweza kutafuta 'gari la ndoto yangu', utafutaji wa maana unaelewa kuwa hutaota juu ya gari, bali unatafuta kununua gari lako la 'kila mtu analomani'. Utafutaji wa maana unaelewa nia yako na unarudisha matokeo yanayohusiana. Mbali na hiyo ni utafutaji wa maneno muhimu ambao utafuta namba halisi za maneno kama ndoto juu ya magari na mara nyingi hurudisha matokeo yasiyohusiana.
+Huu hapa mfano wa utafutaji wa kisemantiki. Tuseme unatafuta kununua gari; unaweza kutafuta 'gari la ndoto zangu'. Utafutaji wa kisemantiki unaelewa kwamba si `dreaming` kuhusu gari, bali unatafuta kununua gari lako la `ideal` ndoto. Utafutaji wa kisemantiki unaelewa nia yako na kurejesha matokeo yanayohusiana. Njia mbadala ni `keyword search` ambayo ingetafuta kihalisi ndoto kuhusu magari na mara nyingi kurejesha matokeo yasiyohusiana.
 
-## Nini ni Text Embeddings?
+## Embeddings za maandishi ni nini?
 
-[Text embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) ni mbinu ya uwakilishi wa maandishi inayotumika katika [usindikaji wa lugha ya asili](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Text embeddings ni uwakilishi wa nambari wenye maana ya maandishi. Embeddings hutumiwa kuwasilisha data kwa njia inayoweza kueleweka kwa urahisi na mashine. Kuna modeli nyingi za kujenga text embeddings, katika somo hili, tutazingatia kuzalisha embeddings kwa kutumia OpenAI Embedding Model.
+[Embeddings za maandishi](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) ni mbinu ya uwakilishaji wa maandishi inayotumiwa katika [uchakataji wa lugha asilia](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Embeddings za maandishi ni uwakilishaji wa maandishi kwa nambari unaoonyesha maana yake. Embeddings hutumika kuwakilisha data kwa namna ambayo mashine inaweza kuielewa kwa urahisi. Kuna miundo mingi ya kuunda embeddings za maandishi; katika somo hili, tutazingatia kutengeneza embeddings kwa kutumia Muundo wa Embedding wa OpenAI.
 
-Hapa ni mfano, fikiria maandishi yafuatayo yamo katika manukuu kutoka mojawapo ya vipindi katika kituo cha AI Show cha YouTube:
+Huu hapa mfano: hebu fikiria maandishi yafuatayo yapo katika manukuu ya mojawapo ya vipindi kwenye chaneli ya YouTube ya AI Show:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Tutapeleka maandishi kwa OpenAI Embedding API na itarudisha embedding ifuatayo yenye nambari 1536 inayojulikana kama vector. Kila nambari katika vector inaonyesha kipengele tofauti cha maandishi. Kwa ufupi, hapa kuna nambari 10 za kwanza katika vector.
+Tungepeleka maandishi hayo kwenye OpenAI Embedding API, nayo ingerudisha embedding ifuatayo yenye nambari 1536, yaani vekta. Kila nambari katika vekta inawakilisha kipengele tofauti cha maandishi. Ili kufupisha, hizi hapa nambari 10 za kwanza za vekta.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Jinsi Faharasa ya Embedding inavyotengenezwa?
+## Faharasa ya Embeddings huundwaje?
 
-Faharasa ya Embedding kwa somo hili ilitengenezwa kwa mfululizo wa skiripti za Python. Utapata skiripti pamoja na maagizo katika [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) kwenye folda ya 'scripts' kwa somo hili. Huna haja ya kuendesha skiripti hizi kumaliza somo hili kwani Faharasa ya Embedding imetolewa tayari kwa ajili yako.
+Faharasa ya Embeddings ya somo hili iliundwa kwa mfululizo wa hati za Python. Utapata hati hizo pamoja na maagizo katika [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) kwenye folda ya 'scripts` ya somo hili. Huhitaji kuendesha hati hizi ili kukamilisha somo hili, kwa kuwa Faharasa ya Embeddings imetolewa kwa ajili yako.
 
-Skiripti zinafanya shughuli zifuatazo:
+Hati hizo hufanya shughuli zifuatazo:
 
-1. Manukuu ya kila video ya YouTube katika orodha ya [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) hupakuliwa.
-2. Kwa kutumia [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), jaribio hufanywa kutoa jina la mzungumzaji kutoka kwa dakika 3 za mwanzo za manukuu ya YouTube. Jina la mzungumzaji kwa kila video linaandikwa katika Faharasa ya Embedding inayoitwa `embedding_index_3m.json`.
-3. Maandishi ya manukuu hugawanywa katika **vipindi vya dakika 3** vya maandishi. Kipindi kina maneno takriban 20 yanayochanganyika kutoka sehemu inayofuata kuhakikisha kuwa Embedding ya kipindi haiyakatwi na kutoa muktadha bora wa utafutaji.
-4. Kila kipindi cha maandishi hupitishwa kwa OpenAI Chat API ili kufupisha maandishi kufikia maneno 60. Muhtasari pia unaandikwa katika Faharasa ya Embedding `embedding_index_3m.json`.
-5. Mwishowe, maandishi ya kipindi hupitishwa kwa OpenAI Embedding API. API ya Embedding inarudisha vector yenye nambari 1536 zinazoonyesha maana ya kihisia ya kipindi. Kipindi pamoja na vector ya OpenAI Embedding huhifadhiwa katika Faharasa ya Embedding `embedding_index_3m.json`.
+1. Manukuu ya kila video ya YouTube katika orodha ya kucheza ya [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) hupakuliwa.
+2. Kwa kutumia [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst), jaribio hufanywa la kupata jina la mzungumzaji kutoka dakika 3 za kwanza za manukuu ya YouTube. Jina la mzungumzaji wa kila video huhifadhiwa katika Faharasa ya Embeddings inayoitwa `embedding_index_3m.json`.
+3. Kisha maandishi ya manukuu hugawanywa katika **vipande vya maandishi vya dakika 3**. Sehemu hiyo inajumuisha takriban maneno 20 yanayojirudia kutoka sehemu inayofuata, ili kuhakikisha embedding ya sehemu hiyo haikatizwi na kutoa muktadha bora zaidi wa utafutaji.
+4. Kisha kila sehemu ya maandishi hutumwa kwa OpenAI Chat API ili kufupishwa katika maneno 60. Muhtasari huo pia huhifadhiwa katika Faharasa ya Embeddings `embedding_index_3m.json`.
+5. Hatimaye, maandishi ya sehemu hutumwa kwa OpenAI Embedding API. Embedding API hurejesha vekta yenye nambari 1536 zinazowakilisha maana ya kisemantiki ya sehemu hiyo. Sehemu hiyo pamoja na vekta ya OpenAI Embedding huhifadhiwa katika Faharasa ya Embeddings `embedding_index_3m.json`.
 
-### Hifadhidata za Vector
+### Hifadhidata za Vekta
 
-Kwa urahisi wa somo, Faharasa ya Embedding huhifadhiwa kama faili la JSON linaloitwa `embedding_index_3m.json` na kuingizwa DataFrame ya Pandas. Hata hivyo, katika uzalishaji, Faharasa ya Embedding itahifadhiwa katika hifadhidata ya vector kama [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), na zingine.
+Ili kurahisisha somo, Faharasa ya Embeddings huhifadhiwa katika faili ya JSON inayoitwa `embedding_index_3m.json` na kupakiwa kwenye Pandas DataFrame. Hata hivyo, katika mazingira ya uzalishaji, Faharasa ya Embeddings ingehifadhiwa kwenye hifadhidata ya vekta kama vile [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), kwa kutaja mifano michache tu.
 
-## Kuelewa usawa wa cosine
+## Kuelewa ufanano wa kosaini
 
-Tumejifunza kuhusu text embeddings, hatua inayofuata ni kujifunza jinsi ya kutumia text embeddings kutafuta data na hasa kupata embeddings zinazofanana zaidi na swali kwa kutumia usawa wa cosine.
+Tumejifunza kuhusu embeddings za maandishi; hatua inayofuata ni kujifunza jinsi ya kuzitumia kutafuta data, na hasa kupata embeddings zinazofanana zaidi na swali fulani kwa kutumia ufanano wa kosaini.
 
-### Usawa wa cosine ni nini?
+### Ufanano wa kosaini ni nini?
 
-Usawa wa cosine ni kipimo cha ujirani kati ya vectors mbili, pia utasikia kinaitwa `utaftaji wa jirani wa karibu`. Kufanya utafutaji wa usawa wa cosine unahitaji _kugeuza vectori_ kwa maandishi ya _swali_ kwa kutumia OpenAI Embedding API. Kisha hesabu _usawa wa cosine_ kati ya vector ya swali na kila vector katika Faharasa ya Embedding. Kumbuka, Faharasa ya Embedding ina vector kwa kila sehemu ya maandishi ya manukuu ya YouTube. Mwisho, panga matokeo kwa usawa wa cosine na sehemu za maandishi zenye usawa wa cosine wa juu ndizo zinazofanana zaidi na swali.
+Ufanano wa kosaini ni kipimo cha ufanano kati ya vekta mbili; utasikia pia ukitajwa kama `nearest neighbor search`. Ili kufanya utafutaji wa ufanano wa kosaini, unahitaji _kugeuza kuwa vekta_ kwa _maandishi ya swali_ kwa kutumia OpenAI Embedding API. Kisha ukokotoe _ufanano wa kosaini_ kati ya vekta ya swali na kila vekta katika Faharasa ya Embeddings. Kumbuka, Faharasa ya Embeddings ina vekta kwa kila sehemu ya maandishi ya manukuu ya video za YouTube. Hatimaye, panga matokeo kulingana na ufanano wa kosaini; sehemu za maandishi zilizo na ufanano mkubwa zaidi wa kosaini ndizo zinazofanana zaidi na swali.
 
-Kutoka kwa mtazamo wa hisabati, usawa wa cosine unapima cosine ya pembe kati ya vectors mbili zilizoonyeshwa katika nafasi ya mwelekeo mingi. Kipimo hiki kina manufaa, kwa sababu kama hati mbili ziko mbali kwa umbali wa Euclidean kwa sababu ya ukubwa, bado zinaweza kuwa na pembe ndogo kati yao na hivyo usawa wa cosine wa juu. Kwa habari zaidi kuhusu mizee ya usawa wa cosine, angalia [Usawa wa cosine](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+Kwa mtazamo wa hisabati, ufanano wa kosaini hupima kosaini ya pembe kati ya vekta mbili zilizokadiriwa katika nafasi yenye vipimo vingi. Kipimo hiki ni cha manufaa kwa sababu, hata kama hati mbili ziko mbali kwa umbali wa Euclidean kutokana na ukubwa, bado zinaweza kuwa na pembe ndogo kati yake na hivyo kuwa na ufanano mkubwa zaidi wa kosaini. Kwa maelezo zaidi kuhusu milinganyo ya ufanano wa kosaini, tazama [Ufanano wa kosaini](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## Kujenga programu yako ya kwanza ya utafutaji
+## Kuunda programu yako ya kwanza ya utafutaji
 
-Sasa, tutaenda kujifunza jinsi ya kujenga programu ya utafutaji kwa kutumia Embeddings. Programu ya utafutaji itaruhusu wanafunzi kutafuta video kwa kuandika swali. Programu ya utafutaji itarudisha orodha ya video zinazohusiana na swali. Programu ya utafutaji pia itarudisha kiungo kwenye sehemu ndani ya video ambapo jibu la swali lipo.
+Ifuatayo, tutajifunza jinsi ya kuunda programu ya utafutaji kwa kutumia embeddings. Programu ya utafutaji itawawezesha wanafunzi kutafuta video kwa kuandika swali. Programu itarudisha orodha ya video zinazohusiana na swali hilo. Pia itarudisha kiungo cha sehemu ya video ambako jibu la swali linapatikana.
 
-Suluhisho hili lilijengwa na kujaribiwa kwenye Windows 11, macOS, na Ubuntu 22.04 kwa kutumia Python 3.10 au baadaye. Unaweza kupakua Python kutoka [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Tumia Python 3.12 au toleo la baadaye kwa suluhisho hili; Python 3.14.11 inapendekezwa kwa mazingira mapya. Fuata [mwongozo wa usanidi wa ndani](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) kwenye Windows, macOS, au Linux, na usakinishe mahitaji ya somo hili katika mazingira tofauti.
 
-## Kazi ya nyumbani - kujenga programu ya utafutaji, kuwezesha wanafunzi
+## Zoezi - kuunda programu ya utafutaji ili kuwawezesha wanafunzi
 
-Tulielezea startup yetu mwanzoni mwa somo hili. Sasa ni wakati wa kuwezesha wanafunzi kujenga programu ya utafutaji kwa ajili ya tathmini zao.
+Tulilitambulisha shirika letu jipya mwanzoni mwa somo hili. Sasa ni wakati wa kuwawezesha wanafunzi kuunda programu ya utafutaji kwa ajili ya tathmini zao.
 
-Katika kazi hii utaunda Huduma za Azure OpenAI ambazo zitatumika kujenga programu ya utafutaji. Utaunda Huduma zifuatazo za Azure OpenAI. Utahitaji usajili wa Azure kumaliza kazi hii.
+Katika zoezi hili, utaunda Azure OpenAI Services zitakazotumika kuunda programu ya utafutaji. Utaunda Azure OpenAI Services zifuatazo. Utahitaji usajili wa Azure ili kukamilisha zoezi hili.
 
-### Anza Azure Cloud Shell
+### Anzisha Azure Cloud Shell
 
-1. Ingia kwenye [portal ya Azure](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
-2. Chagua ikoni ya Cloud Shell upande wa juu kulia wa portal ya Azure.
-3. Chagua **Bash** kwa aina ya mazingira.
+1. Ingia kwenye [Azure portal](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
+2. Chagua aikoni ya Cloud Shell kwenye kona ya juu kulia ya Azure portal.
+3. Chagua **Bash** kama aina ya mazingira.
 
-#### Tengeneza kikundi cha rasilimali
+#### Unda kikundi cha rasilimali
 
-> Kwa maelekezo haya, tunatumia kikundi cha rasilimali kinachoitwa "semantic-video-search" katika East US.
+> Kwa maagizo haya, tunatumia kikundi cha rasilimali kinachoitwa "semantic-video-search" katika East US.
 > Unaweza kubadilisha jina la kikundi cha rasilimali, lakini unapobadilisha eneo la rasilimali,
 > angalia [jedwali la upatikanaji wa modeli](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -113,18 +113,18 @@ Katika kazi hii utaunda Huduma za Azure OpenAI ambazo zitatumika kujenga program
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Tengeneza rasilimali ya Huduma ya Azure OpenAI
+#### Unda rasilimali ya Azure OpenAI Service
 
-Kutoka Azure Cloud Shell, endesha amri ifuatayo kutengeneza rasilimali ya Huduma ya Azure OpenAI.
+Kutoka Azure Cloud Shell, endesha amri ifuatayo ili kuunda rasilimali ya Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Pata anwani na funguo za matumizi katika programu hii
+#### Pata endpoint na funguo za kutumia katika programu hii
 
-Kutoka Azure Cloud Shell, endesha amri zifuatazo kupata anwani na funguo za rasilimali ya Huduma ya Azure OpenAI.
+Kutoka Azure Cloud Shell, endesha amri zifuatazo ili kupata endpoint na funguo za rasilimali ya Azure OpenAI Service.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -135,32 +135,32 @@ az cognitiveservices account keys list --name semantic-video-openai \
 
 #### Sambaza modeli ya OpenAI Embedding
 
-Kutoka Azure Cloud Shell, endesha amri ifuatayo kusambaza modeli ya OpenAI Embedding.
+Kutoka Azure Cloud Shell, endesha amri ifuatayo ili kusambaza modeli ya OpenAI Embedding.
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
 
 ## Suluhisho
 
-Fungua [daftari la suluhisho](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) katika GitHub Codespaces na fuata maelekezo katika Jupyter Notebook.
+Fungua [daftari la suluhisho](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) katika GitHub Codespaces na ufuate maagizo katika Jupyter Notebook.
 
-Unapoendesha daftari, utaombwa kuingiza swali. Kisanduku cha ingizo kitaonekana kama hiki:
+Unapoendesha daftari, utaombwa uweke swali. Kisanduku cha ingizo kitaonekana hivi:
 
-![Kisanduku cha ingizo kwa mtumiaji kuingiza swali](../../../translated_images/sw/notebook-search.1e320b9c7fcbb0bc.webp)
+![Kisanduku cha kuingiza swali kwa mtumiaji](../../../translated_images/sw/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Kazi nzuri! Endelea Kujifunza
 
-Baada ya kumaliza somo hili, angalia [mkusanyiko wetu wa Kujifunza AI Janitivi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kuendelea kuinua maarifa yako ya AI Janitivi!
+Baada ya kukamilisha somo hili, angalia [mkusanyiko wa Mafunzo ya AI Zalishi](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) ili kuendelea kuongeza maarifa yako kuhusu AI Zalishi!
 
-Nenda kwenye Somo la 9 ambapo tutaangalia jinsi ya [kujenga programu za kizazi cha picha](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Nenda kwenye Somo la 9 ambapo tutaangalia jinsi ya [kuunda programu za kuzalisha picha](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

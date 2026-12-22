@@ -8,6 +8,17 @@ To ensure your success, this page outlines setup steps, technical requirements, 
 
 To start taking this course, you will need to complete the following steps.
 
+First choose where your **model** will run. Running Python on your laptop does
+not automatically make a lesson offline: cloud samples still send requests to
+their configured provider. Check the [provider and lifecycle guide](./03-providers.md?WT.mc_id=academic-105485-koreyst)
+before choosing a model or paying for a deployment.
+
+| Your goal | Starting point |
+| --- | --- |
+| Use Microsoft Foundry cloud models | Follow the [cloud provider setup](./03-providers.md?WT.mc_id=academic-105485-koreyst#configure-microsoft-foundry-models-from-portal). Each model needs a deployment, an allowed authentication method and a lifecycle check. |
+| Use a Foundry resource with API keys disabled | Use the [keyless Lesson 06 Python sample](./03-providers.md?WT.mc_id=academic-105485-koreyst#lesson-06-keyless-text-generation) or Lesson 17's own setup. Other key-based samples need adaptation; a CLI sign-in alone does not change their authentication. |
+| Inspect a downloaded model on your own device | Follow the [Foundry Local text diagnostic](../19-slm/README.md?WT.mc_id=academic-105485-koreyst#foundry-local-text-diagnostic). It is an optional preview check, not a six-month-approved replacement for the cloud labs. Run it natively, outside Codespaces. |
+
 ### 1. Fork this Repo
 
 [Fork this entire repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) to your own GitHub account to be able to change any code and complete the challenges. You can also [star (🌟) this repo](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) to find it and related repos easier.
@@ -20,18 +31,20 @@ In your fork: **Code -> Codespaces -> New on main**
 
 ![Dialog showing buttons to create a codespace](./images/who-will-pay.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Add a secret
+#### 2.1 Add a secret for OpenAI examples
 
 1. ⚙️ Gear icon -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
 2. Name OPENAI_API_KEY, paste your key, Save.
+
+For [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), skip this API-key step. Its Python and .NET samples use Microsoft Entra ID sign-in with a Foundry project. Follow the lesson's own dependency and environment setup, including Python 3.12+ (3.14.11 recommended) or the .NET 10 SDK or later.
 
 ### 3.  What’s next?
 
 | I want to…          | Go to…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Start Lesson 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Work offline        | [`setup-local.md`](02-setup-local.md)                                   |
-| Setup an LLM Provider | [`providers.md`](03-providers.md)                                        |
+| Start Lesson 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Work offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Setup an LLM Provider | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
 | Meet other learners | [Join our Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Troubleshooting
@@ -57,12 +70,12 @@ In your fork: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Edit the `.env` File**: Open the `.env` file in a text editor (e.g., VS Code, Notepad++, or any other editor). Add the following lines to the file, replacing the placeholders with your actual Microsoft Foundry Models endpoint and key (see [`providers.md`](03-providers.md) for how to get these):
+3. **Edit the `.env` File**: Open the `.env` file in a text editor (e.g., VS Code, Notepad++, or any other editor). Add the following lines to the file, replacing the placeholders with your actual Microsoft Foundry Models endpoint and key (see [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) for how to get these):
 
-   > **Note:** GitHub Models (and its `GITHUB_TOKEN` variable) is retiring at the end of July 2026. Use [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) instead.
+   > **Note:** Use [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) for hosted models. [Lesson 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) uses Microsoft Entra ID rather than model API keys; follow its lesson-local setup.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
@@ -94,7 +107,7 @@ That's it! You've successfully created a `.env` file, added your Microsoft Found
 
 ## How to Run locally on your computer
 
-To run the code locally on your computer, you would need to have some version of [Python installed](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+To run Python examples locally, [install Python 3.14.11](https://www.python.org/downloads/release/python-31411/) and follow the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 is the course minimum. Lesson 17 has its own dependencies; its .NET alternative requires the .NET 10 SDK or later.
 
 To then use the repository, you need to clone it:
 
@@ -116,37 +129,30 @@ You can follow the [MiniConda installation guide](https://docs.anaconda.com/free
 
 With Miniconda installed, you need to clone the [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (if you haven't already)
 
-Next, you need to create a virtual environment. To do this with Conda, go ahead and create a new environment file (_environment.yml_). If you are following along using Codespaces, create this within the `.devcontainer` directory, thus `.devcontainer/environment.yml`.
-
-Go ahead and populate your environment file with the snippet below:
+Use the provided `.devcontainer/environment.yml` file. It selects the latest Python
+3.14 patch available in Conda's `defaults` channel:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-If you find you are getting errors using conda you can manually install the Microsoft AI Libraries using the following command in a terminal.
-
-```
-conda install -c microsoft azure-ai-ml
-```
-
-The environment file specifies the dependencies we need. `<environment-name>` refers to the name you would like to use for your Conda environment, and `<python-version>` is the version of Python you would like to use, for example, `3` is the latest major version of Python.
+Conda releases can lag behind Python.org. To use the exact Python 3.14.11 release,
+follow the native Python option in the [local setup guide](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+For a lesson with its own requirements file, create a separate environment and
+install those requirements rather than mixing SDK stacks.
 
 With that done, you can go ahead and create your Conda environment by running the commands below in your command line/terminal
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer sub path applies to only Codespace setups
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 Refer to the [Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) if you run into any issues.
@@ -165,13 +171,14 @@ We recommend using the [Visual Studio Code (VS Code)](https://code.visualstudio.
 
 You can also work on the project using the [Jupyter environment](https://jupyter.org?WT.mc_id=academic-105485-koreyst) right within your browser. Both classic Jupyter and [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) provide quite a pleasant development environment with features such as auto-completion, code highlighting, etc.
 
-To start Jupyter locally, head over to the terminal/command line, navigate to the course directory, and execute:
+To start Jupyter locally, head over to the terminal/command line, activate your course environment, navigate to the course directory, and execute:
 
 ```bash
+python -m pip install notebook
 jupyter notebook
 ```
 
-or
+or, if you already have JupyterHub set up:
 
 ```bash
 jupyterhub
@@ -179,7 +186,7 @@ jupyterhub
 
 This will start a Jupyter instance and the URL to access it will be shown within the command line window.
 
-Once you access the URL, you should see the course outline and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
+Once you access the URL, you should see the course files and be able to navigate to any `*.ipynb` file. For example, `08-building-search-applications/python/oai-solution.ipynb`.
 
 ### Running in a container
 
@@ -192,7 +199,11 @@ One of the best ways to keep your API keys secure when using GitHub Codespaces i
 
 The course has "Learn" lessons that explain Generative AI concepts and "Build" lessons with hands-on code examples in both **Python** and **TypeScript** where possible.
 
-For the coding lessons, we use Azure OpenAI in Microsoft Foundry. You'll need an Azure subscription and an API key. Access is open - no application required - so you can [create a Microsoft Foundry resource and deploy a model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) to get your endpoint and key.
+Many coding lessons use Azure OpenAI in Microsoft Foundry. You need an Azure
+subscription, an eligible model deployment and the authentication method supported
+by that sample. Model access, region, quota and lifecycle vary. Follow the
+[provider setup](./03-providers.md?WT.mc_id=academic-105485-koreyst) rather than
+assuming every resource permits API keys or every catalog model is deployable.
 
 Each coding lesson also includes a `README.md` file where you can view the code and outputs without running anything.
 
@@ -224,7 +235,7 @@ Important: when translating text in this repo, please ensure that you do not use
 
 When you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repositories using our CLA.
 
-This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). For more information read the Code of Conduct FAQ or contact [Email opencode](opencode@microsoft.com) with any additional questions or comments.
+This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). For more information read the Code of Conduct FAQ or contact [Email opencode](mailto:opencode@microsoft.com) with any additional questions or comments.
 
 ## Let's Get Started
 

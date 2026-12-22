@@ -1,151 +1,172 @@
-# LLM ప్రొవైడర్ ఎంచుకోవడం & కాన్ఫిగర్ చేయడం 🔑
+# LLM ప్రొవైడర్‌ను ఎంచుకోవడం & కాన్ఫిగర్ చేయడం 🔑
 
-అసైన్మెంట్లు **గాని** ఒక లేదా ఎక్కువ Large Language Model (LLM) డిప్లాయ్‌మెంట్‌లతో పనిచేయడానికి సపోర్ట్ చేసే సర్వీస్ ప్రొవైడర్‌లైన OpenAI, Azure లేదా Hugging Face ద్వారా సెటప్ చేయబడవచ్చు. ఇవి మనం సరైన క్రెడెన్షియల్స్ (API కీ లేదా టోకెన్)తో ప్రోగ్రామేటిక్గా 접근ించగల _హోస్టెడ్ ఎండ్‌పాయింట్_ (API)ని అందిస్తాయి. ఈ కోర్సులో, మేము ఈ ప్రొవైడర్‌ల గురించి చర్చిస్తున్నాము:
+అసైన్‌మెంట్‌లు **కూడా** ఒకటి లేదా అంతకంటే ఎక్కువ పెద్ద భాషా నమూనా (LLM) డిప్లాయ్‌మెంట్‌లతో పనిచేసేలా OpenAI, Azure లేదా Hugging Face వంటి మద్దతు ఉన్న సేవా ప్రొవైడర్ ద్వారా సెటప్ చేయవచ్చు. ఇవి _హోస్ట్ చేసిన ఎండ్‌పాయింట్‌ను_ (API) సరైన ఆధారాలతో ప్రోగ్రామాటిక్‌గా యాక్సెస్ చేయవచ్చు (API కీ లేదా టోకెన్). ఈ కోర్సులో, మేము ఈ ప్రొవైడర్‌ల గురించి చర్చిస్తాము:
 
- - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) వివిధ మోడళ్ళతో పాటు కోర్ GPT సిరీస్‌ను కలిగి ఉంది.
- - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) వెనుక OpenAI మోడళ్ళ కోసం ఎంటర్‌ప్రైజ్ రెడినెస్‌పై దృష్టి సారించి ఉంటుంది
- - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ఒకే ఎండ్‌పాయింట్ మరియు API కీతో OpenAI, Meta, Mistral, Cohere, Microsoft మరియు మరెన్నో నుండి హండ్రడ్ల మోడళ్ళను యాక్సెస్ చేయడానికి (GitHub Models స్థానంలో, ఇది 2026 జూలై చివరిలో విరమించనుంది)
- - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ఓపెన్-సోర్స్ మోడళ్ళ కోసం మరియు ఇన్‌ఫెరెన్స్ సర్వర్ కోసం
- - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) లేదా [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) మీరు మీ స్వంత పరికరంలో పూర్తి గా ఆఫ్‌లైన్‌గా మోడళ్లను నడిపించడానికి కావాలనుకుంటే, ఎలాంటి క్లౌడ్ సబ్స్క్రిప్షన్ అవసరం లేదు
+ - [OpenAI](https://platform.openai.com/docs/models?WT.mc_id=academic-105485-koreyst) ప్రధాన GPT సిరీస్‌తో సహా విభిన్న మోడళ్లతో.
+ - [Azure OpenAI](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst) ఎంటర్‌ప్రైజ్ అవసరాలకు ప్రాధాన్యతనిస్తూ OpenAI మోడళ్ల కోసం
+ - [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) OpenAI, Meta, Mistral, Cohere, Microsoft తదితర సంస్థల మోడళ్ల కోసం; ఎండ్‌పాయింట్ మద్దతు ఇచ్చే మేరకు Microsoft Entra ID లేదా రిసోర్స్ API కీతో ప్రామాణీకరణ
+ - [Hugging Face](https://huggingface.co/docs/hub/index?WT.mc_id=academic-105485-koreyst) ఓపెన్ సోర్స్ మోడళ్లు మరియు ఇన్‌ఫరెన్స్ సర్వర్ కోసం
+ - [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) లేదా [Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst) క్లౌడ్ సబ్‌స్క్రిప్షన్ అవసరం లేకుండా, మీ స్వంత పరికరంలో మోడళ్లను పూర్తిగా ఆఫ్‌లైన్‌లో నడపాలనుకుంటే
 
-**ఈ వ్యాయామాల కోసం మీ స్వంత అకౌంట్లు ఉపయోగించాల్సి ఉంటుంది**. అసైన్మెంట్లు ఐచ్ఛికం కాబట్టి మీరు ఒకటి, అందరినీ లేదా ఎవరినీ సెటప్ చేయకపోవచ్చు - మీ ఆసక్తుల ఆధారంగా ప్రొవైడర్లు ఎంచుకోండి. సైన్ అప్ కోసం కొన్ని మార్గదర్శకాలు:
+**ఈ అభ్యాసాల కోసం మీరు మీ స్వంత ఖాతాలను ఉపయోగించాలి**. అసైన్‌మెంట్‌లు ఐచ్ఛికం. కాబట్టి మీ ఆసక్తిని బట్టి ఒకటి, అన్నీ లేదా ఏ ప్రొవైడర్‌నూ సెటప్ చేయకూడదని ఎంచుకోవచ్చు. సైన్-అప్‌కు కొన్ని సూచనలు:
 
-| సైన్ అప్ | ఖర్చు | API కీ | ప్లేగ్రౌండ్ | వ్యాఖ్యలు |
+| సైన్-అప్ | ధర | API కీ | ప్లేగ్రౌండ్ | వ్యాఖ్యలు |
 |:---|:---|:---|:---|:---|
-| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [ధరల వివరాలు](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [ప్రాజెక్ట్ ఆధారిత](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [నో-కోడ్, వెబ్](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | అనేక మోడళ్ళు उपलब्धo |
-| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [ధరల వివరాలు](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK క్విక్ స్టార్ట్](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [స్టూడియో క్విక్ స్టార్ట్](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [ప్రాప్యతకు ముందుగా అప్లై చేయాలి](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
-| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ధరల వివరాలు](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [ప్రాజెక్ట్ అవలోకనం](https://learn.microsoft.com/azure/ai-foundry/model-inference/overview?WT.mc_id=academic-105485-koreyst) | [Foundry ప్లేగ్రౌండ్](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | ఉచిత టియర్ అందుబాటులో ఉంది; అనేక మోడల్ ప్రొవైడర్లకు ఒకే ఎండ్‌పాయింట్ + కీ |
-| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ధరల వివరాలు](https://huggingface.co/pricing) | [యాక్సెస్ టోకెన్లు](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chat కి పరిమిత మోడళ్ళు ఉన్నాయి](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
-| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ఉచితం (మీ పరికరంపై నడుస్తుంది) | అవసరం లేదు | [లోకల్ CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | పూర్తి ఆఫ్‌లైన్, OpenAI-అనుకూల ఎండ్‌పాయింట్ |
+| [OpenAI](https://platform.openai.com/signup?WT.mc_id=academic-105485-koreyst)| [ధరలు](https://openai.com/pricing#language-models?WT.mc_id=academic-105485-koreyst)| [ప్రాజెక్ట్ ఆధారితం](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) | [కోడ్ అవసరం లేదు, వెబ్](https://platform.openai.com/playground?WT.mc_id=academic-105485-koreyst) | బహుళ మోడళ్లు అందుబాటులో ఉన్నాయి |
+| [Azure](https://aka.ms/azure/free?WT.mc_id=academic-105485-koreyst)| [ధరలు](https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/?WT.mc_id=academic-105485-koreyst)| [SDK త్వరిత ప్రారంభం](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst)| [Studio త్వరిత ప్రారంభం](https://learn.microsoft.com/azure/ai-foundry/openai/quickstart?WT.mc_id=academic-105485-koreyst) |  [యాక్సెస్ కోసం ముందుగానే దరఖాస్తు చేయాలి](https://learn.microsoft.com/azure/ai-foundry/openai/?WT.mc_id=academic-105485-koreyst)|
+| [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) | [ధరలు](https://azure.microsoft.com/pricing/details/ai-foundry/?WT.mc_id=academic-105485-koreyst) | [ప్రాజెక్ట్ సెటప్](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst) | [Foundry ప్లేగ్రౌండ్](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) | Azure సబ్‌స్క్రిప్షన్ అవసరం; మోడల్/టూల్ ఛార్జీలు, ట్రయల్ అర్హత మరియు కోటాలను తనిఖీ చేయండి |
+| [Hugging Face](https://huggingface.co/join?WT.mc_id=academic-105485-koreyst) | [ధరలు](https://huggingface.co/pricing) | [యాక్సెస్ టోకెన్‌లు](https://huggingface.co/docs/hub/security-tokens?WT.mc_id=academic-105485-koreyst) | [Hugging Chat](https://huggingface.co/chat/?WT.mc_id=academic-105485-koreyst)| [Hugging Chatలో పరిమిత సంఖ్యలో మోడళ్లు ఉన్నాయి](https://huggingface.co/chat/models?WT.mc_id=academic-105485-koreyst) |
+| [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst) | ఉచితం (మీ పరికరంలో నడుస్తుంది) | అవసరం లేదు | [లోకల్ CLI/SDK](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) | పూర్తిగా ఆఫ్‌లైన్; OpenAI-అనుకూల ఎండ్‌పాయింట్ |
 | | | | | |
 
-ఈ రిపోజిటరీని విభిన్న ప్రొవైడర్‌లతో ఉపయోగించడానికి _కాన్ఫిగర్_ చేయడానికి క్రింద ఇచ్చిన దిశానిర్దేశాలను అనుసరించండి. నిర్దిష్ట ప్రొవైడర్ అవసరమైన అసైన్మెంట్ల ఫైల్ పేరులో ఈ ట్యాగ్‌లలో ఒకటి ఉంటుంది:
+వేర్వేరు ప్రొవైడర్‌లతో ఉపయోగించడానికి ఈ రిపాజిటరీని _కాన్ఫిగర్_ చేయడానికి దిగువ సూచనలను అనుసరించండి. నిర్దిష్ట ప్రొవైడర్ అవసరమయ్యే అసైన్‌మెంట్‌ల ఫైల్ పేరులో ఈ ట్యాగ్‌లలో ఒకటి ఉంటుంది:
 
 - `aoai` - Azure OpenAI ఎండ్‌పాయింట్, కీ అవసరం
 - `oai` - OpenAI ఎండ్‌పాయింట్, కీ అవసరం
 - `hf` - Hugging Face టోకెన్ అవసరం
-- `githubmodels` - Microsoft Foundry Models ఎండ్‌పాయింట్, కీ అవసరం (GitHub Models 2026 జూలై చివరిలో విరమించనుంది)
+- `githubmodels` - పాత ఫైల్‌నేమ్ ప్రిఫిక్స్; తరలించిన ఈ నమూనాలకు Microsoft Foundry Models ఎండ్‌పాయింట్, కీ అవసరం
 
-మీరు ఒకటి, ఎటువంటి లేదా అన్ని ప్రొవైడర్‌లను కాన్ఫిగర్ చేయవచ్చు. సంబంధిత అసైన్మెంట్లు క్రెడెన్షియల్స్ లేమి ఐతే error చూపిస్తాయి.
+మీరు ఒకటి, ఏదీ లేదా అన్ని ప్రొవైడర్‌లను కాన్ఫిగర్ చేయవచ్చు. అవసరమైన ఆధారాలు లేని సంబంధిత అసైన్‌మెంట్‌లు కేవలం ఎర్రర్‌ను చూపిస్తాయి.
 
-## `.env` ఫైల్ సృష్టించండి
+## ఫైల్‌ను `.env` సృష్టించండి
 
-మీరు ఇప్పటికే పై మార్గదర్శకాలను చదివి, సంబంధిత ప్రొవైడర్‌లో సైన్ అప్ చేసి అవసరమైన ప్రామాణీకరణ క్రెడెన్షియల్స్ (API_KEY లేదా టోకెన్) పొందిందని మేము అనుకుంటున్నాము. Azure OpenAI సందర్భంలో, మీరు కనీసం ఒక GPT మోడల్‌తో Azure OpenAI సర్వీస్ (ఎండ్‌పాయింట్) ని సరైనDeployment తో కలిగి ఉండాలి అని భావిస్తున్నాము.
+మీరు ఇప్పటికే పై సూచనలను చదివి, సంబంధిత ప్రొవైడర్‌తో సైన్ అప్ చేసి, అవసరమైన ప్రామాణీకరణ ఆధారాలను పొందారని మేము భావిస్తున్నాము (API_KEY లేదా టోకెన్). Azure OpenAI విషయంలో, Azure OpenAI Service యొక్క చెల్లుబాటు అయ్యే డిప్లాయ్‌మెంట్ కూడా మీ వద్ద ఉందని మేము భావిస్తున్నాము (ఎండ్‌పాయింట్) చాట్ పూర్తి చేయడానికి కనీసం ఒక GPT మోడల్ డిప్లాయ్ చేయబడి ఉండాలి.
 
-తర్వాతి దశ మీ **లోకల్ ఎన్విరాన్‌మెంట్ వేరియబుల్స్**ను కింది విధంగా కాన్ఫిగర్ చేయడం:
+తదుపరి దశగా, మీ **స్థానిక ఎన్విరాన్‌మెంట్ వేరియబుల్‌లను** ఈ విధంగా కాన్ఫిగర్ చేయండి:
 
-1. రూట్ ఫోల్డర్ లో `.env.copy` ఫైల్ ఉన్నదో చూస్తారు, అది ఈ విధంగా ఉంటుంది:
+1. రూట్ ఫోల్డర్‌లో `.env.copy` ఈ తరహా కంటెంట్ ఉండే ఫైల్‌ను చూడండి:
 
    ```bash
-   # OpenAI ప్రొవైడర్
+   # OpenAI Provider
    OPENAI_API_KEY='<add your OpenAI API key here>'
 
-   ## మైక్రోసాఫ్ట్ ఫౌండ్రీలో ఆజ్యూర్ OpenAI
-   ## (ఆజ్యూర్ OpenAI సేవ ఇప్పుడు మైక్రోసాఫ్ట్ ఫౌండ్రీలో భాగంగా ఉంది: https://ai.azure.com)
-   AZURE_OPENAI_API_VERSION='2024-10-21' # డిఫాల్ట్ సెట్ చేయబడింది! (ప్రస్తుత స్థిరమైన GA API వెర్షన్)
+   ## Azure OpenAI in Microsoft Foundry
+   ## (Azure OpenAI Service is now part of Microsoft Foundry: https://ai.azure.com)
+   AZURE_OPENAI_API_VERSION='2024-10-21' # Default is set! (current stable GA API version)
    AZURE_OPENAI_API_KEY='<add your Foundry resource key here>'
    AZURE_OPENAI_ENDPOINT='<add your Foundry resource endpoint here, e.g. https://<resource-name>.openai.azure.com>'
    AZURE_OPENAI_DEPLOYMENT='<add your chat completion model deployment name here, e.g. gpt-5-mini>'
    AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='<add your embeddings model deployment name here, e.g. text-embedding-3-small>'
 
-   ## మైక్రోసాఫ్ట్ ఫౌండ్రీ మోడల్స్ (బహుముఖ ప్రొవైడర్ మోడల్ క్యాటలాగ్, గిట్హబ్ మోడల్స్‌ను మార్చుతుంది, జూలై 2026 చివరికి వదిలివేస్తుంది)
-   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry project endpoint here>'
+   ## Microsoft Foundry Models (multi-provider model catalogue)
+   AZURE_INFERENCE_ENDPOINT='<add your Microsoft Foundry resource endpoint here, e.g. https://<resource-name>.services.ai.azure.com>'
    AZURE_INFERENCE_CREDENTIAL='<add your Microsoft Foundry Models API key here>'
 
-   ## హగ్గింగ్ ఫేస్
+   ## Hugging Face
    HUGGING_FACE_API_KEY='<add your HuggingFace API or token here>'
    ```
 
-2. ఆ ఫైల్‌ను `.env`గా కాపీ చేయడానికి క్రింద ఇచ్చిన కమాండ్ ఉపయోగించండి. ఈ ఫైల్ _gitignore_ లో ఉంటుంది, రహస్యాలు సురక్షితం.
+2. ఆ ఫైల్‌ను `.env` దీనికి కాపీ చేయండి. దిగువ కమాండ్‌ను ఉపయోగించండి. ఈ ఫైల్ _gitignore ద్వారా మినహాయించబడింది_, కాబట్టి రహస్య సమాచారం సురక్షితంగా ఉంటుంది.
 
    ```bash
    cp .env.copy .env
    ```
 
-3. విలువలను పూరించండి (`=`కి కుడివైపున ఉన్న ప్లేస్‌హోల్డర్లను మార్చండి) తదుపరి విభాగంలో వివరించిన విధంగా.
+3. విలువలను నమోదు చేయండి (కుడి వైపున ఉన్న ప్లేస్‌హోల్డర్‌లను భర్తీ చేసి `=`) తదుపరి విభాగంలో వివరించిన విధంగా.
 
-4. (ఐచ్ఛికం) మీరు GitHub Codespaces ఉపయోగిస్తే, మీరు ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌ను ఈ రిపోజిటరీకి సంబంధించిన _Codespaces రహస్యాలు_గా సేవ్ చేయవచ్చు. ఆ సందర్భంలో, మీరు లోకల్ .env ఫైల్ సెటప్ చేయాల్సిన అవసరం లేదు. ** అయితే, ఈ ఐచ్ఛికం GitHub Codespaces ఉపయోగించే సందర్భంలో మాత్రమే పనిచేస్తుంది.** మీరు Docker Desktop ఉపయోగిస్తే ఇంకా .env ఫైల్ సెటప్ చేయాలి.
+4. (ఒక ఎంపిక) మీరు GitHub Codespaces ఉపయోగిస్తే, ఎన్విరాన్‌మెంట్ వేరియబుల్‌లను ఈ రిపాజిటరీకి అనుసంధానించిన _Codespaces సీక్రెట్‌లుగా_ సేవ్ చేసుకునే అవకాశం ఉంది. అలా చేస్తే, స్థానిక .env ఫైల్‌ను సెటప్ చేయాల్సిన అవసరం ఉండదు. **అయితే, ఈ ఎంపిక GitHub Codespaces ఉపయోగించినప్పుడే పనిచేస్తుందని గమనించండి.** దానికి బదులుగా Docker Desktop ఉపయోగిస్తే, మీరు .env ఫైల్‌ను సెటప్ చేయాల్సి ఉంటుంది.
 
-## `.env` ఫైల్‌ను పూరించండి
+## ఫైల్‌ను `.env` నింపండి
 
-వాటి అర్థం ఏమిటో అర్థం చేసుకునేందుకు వేరియబుల్ నేంలను త్వరితంగా చూద్దాం:
+వేరియబుల్ పేర్లు దేనిని సూచిస్తాయో అర్థం చేసుకోవడానికి వాటిని త్వరగా చూద్దాం:
 
 | వేరియబుల్  | వివరణ  |
 | :--- | :--- |
-| HUGGING_FACE_API_KEY | మీరు మీ ప్రొఫైల్‌లో సెటప్ చేసిన యూజర్ యాక్సెస్ టోకెన్ |
-| OPENAI_API_KEY | ఆ సర్వీస్ స్థాయిలో ఉపయోగించే అథారైజేషన్ కీ, Azure OpenAI కాకుండా ఉన్న ఎండ్‌పాయింట్లు కోసం |
-| AZURE_OPENAI_API_KEY | ఆ సర్వీస్ కోసం అథారైజేషన్ కీ |
-| AZURE_OPENAI_ENDPOINT | Azure OpenAI వనరు కోసం డిప్లాయ్ చేసిన ఎండ్‌పాయింట్ |
-| AZURE_OPENAI_DEPLOYMENT | _టెక్క్ జనరేషన్_ మోడల్ డిప్లాయ్‌మెంట్ ఎండ్‌పాయింట్ |
-| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | _టెక్క్ ఎంబెడ్డింగ్స్_ మోడల్ డిప్లాయ్‌మెంట్ ఎండ్‌పాయింట్ |
-| AZURE_INFERENCE_ENDPOINT | మీ Microsoft Foundry ప్రాజెక్ట్ ఎండ్‌పాయింట్, Microsoft Foundry Models కోసం |
-| AZURE_INFERENCE_CREDENTIAL | మీ Microsoft Foundry ప్రాజెక్ట్ API కీ |
+| HUGGING_FACE_API_KEY | ఇది మీ ప్రొఫైల్‌లో సెటప్ చేసిన వినియోగదారు యాక్సెస్ టోకెన్ |
+| OPENAI_API_KEY | ఇది Azure కాని OpenAI ఎండ్‌పాయింట్‌ల కోసం సేవను ఉపయోగించడానికి అవసరమైన ప్రామాణీకరణ కీ |
+| AZURE_OPENAI_API_KEY | ఇది ఆ సేవను ఉపయోగించడానికి అవసరమైన ప్రామాణీకరణ కీ |
+| AZURE_OPENAI_ENDPOINT | ఇది Azure OpenAI రిసోర్స్‌కు డిప్లాయ్ చేసిన ఎండ్‌పాయింట్ |
+| AZURE_OPENAI_DEPLOYMENT | ఇది _టెక్స్ట్ జనరేషన్_ మోడల్ డిప్లాయ్‌మెంట్ ఎండ్‌పాయింట్ |
+| AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT | ఇది _టెక్స్ట్ ఎంబెడ్డింగ్‌ల_ మోడల్ డిప్లాయ్‌మెంట్ ఎండ్‌పాయింట్ |
+| AZURE_INFERENCE_ENDPOINT | ఇది మీ Microsoft Foundry రిసోర్స్‌కు చెందిన బేస్ ఎండ్‌పాయింట్ (ఉదా. `https://<resource-name>.services.ai.azure.com`), Microsoft Foundry Models కోసం ఉపయోగించేది. నమూనాలు దీనికి `/openai/v1/` జోడిస్తాయి |
+| AZURE_INFERENCE_CREDENTIAL | ఇది మీ Microsoft Foundry ప్రాజెక్ట్‌కు చెందిన API కీ |
 | | |
 
-గమనిక: చివరి రెండు Azure OpenAI వేరియబుల్స్ చాట్ కంప్లీషన్ (టెక్క్ జనరేషన్) మరియు వెక్టర్ సెర్చ్ (ఎంబెడ్డింగ్స్) కొరకు డిఫాల్ట్ మోడల్‌ను ప్రతిబింబిస్తాయి. వాటిని సెటప్ చేయడానికి సూచనలు సంబంధిత అసైన్మెంట్లలో ఇవ్వబడతాయి.
+గమనిక: చివరి రెండు Azure OpenAI వేరియబుల్‌లు చాట్ పూర్తి చేయడం కోసం డిఫాల్ట్ మోడల్‌ను సూచిస్తాయి (టెక్స్ట్ జనరేషన్) మరియు వెక్టర్ శోధన (ఎంబెడ్డింగ్‌ల) కోసం వరుసగా ఉంటాయి. వీటిని సెటప్ చేసే సూచనలు సంబంధిత అసైన్‌మెంట్‌లలో ఇవ్వబడతాయి.
 
-## Azure OpenAI ను కాన్ఫిగర్ చేయడం: పోర్టల్ నుండి
+## Azure OpenAIని కాన్ఫిగర్ చేయడం: పోర్టల్ ద్వారా
 
-> **గమనిక:** Azure OpenAI సర్వీస్ ఇప్పుడు [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) లో భాగంగా ఉంది. వనరులు మరియు డిప్లాయ్‌మెంట్‌లు ఇంకా Azure పోర్టల్‌లో కనిపిస్తాయి, కానీ రోజువారీ మోడల్ నిర్వహణ (డిప్లాయ్‌మెంట్లు, ప్లేగ్రౌండ్, మానిటరింగ్) ఇప్పుడు పాత 'Azure OpenAI స్టూడియో'కి బదులు Foundry పోర్టల్‌లో జరుగుతుంది.
+> **గమనిక:** Azure OpenAI Service ఇప్పుడు [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst)లో భాగం. రిసోర్స్‌లు, డిప్లాయ్‌మెంట్‌లు ఇప్పటికీ Azure Portalలో కనిపిస్తాయి. అయితే రోజువారీ మోడల్ నిర్వహణ (డిప్లాయ్‌మెంట్‌లు, ప్లేగ్రౌండ్, పర్యవేక్షణ) ఇప్పుడు పాత స్వతంత్ర “Azure OpenAI Studio”కి బదులుగా Foundry పోర్టల్‌లో జరుగుతుంది.
 
-Azure OpenAI ఎండ్‌పాయింట్ మరియు కీ విలువలు [Azure పోర్టల్](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) లో ఉంటాయి కాబట్టి అక్కడినుంచి ప్రారంభిద్దాం.
+Azure OpenAI ఎండ్‌పాయింట్, కీ విలువలు [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) లో కనిపిస్తాయి, కాబట్టి అక్కడి నుంచే ప్రారంభిద్దాం.
 
-1. [Azure పోర్టల్](https://portal.azure.com?WT.mc_id=academic-105485-koreyst) కి వెళ్లండి
-1. సైడ్‌బార్‌లో (ఎడమ మెను) **Keys and Endpoint** ఎంపిక క్లిక్ చేయండి.
-1. **Show Keys** క్లిక్ చేయండి - మీరు KEY 1, KEY 2 మరియు ఎండ్‌పాయింట్‌ని చూడగలరు.
-1. AZURE_OPENAI_API_KEY కోసం KEY 1 విలువను ఉపయోగించండి
-1. AZURE_OPENAI_ENDPOINT కోసం ఎండ్‌పాయింట్ విలువను ఉపయోగించండి
+1. వెళ్లండి [Azure Portal](https://portal.azure.com?WT.mc_id=academic-105485-koreyst)
+1. పై క్లిక్ చేయండి **Keys and Endpoint** ఎంపికపై, సైడ్‌బార్‌లో (ఎడమవైపు ఉన్న మెనూలో).
+1. క్లిక్ చేయండి **Show Keys** - అప్పుడు ఈ వివరాలు కనిపించాలి: KEY 1, KEY 2 మరియు Endpoint.
+1. దీని కోసం KEY 1 విలువను ఉపయోగించండి AZURE_OPENAI_API_KEY
+1. దీని కోసం Endpoint విలువను ఉపయోగించండి AZURE_OPENAI_ENDPOINT
 
-తరువాత, మనం డిప్లాయ్ చేసిన ప్రత్యేక మోడల్స్ కోసం ఎండ్‌పాయింట్లను అవసరం.
+తర్వాత, మనం డిప్లాయ్ చేసిన నిర్దిష్ట మోడళ్ల ఎండ్‌పాయింట్‌లు కావాలి.
 
-1. Azure OpenAI వనరుకు బలమైన సైడ్‌బార్‌లో **Model deployments** ఎంపిక క్లిక్ చేయండి.
-1. గమ్యస్థల పేజీలో, **Go to Microsoft Foundry portal** (లేదా **Manage Deployments**, మీ వనరు రకం ఆధారంగా) క్లిక్ చేయండి
+1. క్లిక్ చేయండి **Model deployments** ఎంపికపై, సైడ్‌బార్‌లో (ఎడమవైపు ఉన్న మెనూలో) Azure OpenAI రిసోర్స్ కోసం.
+1. తదుపరి పేజీలో, క్లిక్ చేయండి **Go to Microsoft Foundry portal** (లేదా **Manage Deployments**, మీ రిసోర్స్ రకాన్ని బట్టి)
 
-ఇది Microsoft Foundry పోర్టల్‌కు తీసుకెళుతుంది, అక్కడ మేము క్రింద వివరించిన ఇతర విలువలను కనుగొంటాము.
+ఇది మిమ్మల్ని Microsoft Foundry పోర్టల్‌కు తీసుకెళ్తుంది. అక్కడ దిగువ వివరించిన ఇతర విలువలను కనుగొంటాము.
 
-## Microsoft Foundry పోర్టల్ నుండి Azure OpenAI కాన్ఫిగర్ చేయడం
+## Azure OpenAIని కాన్ఫిగర్ చేయడం: Microsoft Foundry పోర్టల్ ద్వారా
 
-1. పై చెప్పినట్లుగా మీ వనరువరపు ద్వారా [Microsoft Foundry పోర్టల్](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) కి వెళ్లండి.
-1. సైడ్‌బార్‌లో ఎడమవైపు **Deployments** ట్యాబ్ క్లిక్ చేసి ప్రస్తుత డిప్లాయ్ అయిన మోడల్స్ చూడండి.
-1. మీ కోరుకున్న మోడల్ డిప్లాయ్ కాలేదంటే, [మోడల్ క్యాటలాగ్](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) నుండి అదే డిప్లాయ్ చేయడానికి **Deploy model** ఉపయోగించండి.
-1. ఒక _టెక్క్-జనరేషన్_ మోడల్ అవసరం — మేము సిఫార్సు చేస్తున్నాము: **gpt-5-mini**
-1. ఒక _టెక్క్-ఎంబెడ్డింగ్_ మోడల్ అవసరం — మేము సిఫార్సు చేస్తున్నాము: **text-embedding-3-small**
+1. వెళ్లండి [Microsoft Foundry పోర్టల్‌కు](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) **మీ రిసోర్స్ నుంచి** పైన వివరించిన విధంగా.
+1. క్లిక్ చేయండి **Deployments** ట్యాబ్‌పై (ఎడమవైపు సైడ్‌బార్‌లో) ప్రస్తుతం డిప్లాయ్ చేసిన మోడళ్లను చూడటానికి.
+1. మీకు కావాల్సిన మోడల్ డిప్లాయ్ చేయకపోతే, ఉపయోగించండి **Deploy model** దాన్ని డిప్లాయ్ చేయడానికి [మోడల్ కేటలాగ్ నుంచి](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+1. మీకు ఒక _టెక్స్ట్-జనరేషన్_ మోడల్ అవసరం - మేము దీన్ని సిఫార్సు చేస్తున్నాము: **gpt-5-mini**
+1. మీకు ఒక _టెక్స్ట్-ఎంబెడ్డింగ్_ మోడల్ అవసరం - మేము దీన్ని సిఫార్సు చేస్తున్నాము **text-embedding-3-small**
 
-ఇప్పుడు డిప్లాయ్‌మెంట్ పేరు ప్రతిబింబించేలా ఎన్విరాన్‌మెంట్ వేరియబుల్స్ నవీకరించండి. మీరు స్పష్టంగా మార్చకపోతే, ఇది సాధారణంగా మోడల్ పేరుతో సమానమై ఉంటుంది. ఉదాహరణకు, మీరు ఇలా ఉండవచ్చు:
+ఇప్పుడు ఎన్విరాన్‌మెంట్ వేరియబుల్‌లను, ఉపయోగించిన _డిప్లాయ్‌మెంట్ పేరుకు_ అనుగుణంగా అప్‌డేట్ చేయండి. మీరు దాన్ని స్పష్టంగా మార్చకపోతే, ఇది సాధారణంగా మోడల్ పేరుతో సమానంగా ఉంటుంది. ఉదాహరణకు, మీకు ఇలా ఉండవచ్చు:
 
 ```bash
 AZURE_OPENAI_DEPLOYMENT='gpt-5-mini'
 AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT='text-embedding-3-small'
 ```
 
-**పూర్తయిన తర్వాత .env ఫైల్ సేవ్ చేయడం మర్చిపోకండి**. ఇప్పుడు మీరు ఫైల్నుంచి బయటికి వచ్చి నోట‌బుక్ నడిపించే సూచనలకు తిరిగి వెళ్లండి.
+**.env ఫైల్‌ను మార్చిన తర్వాత సేవ్ చేయడం మర్చిపోవద్దు**. ఇప్పుడు ఫైల్‌ను మూసివేసి, నోట్‌బుక్‌ను అమలు చేసే సూచనలకు తిరిగి వెళ్లవచ్చు.
 
-## ప్రొఫైల్ నుండి OpenAI కాన్ఫిగర్ చేయడం
+## OpenAIని కాన్ఫిగర్ చేయడం: ప్రొఫైల్ ద్వారా
 
-మీ OpenAI API కీ మీ [OpenAI ఖాతాలో](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst) కనుగొనవచ్చు. మీకు API కీ అందుముందుగా మీరు అకౌంట్ క్రియేట్ చేసుకోవాలి. కీ వచ్చిన తరువాత `.env` ఫైల్‌లో `OPENAI_API_KEY` వేరియబుల్ ను పూరించండి.
+మీ OpenAI API కీని మీ [OpenAI ఖాతాలో](https://platform.openai.com/api-keys?WT.mc_id=academic-105485-koreyst)కనుగొనవచ్చు. మీకు ఖాతా లేకపోతే, ఖాతా తెరిచి API కీని సృష్టించవచ్చు. కీ పొందిన తర్వాత, దాన్ని `OPENAI_API_KEY` వేరియబుల్‌కు `.env` ఫైల్‌లో నమోదు చేయవచ్చు.
 
-## ప్రొఫైల్ నుండి Hugging Face కాన్ఫిగరేషన్
+## Hugging Faceని కాన్ఫిగర్ చేయడం: ప్రొఫైల్ ద్వారా
 
-మీ Hugging Face టోకెన్ మీ ప్రొఫైల్‌లో [యాక్సెస్ టోకెన్స్](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst) లో ఉంటుంది. దయచేసి వీటిని పబ్లిక్‌గా పోస్ట్ చేయవద్దు లేదా పంచుకోవద్దు. ఈ ప్రాజెక్టు కోసం కొత్త టోకెన్ సృష్టించి, దాన్ని `.env` ఫైల్‌లో `HUGGING_FACE_API_KEY` వేరియబుల్ క్రింద కాపీ చేయండి. _గమనిక:_ ఇది సాంకేతికంగా API కీ కాదు కానీ ఆథెంటికేషన్ కొరకు ఉపయోగించే టోకెన్ కాబట్టి, అనుసరించడానికి అదే పేరు కల్పించాము.
+మీ Hugging Face టోకెన్‌ను మీ ప్రొఫైల్‌లోని [Access Tokens](https://huggingface.co/settings/tokens?WT.mc_id=academic-105485-koreyst)విభాగంలో కనుగొనవచ్చు. వీటిని బహిరంగంగా పోస్ట్ చేయవద్దు లేదా పంచుకోవద్దు. బదులుగా, ఈ ప్రాజెక్ట్ కోసం కొత్త టోకెన్‌ను సృష్టించి, దాన్ని `.env` ఫైల్‌లోని `HUGGING_FACE_API_KEY` వేరియబుల్ కింద కాపీ చేయండి. _గమనిక:_ సాంకేతికంగా ఇది API కీ కాదు; అయితే ప్రామాణీకరణ కోసం ఉపయోగిస్తారు. పేర్లలో ఏకరూపత కోసం మేము అదే నామకరణ పద్ధతిని కొనసాగిస్తున్నాము.
 
-## పోర్టల్ నుండి Microsoft Foundry Models కాన్ఫిగర్ చేయడం
+## Microsoft Foundry Modelsని కాన్ఫిగర్ చేయడం: పోర్టల్ ద్వారా
 
-> **గమనిక:** GitHub Models 2026 జూలై చివరిలో విరమించనుంది. Microsoft Foundry Models ప్రత్యక్ష మార్చు, అదే ఉచిత ప్రయోగం కలిగిన మోడల్ క్యాటలాగ్ మరియు Azure AI ఇన్ఫెరెన్స్ SDK / OpenAI SDK అనుభవాన్ని అందిస్తుంది.
+> **గమనిక:** Microsoft Foundry Modelsలో బహుళ ప్రొవైడర్‌ల మోడళ్ల కేటలాగ్ ఉంది. వినియోగం తప్పనిసరిగా ఉచితం కాదు: సబ్‌స్క్రిప్షన్ బిల్లింగ్, మోడల్ ధరలు, కోటాలను తనిఖీ చేయండి. ఈ కోర్సులోని ప్రస్తుత నమూనాలు రిసోర్స్‌కు చెందిన `/openai/v1/` ఎండ్‌పాయింట్ ద్వారా ప్రామాణిక OpenAI SDKని ఉపయోగిస్తాయి.
 
-1. [Microsoft Foundry](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) కి వెళ్లి Foundry ప్రాజెక్ట్‌ని సృష్టించండి (లేదా తెరవండి).
-1. [మోడల్ క్యాటలాగ్](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) ని బ్రౌజ్ చేసి `gpt-5-mini` వంటి మోడల్ డిప్లాయ్ చేయండి.
-1. ప్రాజెక్ట్ యొక్క **అవలోకనం** పేజీలో ఎండ్‌పాయింట్ మరియు API కీని కాపీ చేయండి.
-1. `.env` ఫైల్‌లో `AZURE_INFERENCE_ENDPOINT` కోసం ఎండ్‌పాయింట్ విలువను, `AZURE_INFERENCE_CREDENTIAL` కోసం కీ విలువను ఉపయోగించండి.
+1. వెళ్లండి [Microsoft Foundryకి](https://ai.azure.com?WT.mc_id=academic-105485-koreyst) మరియు సృష్టించండి (లేదా తెరవండి) Foundry ప్రాజెక్ట్‌ను.
+1. చూడండి [మోడల్ కేటలాగ్‌ను](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) మరియు ఉదాహరణకు ఒక మోడల్‌ను డిప్లాయ్ చేయండి `gpt-5-mini`.
+1. ప్రాజెక్ట్‌లోని **Overview** పేజీలో, కాపీ చేయండి **ఎండ్‌పాయింట్‌ను** మరియు **API కీని**.
+1. కీ విలువను దీని కోసం ఉపయోగించండి `AZURE_INFERENCE_CREDENTIAL` మరియు రిసోర్స్ బేస్ URLని దీని కోసం ఉపయోగించండి `AZURE_INFERENCE_ENDPOINT` మీ `.env` ఫైల్‌లో - కేవలం `https://<resource-name>.services.ai.azure.com`మాత్రమే, ఎలాంటి `/models` లేదా `/api/projects/...` ప్రత్యయం లేకుండా. నమూనాలు దీనికి `/openai/v1/` జోడించి `openai` SDKని ఉపయోగిస్తాయి. అందువల్ల, OpenAI మోడళ్లకు అదే ఎండ్‌పాయింట్ పనిచేస్తుంది (ఉదా. `gpt-5-mini`) మరియు ఇతర కేటలాగ్ మోడళ్లకూ (ఉదా. `Llama-3.3-70B-Instruct`).
 
-## ఆఫ్‌లైన్ / లోకల్ ప్రొవైడర్లు
+### పాఠం 17: కీ అవసరం లేని ఏజెంట్ సెటప్
 
-క్లౌడ్ సబ్స్క్రిప్షన్ ఉపయోగించకూడదని మీరు కోరుకుంటే, సరిపోయే ఓపెన్ మోడళ్ళను మీ స్వంత పరికరంలో నేరుగా నడిపించవచ్చు:
+[పాఠం 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ఉపయోగించేది **ప్రాజెక్ట్
+ఎండ్‌పాయింట్‌ను**, పై ఉన్న రిసోర్స్ బేస్ URL కాదు. దీనికి Python 3.12+ (లేదా .NET 8
+SDK)అవసరం; అలాగే మోడల్ డిప్లాయ్‌మెంట్, ఈ పాత్ర ఉన్న Entra గుర్తింపు అవసరం **Foundry User** పాత్ర
+(గతంలో దీనిని **Azure AI User**) అని పిలిచేవారు; ఇది ఈ
+సరైన పరిధిలో ఉండాలి. రిసోర్స్/డిప్లాయ్‌మెంట్ సృష్టించడానికి అదనపు అనుమతులు అవసరం.
+అనుసరించండి [Foundry రిసోర్స్ త్వరిత ప్రారంభ మార్గదర్శిని](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst).
 
-- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - Microsoft యొక్క పరికరంపై రన్‌టైమ్. ఇది ఆటోమేటిగ్గా ఉత్తమ ఎగ్జిక్యూషన్ ప్రొవైడర్‌ను (NPU, GPU లేదా CPU) ఎంచుకుంటుంది మరియు OpenAI-అనుకూల ఎండ్‌పాయింట్‌ని అందిస్తుంది, కాబట్టి ఈ కోర్సులోని నమూనా కోడ్‌ను తక్కువ మార్పులతో మళ్ళీ ఉపయోగించవచ్చు. ప్రారంభించడానికి [Foundry Local డాక్యుమెంటేషన్](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) చూడండి, లేదా `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS) తో ఇన్స్టాల్ చేసుకోండి.
-- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - Llama, Phi, Mistral, Gemma లాంటి ఓపెన్ మోడళ్ళను లోకల్‌గా నడిపించడానికి ప్రాచుర్యం పొందిన ప్రత్యామ్నాయం.
+అమలు చేయండి `az login`, మీ సబ్‌స్క్రిప్షన్‌ను ఎంచుకుని, ఆపై పాఠం 17కి చెందిన దాన్ని కాపీ చేయండి
+[`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) దీనిలోకి `.env` ఆ పాఠం డైరెక్టరీలో:
 
+```env
+FOUNDRY_PROJECT_ENDPOINT=https://<resource-name>.services.ai.azure.com/api/projects/<project-name>
+FOUNDRY_MODEL=<your-gpt-5-mini-deployment-name>
+```
 
-రెండు ఎంపికలను ఉపయోగించి ప్రాక్టికల్ ఉదాహరణలకు [పాఠం 19: SLMsతో నిర్మించడం](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) ని చూడండి.
+కోర్సు మొత్తం ఎన్విరాన్‌మెంట్‌కు Agent Frameworkని జోడించకుండా, పాఠం కోసం నిర్దేశించిన అవసరమైన ప్యాకేజీలనే ఇన్‌స్టాల్ చేయండి. ఉదాహరణలు
+Pythonలో `AzureCliCredential` మరియు .NETలో
+`DefaultAzureCredential` ఉపయోగిస్తాయి. డిప్లాయ్ చేసిన అప్లికేషన్‌ల కోసం, managed
+identityని స్పష్టంగా కాన్ఫిగర్ చేయండి. మోడల్ API కీ లేదా GitHub ఆధారం అవసరం లేదు.
+
+## ఆఫ్‌లైన్ / లోకల్ ప్రొవైడర్‌లు
+
+మీరు క్లౌడ్ సబ్‌స్క్రిప్షన్‌ను అసలు ఉపయోగించకూడదనుకుంటే, అనుకూలమైన ఓపెన్ మోడళ్లను మీ స్వంత పరికరంలో నేరుగా నడపవచ్చు:
+
+- **[Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst)** - Microsoft రూపొందించిన పరికరంలోనే నడిచే రన్‌టైమ్. ఇది ఉత్తమ ఎగ్జిక్యూషన్ ప్రొవైడర్‌ను ఆటోమేటిక్‌గా ఎంచుకుంటుంది (NPU, GPU లేదా CPU) మరియు OpenAI-అనుకూల ఎండ్‌పాయింట్‌ను అందిస్తుంది. అందువల్ల, ఈ కోర్సులోని చాలా నమూనా కోడ్‌ను స్వల్ప మార్పులతో మళ్లీ ఉపయోగించవచ్చు. ప్రారంభించడానికి చూడండి [Foundry Local డాక్యుమెంటేషన్‌ను](https://learn.microsoft.com/azure/ai-foundry/foundry-local/get-started?WT.mc_id=academic-105485-koreyst) లేదా దీనితో ఇన్‌స్టాల్ చేయండి `winget install Microsoft.FoundryLocal` (Windows) / `brew install microsoft/foundrylocal/foundrylocal` (macOS).
+- **[Ollama](https://ollama.com/?WT.mc_id=academic-105485-koreyst)** - Llama, Phi, Mistral, Gemma వంటి ఓపెన్ మోడళ్లను స్థానికంగా నడిపేందుకు ఇది ఒక ప్రసిద్ధ ప్రత్యామ్నాయం.
+
+చూడండి [పాఠం 19: SLMలతో నిర్మించడం](../19-slm/README.md?WT.mc_id=academic-105485-koreyst) రెండు ఎంపికలను ఉపయోగించే ప్రాయోగిక ఉదాహరణల కోసం.
 
 ---
 

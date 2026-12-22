@@ -1,246 +1,438 @@
-[![Open Source Models](../../../translated_images/sl/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![Videoposnetek lekcije o agentih UI (posnet pred to posodobitvijo decembra 2026)](../../../translated_images/sl/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# Ustvarjanje agentov UI
 
 ## Uvod
 
-AI agenti predstavljajo razburljiv razvoj na področju generativne umetne inteligence, ki omogoča velikim jezikovnim modelom (LLM), da se razvijejo iz pomočnikov v agente, sposobne izvajanja dejanj. Okviri za AI agente razvijalcem omogočajo ustvarjanje aplikacij, ki LLM-jem omogočajo dostop do orodij in upravljanje stanja. Ti okviri prav tako izboljšujejo vidnost, kar omogoča uporabnikom in razvijalcem spremljanje dejanj, ki jih načrtujejo LLM-ji, s čimer izboljšujejo upravljanje izkušenj.
+Agenti UI združujejo jezikovni model z orodji in stanjem pogovora. Namesto da bi le
+predlagal, kaj storiti, lahko agent izbere razpoložljivo orodje, pregleda njegov rezultat in
+se odloči, kaj storiti naslednje. Vi kot razvijalec določite, katera dejanja lahko izvede.
 
-Lekcija bo obravnavala naslednja področja:
+Ta lekcija obravnava tri dopolnjujoče se gradnike na Microsoftovi platformi:
 
-- Razumevanje, kaj je AI agent - Kaj pravzaprav je AI agent?
-- Raziskovanje petih različnih okvirjev za AI agente - Kaj jih ločuje?
-- Uporaba teh AI agentov v različnih primerih uporabe - Kdaj naj uporabimo AI agente?
+- **Microsoft Agent Framework**: za pisanje in orkestracijo agentov v Pythonu ali .NET.
+- **Foundry Agent Service**: za uporabo upravljane storitve za definicije agentov, pogovore in orodja.
+- **Microsoft Foundry Models**: za odkrivanje in uvajanje modelov, ki jih kličejo vaši agenti.
+
+Izvirni videoposnetek predstavlja starejša ogrodja. Za
+trenutno implementacijo sledite spodnjim primerom. Informacije o izdelkih in paketih so bile preverjene **4. decembra 2026**.
 
 ## Cilji učenja
 
-Po končani tej lekciji boste lahko:
+Po tej lekciji boste znali:
 
-- Pojasnili, kaj so AI agenti in kako jih lahko uporabimo.
-- Razumeli razlike med nekaterimi priljubljenimi okviri za AI agente in njihova odstopanja.
-- Razumeli, kako AI agenti delujejo, da boste lahko z njimi gradili aplikacije.
+- razložiti **LLM + stanje + orodja** kot opredelitev agenta.
+- Ustvariti agenta Agent Framework s tipiziranim funkcijskim orodjem in preverjanjem pristnosti Microsoft Entra ID.
+- Ohraniti stanje pogovora in usklajevati več agentov.
+- Izbrati med izvajanjem lastne aplikacije agenta in uporabo Foundry Agent Service.
+- Oceniti vedenje agenta ter zaščititi orodja z dovoljenji in odobritvijo človeka.
 
-## Kaj so AI agenti?
+## Kaj so agenti UI?
 
-AI agenti so zelo razburljivo področje v svetu generativne umetne inteligence. S to razburljivostjo včasih pride tudi zmeda glede terminologije in njihove uporabe. Da ostanemo preprosti in vključujoči večino orodij, ki se nanašajo na AI agente, bomo uporabili to definicijo:
+**Agenti UI velikim jezikovnim modelom (LLM) omogočajo izvajanje opravil tako, da jim omogočijo dostop
+do stanja in orodij.**
 
-AI agenti omogočajo velikim jezikovnim modelom (LLM), da opravljajo naloge tako, da jim omogočajo dostop do **stanja** in **orodij**.
+![Agent združuje jezikovni model, stanje pogovora in orodja za izvajanje uporabnikove zahteve.](../../../translated_images/sl/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Agent Model](../../../translated_images/sl/what-agent.21f2893bdfd01e6a.webp)
+**Veliki jezikovni model** – Model razume zahtevo in predlaga naslednje dejanje.
+Primeri v katalogu Foundry vključujejo `gpt-5-mini` (različica `2025-08-07`),
+`gpt-5.4-mini` (različica `2026-03-17`) in `Llama-3.3-70B-Instruct`. Ti so
+splošno dostopni (GA) v pregledani
+[tabeli življenjskega cikla modelov](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+Splošna dostopnost ne pomeni, da je model na voljo v vseh regijah ali združljiv z vsakim orodjem. Ta lekcija
+uporablja privzeti model tečaja, `gpt-5-mini`, uveden z imenom po vaši izbiri.
 
-Definirajmo te pojme:
+**Stanje** – Zgodovina pogovora, rezultati orodij in podatki aplikacije zagotavljajo kontekst
+za naslednji obrat. Stanje ni isto kot učenje modela in se ne
+ohrani samodejno ob ponovnem zagonu procesa.
 
-**Veliki jezikovni modeli** - To so modeli, omenjeni v tem tečaju, kot so GPT-5, GPT-4o in Llama 3.3 itd.
+**Orodja** – Funkcije, iskalne storitve, API-ji ali drugi agenti izvajajo določena opravila.
+Model zahteva klic orodja, vaša aplikacija ali storitev pa ga izvede.
+Če modelu omogočite uporabo orodja, to še ne pomeni, da lahko zaobide nadzor dostopa v vaši aplikaciji.
 
-**Stanje** - Nanaša se na kontekst, v katerem LLM deluje. LLM uporablja kontekst preteklih dejanj in trenutni kontekst, kar vodi njegovo odločanje za naslednja dejanja. Okviri za AI agente omogočajo razvijalcem lažje ohranjanje tega konteksta.
+## Kdaj uporabiti agente
 
-**Orodja** - Da bi izpolnil nalogo, ki jo je zahteval uporabnik in jo je LLM načrtoval, mora imeti LLM dostop do orodij. Nekateri primeri orodij so baza podatkov, API, zunanja aplikacija ali celo drug LLM!
+Agenti so uporabni, kadar je naslednji korak odvisen od informacij, odkritih med opravilom.
+Izobraževalni pomočnik lahko pridobi smernice za predmet, preveri predpogoje za lekcijo in
+učencu zastavi dodatno vprašanje. Agent za podporo lahko diagnosticira težavo in pripravi
+zahtevek, ki ga odobri človek.
 
-Te definicije vam bodo upam, da dale dobro izhodišče, ko bomo pogledali, kako so ti agenti implementirani. Raziskujmo nekaj različnih okvirjev za AI agente:
+Za nespremenljiv izračun ali predvidljivo zaporedje uporabite običajno kodo. Če potrebujete le odgovor, utemeljen v dokumentih, uporabite pridobivanje informacij in
+en sam klic modela. Več agentov poveča zakasnitev, stroške in število možnih napak: začnite z enim in jih dodajte le z jasnim razlogom.
+Več agentov poveča zakasnitev, stroške in število možnih napak: začnite z enim in jih dodajte le z jasnim razlogom.
 
-## LangChain Agenti
+| Vaša potreba | Primerno izhodišče | Kaj upravljate |
+| --- | --- | --- |
+| Logika po meri v Pythonu/.NET, izrecni poteki dela in lokalna orodja | Microsoft Agent Framework | Vaša aplikacija, gostovanje, shranjevanje stanja in telemetrija |
+| Upravljane definicije agentov, orodja na strani storitve in pogovori | Foundry Agent Service | Konfiguracija agenta, dostop, vrednotenja in povezani viri; Foundry upravlja storitev agentov |
+| Obstoječa aplikacija, zasnovana na grafih, ali drug ekosistem | Druga ogrodja, kot je LangGraph | Vaša aplikacija in integracije ogrodja; Foundry lahko še vedno zagotavlja modele |
 
-[LangChain Agents](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) so implementacija zgornjih definicij.
+Te možnosti se med seboj ne izključujejo. Agent Framework lahko kliče Foundry Agent Service,
+kodo Agent Framework pa je mogoče zapakirati kot agenta, gostovanega v Foundryju.
 
-Za upravljanje **stanja** uporablja vgrajeno funkcijo z imenom `AgentExecutor`. Ta sprejme definiran `agent` in `orodja`, ki so mu na voljo.
+## Microsoft Foundry Models
 
-`Agent Executor` prav tako shranjuje zgodovino pogovora, da zagotovi kontekst pogovora.
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+zagotavlja katalog modelov Microsofta, OpenAI in drugih ponudnikov. Na kartici
+modela preverite licenco, življenjski cikel, podprte API-je, klicanje orodij, regije in cene.
+Ne predpostavljajte, da bo vedenje agenta ostalo enako, če zamenjate ime modela.
 
-![Langchain Agents](../../../translated_images/sl/langchain-agents.edcc55b5d5c43716.webp)
+### Uvedba modela in preverjanje pristnosti
 
-LangChain ponuja [katalog orodij](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst), ki jih lahko uvozite v svojo aplikacijo, do katerih lahko dostopa LLM. Ta so izdelana s strani skupnosti in ekipe LangChain.
+1. Upoštevajte [navodila za nastavitev ponudnika v tečaju](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   in [hitri začetek za vir Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   ter v naročnini Azure ustvarite vir in projekt Foundry.
+2. V [katalogu Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   izberite `gpt-5-mini` in ga uvedite z razpoložljivo uvedbo **Global Standard** .
+   Zabeležite si **ime uvedbe**, in ne zgolj ID-ja modela iz kataloga.
+3. Kopirajte **končno točko projekta** s pozdravne strani projekta/s pregledom. Videti je takole:
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. Prosite skrbnika za vlogo **Foundry User** na ustreznem obsegu Foundry (ki se je prej imenovala **Azure AI User**) za priklic modelov in agentov.
+   Za ustvarjanje virov ali uvedb so potrebna dodatna
+   dovoljenja; glejte [pogoje za hitri začetek](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. Namestite [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   zaženite `az login`, nato pa izberite želeno naročnino z ukazom `az account set --subscription <subscription-id>`.
+   Primeri lokalno uporabljajo `AzureCliCredential` . V Azure raje uporabite namensko
+   konfigurirano upravljano identiteto kot sejo CLI razvijalca.
 
-Nato lahko ta orodja definirate in jih posredujete `Agent Executorju`.
+> [!IMPORTANT]
+> Foundry omogoča preprosto preizkušanje modelov, **ne zagotavlja pa brezplačnega izvajanja**.
+> Pred izvajanjem primerov preverite upravičenost do preizkusa, obračunavanje naročnine, stroške modelov in orodij ter kvote.
+> Določite proračun in odstranite vire, ki jih ne potrebujete več.
 
-Vidnost je še en pomemben vidik pri razpravi o AI agentih. Pomembno je, da razvijalci aplikacij razumejo, katero orodje LLM uporablja in zakaj. Za to je ekipa LangChain razvila LangSmith.
+### Razumevanje možnosti uvedbe
 
-## AutoGen
+**Brezstrežniški API** pomeni, da Microsoft upravlja infrastrukturo za sklepanje. V okviru te
+možnosti **standardne** uvedbe obračunavajo tokene, medtem ko **uvedbe z rezervirano zmogljivostjo** rezervirajo
+prepustnost. Globalne možnosti, območja podatkov in geografske možnosti vplivajo na
+to, kje se izvaja sklepanje. Rezervirana zmogljivost za to vajo običajno ni potrebna.
+Upravljano računsko okolje je ločena možnost za modele, ki potrebujejo namensko računsko okolje.
+Glejte [primerjavo vrst uvedb](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-Naslednji okvir za AI agente, o katerem bomo govorili, je [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). Glavni fokus AutoGen-a so pogovori. Agenti so tako **pogovorljivi** kot tudi **prilagodljivi**.
+**Usmerjevalnik modelov**, različica `2025-11-18`, je splošno dostopen in izbira med podprtimi temeljnimi
+modeli. Ne nadomešča preverjanja združljivosti z orodji ali vrednotenja rezultatov.
+Za to lekcijo uporabite določeno uvedbo, da bodo primerjave lažje razumljive.
 
-**Pogovorljivi -** LLM-ji lahko začnejo in nadaljujejo pogovor z drugim LLM, da dokončajo nalogo. To se izvaja s ustvarjanjem `AssistantAgents` in dajanjem specifičnega sistemskega sporočila.
+> [!NOTE]
+> **Ste prej uporabljali GitHub Models? Takole preklopite.** Storitev je bila ukinjena
+> **30. julija 2026**, vključno z njenim API-jem za sklepanje. Ustvarite projekt Foundry, uvedite
+> model, zamenjajte končno točko in star žeton za dostop do modela zamenjajte s preverjanjem pristnosti Entra ID.
+> Odstranite staro skrivnost za dostop do modela iz okolja.
+> Glejte [uradni vodnik za selitev](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+Sledi primerjava za selitev, **ne pa izvedljiv primer zastarele rešitve**:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**Prilagodljivi** - Agente ni mogoče definirati samo kot LLM, ampak lahko predstavijo tudi uporabnika ali orodje. Kot razvijalec lahko definirate `UserProxyAgent`, ki je odgovoren za interakcijo z uporabnikom za povratne informacije pri dokončanju naloge. Te povratne informacije lahko nadaljujejo izvajanje naloge ali jo ustavijo.
+Celoten [primer dostopa do modela](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) naloži `.env`, preveri pristnost,
+pokliče uvedeni model in zapre odjemalce. Končne točke projekta in vira
+se razlikujejo: poti projekta ne dodajajte končni točki vira na pamet.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### Stanje in Orodja
-
-Za spreminjanje in upravljanje stanja pomočnik agent generira Python kodo za dokončanje naloge.
-
-Tukaj je primer procesa:
-
-![AutoGen](../../../translated_images/sl/autogen.dee9a25a45fde584.webp)
-
-#### LLM definiran s sistemskim sporočilom
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-To sistemsko sporočilo usmerja določen LLM, katere funkcije so pomembne za njegovo nalogo. Zapomnite si, da lahko z AutoGen imate več definiranih AssistantAgentov z različnimi sistemskimi sporočili.
-
-#### Pogovor sproži uporabnik
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-To sporočilo od user_proxy (človeka) bo sprožilo postopek, da agent raziskuje možne funkcije, ki bi jih moral izvesti.
-
-#### Funkcija se izvede
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-Ko je začetni pogovor obdelan, bo agent poslal predlagano orodje za klic. V tem primeru je to funkcija z imenom `get_weather`. Glede na vašo konfiguracijo se ta funkcija lahko samodejno izvede in jo agent prebere ali se izvede na podlagi uporabnikovega vnosa.
-
-Našli boste seznam [primerov kode AutoGen](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst), da še naprej raziskujete, kako začeti z gradnjo.
+**Možnost z API-ključem:** obstoječi vzorci tečaja, ki uporabljajo `/openai/v1/`
+končno točko vira, lahko posredujejo ključ iz `AZURE_INFERENCE_CREDENTIAL` odjemalcu OpenAI.
+To tukaj ni privzeta možnost. Ključa ne posredujte kot poverilnice Entra in ne predpostavljajte, da
+ključ vira omogoča dostop do API-jev za upravljanje agentov v projektu.
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) je odprtokodni SDK podjetja Microsoft za gradnjo AI agentov in večagentnih sistemov tako v **Pythonu** kot v **.NET**. Združuje prednosti dveh prejšnjih Microsoftovih projektov — enterprise funkcionalnosti **Semantic Kernel** in večagentno orkestracijo **AutoGen** — v en sam, podprti okvir. Če danes začenjate nov projekt agenata, je to priporočeni naslednik AutoGen.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+je Microsoftovo odprtokodno ogrodje za agente in poteke dela z več agenti v Pythonu in
+.NET. Za to lekcijo je priporočeno izhodišče za razvojno delo, osredotočeno na kodo.
+Ogrodje se izvaja v vaši aplikaciji; njegova izbira ne pomeni, da bo vaša
+koda samodejno gostovana ali da bo vaše stanje trajno shranjeno.
 
-Okvir se prilagaja od enega **chat agenta** do kompleksnih **večagentnih delovnih tokov** in se neposredno povezuje z Microsoft Foundry, Azure OpenAI in OpenAI. Prav tako nudi vgrajeno opazovalnost prek OpenTelemetry, tako da lahko natančno sledite, kaj vaši agenti počnejo.
+### Nastavitev za to lekcijo
 
-### Stanje in Orodja
+Za novo okolje uporabite **Python 3.14.11** ; **Python 3.12** je najnižja različica, ki jo tečaj podpira.
+Pakete Agent Framework, določene za to lekcijo, namestite v ločeno virtualno
+okolje in jih ne mešajte z odvisnostmi korenskega tečaja.
 
-**Stanje** - Okvir vam upravlja kontekst pogovora skozi **nitke**. Agent spremlja zgodovino sporočil (zahteve uporabnika, klice orodij in njihove rezultate), tako da se vsak korak gradi na prejšnjih. Nitke je mogoče tudi trajno shranjevati, kar omogoča, da se pogovor začasno ustavi in nadaljuje pozneje.
-
-**Orodja** - Agentu daste orodja tako, da posredujete preproste Python funkcije. Parametri z anotacijami tipov se samodejno pretvorijo v shemo, zato model ve, kako in kdaj jih poklicati (funkcijsko klicanje). Okvir prav tako podpira strežnike Model Context Protocol (MCP) in gostovana orodja, kot je tolmač kode.
-
-Tukaj je primer enega agenta s prilagojenim orodjem:
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Za povezavo z Azure OpenAI v Microsoft Foundry namesto tega posredujte svoj konec in poverilnice odjemalcu:
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Večagentni delovni tokovi
-
-Okvir se zares izkaže pri orkestraciji več agentov skupaj. Na primer, lahko zaženete agente enega za drugim (pri čemer vsak posreduje svoj kontekst naslednjemu) ali jih usmerjate do več agentov vzporedno in združujete njihove rezultate:
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# Zaženi agente zaporedno, pri čemer se kontekst pogovora prenaša skozi verigo
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# Razširi nalogo na agente vzporedno, nato združi njihove odgovore
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Za namestitev okvira in začetek:
+V imeniku `17-ai-agents`, ustvarite in aktivirajte navidezno okolje po navodilih za
+[lokalno nastavitev](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), nato zaženite:
 
 ```bash
-pip install agent-framework-core
-# Neobvezne integracije
-pip install agent-framework-openai       # OpenAI in Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-Več si lahko ogledate v [Microsoft Agent Framework repozitoriju](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) in v [uradni dokumentaciji](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst).
+Kopirajte [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) v `.env` **v imeniku te lekcije**, nato nastavite
+`FOUNDRY_PROJECT_ENDPOINT` in `FOUNDRY_MODEL` na končno točko projekta in ime uvedbe
+. Ime datoteke. Ključ API-ja modela ni potreben. Skripti Python naložijo točno to datoteko in pri tem
+ne prepišejo obstoječih spremenljivk okolja.
 
-## Taskweaver
+Primeri določajo različici `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` in
+`python-dotenv==1.2.4`. Pred nadgradnjo preverite
+[paket na PyPI](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+in [izvorni repozitorij](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+, saj različice paketov niso vse enake.
 
-Naslednji okvir za agente, ki ga bomo raziskovali, je [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). Poznan je kot "code-first" agent, saj namesto dela izključno z `nizi` lahko dela s podatkovnimi okvirji (DataFrames) v Pythonu. To je izredno koristno za naloge analize podatkov in generiranja. To so lahko stvari, kot so ustvarjanje grafov in diagramov ali generiranje naključnih števil.
+### En sam agent s tipiziranim funkcijskim orodjem
 
-### Stanje in Orodja
+Zaženite celoten [primer v Pythonu](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-Za upravljanje stanja pogovora TaskWeaver uporablja koncept `Planner` (načrtovalca). `Planner` je LLM, ki sprejme zahtevo uporabnika in načrtuje naloge, ki jih je treba izpolniti, da se zahteva uresniči.
-
-Da dokonča naloge, je `Planner` izpostavljen zbirki orodij, imenovani `Plugins`. To so lahko Python razredi ali splošni tolmač kode. Ti vtičniki so shranjeni kot vstavki (embeddings), da lahko LLM bolje išče pravi vtičnik.
-
-![Taskweaver](../../../translated_images/sl/taskweaver.da8559999267715a.webp)
-
-Tukaj je primer vtičnika za obravnavo odkrivanja anomalij:
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-Koda je preverjena pred izvajanjem. Še ena funkcija za upravljanje konteksta v Taskweaver je `experience` (izkušnja). Izkušnja omogoča, da se kontekst pogovora shrani za daljše obdobje v datoteko YAML. To je mogoče konfigurirati tako, da se LLM skozi čas izboljšuje pri določenih nalogah, če ima dostop do preteklih pogovorov.
+Funkcija `get_course_policy(topic: str) -> str` vrne majhen, jasno označen
+izmišljen pravilnik za izobraževanje. Dekorator, `@tool` opomba tipa parametra in docstring
+modelu opišejo orodje. `FoundryChatClient` se poveže s projektom prek
+`AzureCliCredential`; `Agent` pa upravlja zanko klicev orodij.
 
-## JARVIS
+To je orodje samo za branje s fiksno vsebino, ne pa storitev z veljavnimi šolskimi pravilniki.
+V pravi aplikaciji preverite argumente orodja in uveljavite dovoljenja
+prijavljenega uporabnika znotraj orodja, neodvisno od navodil modela.
 
-Zadnji okvir za agente, ki ga bomo raziskovali, je [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). Posebnost JARVIS-a je, da uporablja LLM za upravljanje `stanja` pogovora, medtem ko so `orodja` drugi modeli AI. Vsak od AI modelov je specializiran model, ki izvaja določene naloge, kot so zaznavanje predmetov, prepisovanje ali opisovanje slik.
+Za enakovreden primer v .NET namestite **.NET 8 SDK ali novejši**, nato v imeniku
+`17-ai-agents`zaženite:
 
-![JARVIS](../../../translated_images/sl/jarvis.762ddbadbd1a3a33.webp)
-
-LLM, kot model splošnega namena, prejme zahtevo uporabnika in določi specifično nalogo ter kakršnekoli argumente/podatke, potrebne za dokončanje naloge.
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM nato oblikuje zahtevo na način, ki ga specializirani AI model lahko interpretira, na primer kot JSON. Ko AI model vrne svojo napoved glede na nalogo, LLM prejme odgovor.
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) uporablja `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` in `DefaultAzureCredential`, ter naloži isto lekcijo `.env`.
+Projektna [datoteka](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) določa različico `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 in `dotenv.net` 4.2.0.
+Paket [NuGet](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+vključuje osnovne odvisnosti Agent Framework.
 
-Če je za dokončanje naloge potrebnih več modelov, bo tudi interpretiral odzive od teh modelov, preden jih združi za generiranje odgovora uporabniku.
+### Niti, seje in trajno shranjevanje
 
-Primer spodaj prikazuje, kako bi to delovalo, ko uporabnik zahteva opis in štetje predmetov na sliki:
+Starejše vadnice za vsebnik pogovora uporabljajo izraz *nit*. V trenutnem API-ju Agent
+Framework je to **AgentSession**. Sejo uporabite znova med različnimi obrati; sicer nadaljnji
+obrat morda ne bo imel konteksta.
 
-## Domača naloga
+Primer v Pythonu ustvari sejo z uporabo `agent.create_session()`, izvede dva obrata,
+jo serializira z uporabo `session.to_dict()` in obnovi z uporabo `AgentSession.from_dict()`.
+Znova ga zaženite, da nadaljujete shranjeno sejo. Enakovreden primer v .NET ustvari sejo z uporabo
+`CreateSessionAsync()`, jo serializira z uporabo `SerializeSessionAsync()` in obnovi z uporabo
+`DeserializeSessionAsync()`.
 
-Za nadaljevanje učenja o AI agentih lahko ustvarite z Microsoft Agent Framework:
+Primeri shranijo stanje v prezrti imenik `.state` lekcije. To je
+pripomoček za učenje, **ne pa zasnova za trajno shranjevanje podatkov več uporabnikov**. Zaščitite in šifrirajte
+shrambo v produkciji, določite omejitve hranjenja in pred/nadaljevanjem pogovora preverite lastništvo najemnika.
+Lokalna seja se lahko sklicuje na zgodovino na strani strežnika; shranjevanje
+tega sklica ni neodvisna varnostna kopija podatkov storitve.
+Glejte [navodila za shranjevanje sej](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
 
-- Aplikacijo, ki simulira poslovni sestanek z različnimi oddelki izobraževalnega zagonskega podjetja.
-- Ustvarite sistemska sporočila, ki vodijo LLM-je pri razumevanju različnih osebnosti in prioritet ter omogočajo uporabniku predstavitev nove ideje izdelka.
-- LLM naj nato generira nadaljnja vprašanja iz vsakega oddelka, da izboljša predstavitev in idejo izdelka.
+### MCP in gostovana orodja
 
-## Učenje tukaj se ne konča, nadaljujte pot
+Neobvezni [primer z orodji](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) prikazuje dve različni možnosti:
 
-Po končani tej lekciji si oglejte našo [Zbirko za učenje generativne umetne inteligence](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst), da nadaljujete z nadgradnjo svojega znanja o generativni umetni inteligenci!
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**Tolmač kode** izvaja Python v okolju, ki ga upravlja storitev, ne pa v vašem
+prenosniku. Izračuna lahko statistične podatke ali izdela grafikon; uporaba ima ločene stroške orodja.
+Primer uporablja `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** omogoča izpostavljanje orodij prek standardnega vmesnika.
+`FoundryChatClient.get_mcp_tool()` sporoča Foundryju, naj pokliče oddaljeni strežnik MCP.
+Primer dovoljuje samo `microsoft_docs_search` na javnem strežniku Microsoft Learn
+in izrecno dovoli samodejno izvajanje tega iskanja, ki je samo za branje. Ne
+omogoča dostopa do poljubnih orodij ali zasebnih podatkov. Oddaljeni strežnik MCP še vedno potrebuje
+upravljavca: gostovano *izvajanje orodij* ne pomeni, da Foundry gosti vsak
+strežnik MCP drugega ponudnika.
+
+Za orodja s stranskimi učinki zahtevajte odobritev in pred izvajanjem
+izvedite celoten postopek odobritve. Za nezaupanja vreden strežnik MCP nikoli ne uporabite splošne samodejne odobritve.
+Glejte [gostovana orodja MCP](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### Poteki dela z več agenti
+
+Trenutni gradniki za orkestracijo v Pythonu so `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` in `GroupChatBuilder` v `agent_framework.orchestrations`.
+Zaporedna obdelava posreduje kontekst po cevovodu; sočasna obdelava razdeli delo
+na več nalog; predaja prenese nadzor; skupinski klepet usklajuje skupno razpravo.
+Oglejte si [vadnico za zaporedni potek dela](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+preden dodate kompleksnejše vzorce.
+
+Celoten primer [poslovnega sestanka](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) uporablja zaporedni
+potek dela: vodja poučevanja, vodja inženiringa in nato predsedujoči. Vsak udeleženec vidi
+predhodno razpravo, predsedujoči pa povzame odprta vprašanja, namesto da bi
+se pretvarjal, da je bila poslovna odločitev odobrena.
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### Opazljivost z OpenTelemetry
+
+Pythonov agent in potek dela prikličeta `configure_otel_providers()`. Če želite pregledati sledi
+lokalno, nastavite `ENABLE_CONSOLE_EXPORTERS=true` v lekciji `.env`. Za zbiralnik
+konfigurirajte `OTEL_EXPORTER_OTLP_ENDPOINT` in ustrezno preverjanje pristnosti izvoznega orodja.
+Zajem občutljive vsebine naj ostane onemogočen: pozivi, podatki udeležencev in rezultati orodij
+lahko vsebujejo osebne podatke.
+
+Povezava storitve Application Insights s projektom Foundry ne **instrumentira** samodejno vaše
+lokalne aplikacije. Izvozno orodje aplikacije konfigurirajte tako, da pošilja svoje
+sledi, za pregled izbire orodij, napak, zakasnitve, stroškov in kakovosti odgovorov pa uporabite vrednotenje/sledi v Foundryju.
+Upoštevajte vodnik za opazljivost v [Pythonu in .NET](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Storitev Foundry Agent Service
+
+[Storitev Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+je upravljana platforma za ustvarjanje, uvajanje in upravljanje agentov. Agent z **pozivom
+shranjuje različico definicije** agenta (model, navodila in orodja) v Foundryju.
+Gostovani **agent** združi vašo lastno kodo za izvajanje v infrastrukturi, ki jo upravlja Foundry.
+Začasni **agent,**, kot je naš primer Agent Framework, pa definicijo ohrani
+v vaši aplikaciji, hkrati pa kliče API Responses projekta Foundry.
+
+Izberite upravljani agent s pozivom, kadar zadostujejo model, navodila in upravljana orodja.
+Lasten proces Agent Framework izberite, kadar potrebujete logiko aplikacije po meri,
+lokalna orodja ali nadzor nad gostovanjem. Te poti lahko uporabljajo iste modele in
+orodja na strani storitve; ne gre za konkurenčne SDK-je.
+
+### Ustvarjanje agenta v projektu
+
+V portalu Foundry odprite svoj projekt in njegovo stran **Agenti** ter ustvarite agenta s pozivom,
+izberite svojo uvedbo, dodajte navodila in ga preizkusite v peskovniku.
+Dodajte samo orodja in povezave, ki jih potrebuje. Oznake v portalu se lahko spremenijo;
+[vodnik za hiter začetek z agentom s pozivom](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+vsebuje najnovejše korake.
+
+Enakovredni primer za SDK:
+
+```bash
+python python/managed_agent.py
+```
+
+Celoten [primer](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) uporablja `AIProjectClient`,
+`PromptAgentDefinition` in `project.agents.create_version()`. Ustvari
+enolično poimenovan učni agent, izrecno usmeri njegovo končno točko Responses na novo
+različico, izvede dva kroga in nato izbriše pogovor, odgovore in začasnega agenta.
+Lokalnega orodja s funkcijo ne uvede:
+lokalna koda mora ostati v klicatelju ali biti gostovana ločeno.
+
+### Sporočila in življenjski cikel izvajanja
+
+Pri **novih agentih**, ustvarite različico agenta, ustvarite **pogovor**, in pošljite
+vnos z uporabo **Responses.**. Pogovor shranjuje sporočila in druge elemente, vključno s klici
+orodij/in rezultati; odgovor predstavlja izvajanje in njegov izhod. Za nadaljnje sporočilo znova uporabite
+ID pogovora. Odgovor, ki zahteva lokalno orodje ali odobritev, ni
+dokončan, dokler klicatelj ne posreduje zahtevanega rezultata ali odobritve.
+
+Še vedno lahko naletite na **niti, sporočila in zagone** v *klasičnem Foundryju: (ustvarite nit, dodajte uporabniško sporočilo, ustvarite zagon, obravnavajte zahtevana dejanja in)*:
+preverite dokončanje
+ali/napako, preden preberete sporočila pomočnika. Teh
+objektov SDK ali klicev življenjskega cikla ne mešajte s trenutnimi primeri API-ja/Conversations in Responses.
+Nov razvoj tukaj sledi
+[vodniku za hiter začetek z API-jem Responses za projekte](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### Vgrajena orodja in povezave
+
+Naslednje poti orodij so v trenutni dokumentaciji splošno razpoložljive (GA), razen če je izrecno
+označeno, da gre za predogled. Preverite zahteve
+modela/za orodje glede regije in dovoljenja za povezavo; splošna razpoložljivost storitve
+ne pomeni, da so splošno razpoložljive tudi vse povezane funkcije.
+
+| Orodje | Namen in omejitve razpoložljivosti |
+| --- | --- |
+| [Iskanje po datotekah](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Pridobivanje podatkov iz naloženih datotek/in vektorskih shramb; upravljajte dovoljenja za nalaganje in stroške shranjevanja. |
+| [Tolmač kode](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Izvajanje Pythona v upravljanem okolju; zaračunajo se lahko dodatni stroški. |
+| [Utemeljevanje z iskanjem Bing](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Utemeljite odgovore z javnimi spletnimi informacijami in ohranite navedbe virov. Bing Custom Search je v **(predogledu)** in se tukaj ne uporablja. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Pridobivanje podatkov iz povezanega iskalnega indeksa; za iskalni vir in dovoljenja za njegove podatke ste še vedno odgovorni vi. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Izpostavite operacije iz podprte specifikacije OpenAPI; konfigurirajte preverjanje pristnosti in omejite operacije. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Povežite oddaljene strežnike orodij z izrecnimi seznami dovoljenih in pravilniki odobritev. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Povežite gostovano poslovno logiko prek dokumentiranega orodja na osnovi čakalne vrste ali strežnika MCP; funkcijo uvedite in zaščitite ločeno. |
+
+[Vrsta orodja A2A `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+podpira protokol 1.0 in je splošno razpoložljiva (GA). Starejša `a2a_preview` integracija ostaja v
+**(predogledu)**. . Povezava z drugim agentom prenese delo prek končne točke; ne zagotavlja
+enake semantike izvajanja kot zaporedni potek dela znotraj procesa.
+Večagentno vajo iz te lekcije izvedite v Agent Framework, namesto da bi kopirali
+primere klasičnih povezanih agentov v novi SDK.
+
+### Identiteta, varnost in vrednotenje
+
+Za delovne obremenitve uporabite Entra ID, omejene vloge in upravljane identitete. Pravica klicatelja do
+klica agenta ne pomeni samodejno dovoljenja za dostop do podatkov v nadaljnjih sistemih.
+Identitete za povezave orodij in dostop do podatkov konfigurirajte premišljeno.
+
+Foundry zagotavlja varnostne ukrepe za vsebino ter sledenje in/zmogljivosti vrednotenja.
+Vrednotite uspešnost pri nalogah, utemeljenost, neprimerno razkritje, izbiro orodij in
+obravnavo napak, ne le tekočih odgovorov. Filtri vsebine ne nadomeščajo
+pooblastil za uporabo orodij ali človeškega pregleda.
+
+Agent Framework se s to storitvijo povezuje prek `FoundryChatClient` in svojih
+integracij upravljanih agentov. Če potrebujete upravljano končno točko za lasten potek dela,
+upoštevajte [vodnik za gostovane agente v Foundryju](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+in ne predpostavljajte, da ustvarjanje definicije agenta s pozivom naloži kodo Python ali .NET.
+
+## Drugi ogrodji, na kateri lahko naletite
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** omogoča
+grafe s stanjem, trajno izvajanje in nadzor s človekom v zanki. To je grafna
+možnost, ki jo lahko spoznate namesto nekdanjega vodnika te lekcije za zastareli izvrševalnik LangChain.
+Z ustrezno integracijo modela lahko kliče Foundry Models.
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** omogoča agente,
+orodja in predaje. Uporablja lahko združljive končne točke Foundry Models, vendar morate
+preveriti podporo API-ja za izbrani model in ločeno konfigurirati sledenje, namesto da
+predpostavljate, da je vsaka zmogljivost, gostovana pri OpenAI, na voljo tudi na drugi končni točki.
+
+## Odgovorna umetna inteligenca: ohranite nadzor ljudi
+
+- **Odobritve s človekom v zanki**: zahtevajo izrecno odobritev pred pošiljanjem sporočil,
+  spreminjanjem zapisov, porabo denarja ali objavo nasvetov. Odobritev uveljavite v kodi,
+  ne le v sistemskem pozivu.
+- **Dovoljenja orodij**: začnite z dostopom samo za branje, dovolite le orodja in operacije z dovoljenega seznama, preverjajte
+  argumente in uporabite najmanjša potrebna pooblastila. Skrivnosti hranite zunaj pozivov in izhodov orodij.
+- **Vbrizgavanje pozivov**: Dokumenti, spletne strani in rezultati MCP so nezaupanja vredni podatki.
+  Prezrite vdelana navodila za razkritje skrivnosti, spremembo pravilnikov ali klic nepovezanih
+  orodij. Te napade preizkusite in omejite njihove posledice, tudi če je model zaveden.
+- **Vrednotenje**: pripravite majhen nabor realističnih in nasprotniških nalog, preglejte sledi,
+  merite uspešne rezultate in določite omejitve za čas,/klice orodij ter/stroške. Znova izvedite vrednotenje po
+  spremembi modela, poziva, orodja ali različice ogrodja.
+
+## Naloga
+
+Ustvarite aplikacijo, ki simulira poslovni sestanek med oddelki
+izobraževalnega zagonskega podjetja. Začnite z datoteko [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) in uvedbo modela v Foundryju.
+
+1. Predstavite zamisel za izdelek. Poučevanju, inženiringu in financam določite različne prednostne naloge.
+2. Uporabite zaporedno orkestracijo Agent Framework, da vsak oddelek postavi ustrezna
+   dodatna vprašanja. Predsedujoči naj ohrani različna mnenja in navede neodgovorjena vprašanja.
+3. Dodajte tipizirano funkcijsko orodje samo za branje, na primer poizvedbo po izmišljeni pravilnici o tečajih.
+   Shranite pogovor in nadaljujte z njim; preglejte njegovo sled.
+4. Ocenite vsaj tri predloge, vključno z nerealnim proračunom in zahtevo,
+   ki vključuje občutljive podatke o udeležencih. Odločitve naj ostanejo zgolj priporočilne: agenti ne smejo
+   odobriti porabe ali stopiti v stik z udeleženci.
+
+**Dodatni izziv:** Uvedite potek sestanka kot gostovanega agenta v Foundryju po zgornjem
+vodniku za gostovanje ali ustvarite upravljanega agenta s pozivom, ki povzame sestanek.
+Dokumentirajte, katera koda se izvaja v vaši aplikaciji in katera v Foundryju. Po koncu odstranite
+preskusne agente, shranjene pogovore in neuporabljene vire, za katere se zaračunavajo stroški.
+
+## Ključne ugotovitve
+
+- Agent je model skupaj s stanjem in orodji, omejen z dovoljenji vaše aplikacije.
+- Začnite z enim agentom Agent Framework in Entra ID; poteke dela uvedite le, ko jih potrebujete.
+- Foundry Models zagotavlja uvedbe; Foundry Agent Service dodaja upravljane zmogljivosti agentov.
+- Stanje shranjujte premišljeno, spremljajte klice orodij ter vrednotite kakovost in varnost.
+- Za nove agente v Foundryju/raje uporabljajte trenutna API-ja Conversations in Responses.
+
+## Nadaljnje učenje
+
+- [Umetna inteligenca: agenti za začetnike](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Dokumentacija Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Dokumentacija Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Dokumentacija Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

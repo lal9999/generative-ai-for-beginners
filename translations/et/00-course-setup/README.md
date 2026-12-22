@@ -1,51 +1,53 @@
 # Selle kursuse alustamine
 
-Meil on väga hea meel, et alustate seda kursust ja näete, mida teie inspireerituna Generatiivse tehisintellektiga ehitada saate!
+Meil on väga hea meel, et alustad seda kursust ja näed, mida generatiivne tehisintellekt sind looma innustab!
 
-Teie edu tagamiseks kirjeldab see leht seadistamise samme, tehnilisi nõudeid ja kust abi saada, kui vaja.
+Sinu edu tagamiseks kirjeldatakse sellel lehel seadistamise etappe, tehnilisi nõudeid ja seda, kust vajaduse korral abi saada.
 
-## Seadistamise sammud
+## Seadistamise etapid
 
-Selle kursuse alustamiseks peate täitma järgmised sammud.
+Kursuse alustamiseks pead läbima järgmised etapid.
 
-### 1. Forkige see hoidla
+### 1. Tee sellest repost fork
 
-[Forkige see kogu hoidla](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) enda GitHubi kontole, et saaksite koodi muuta ja väljakutseid täita. Samuti võite [seda hoidlat tähistada (🌟)](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst), et leida seda ja seotud hoidlaid kergemini.
+[Forki kogu see repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) enda GitHubi kontole, et saaksid koodi muuta ja ülesanded lahendada. Võid ka [lisada tärni (🌟) sellele repole](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) et selle ja seotud repode leidmine oleks lihtsam.
 
-### 2. Looge koodiruumi (codespace)
+### 2. Loo Codespace
 
-Et vältida sõltuvusprobleeme koodi käivitamisel, soovitame seda kursust kasutada [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst) keskkonnas.
+Koodi käivitamisel sõltuvustega seotud probleemide vältimiseks soovitame kursust läbida [GitHub Codespacesis](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
 Oma forkis: **Code -> Codespaces -> New on main**
 
-![Dialoog, mis kuvab nuppe koodiruumi loomiseks](../../../translated_images/et/who-will-pay.4c0609b1c7780f44.webp)
+![Dialoog, kus kuvatakse nupud Codespace’i loomiseks](../../../translated_images/et/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Lisage salajane võtmeandmed
+#### 2.1 Lisa OpenAI näidete jaoks salajane võti
 
-1. ⚙️ Hammasratta ikoon -> Command Palette -> Codespaces : Manage user secret -> Add a new secret.
-2. Nimetage see OPENAI_API_KEY, kleepige oma võti ja salvestage.
+1. ⚙️ Hammasrattaikoon -> Command Pallete-> Codespaces : Manage user secret -> Lisa uus salajane võti.
+2. Nimi OPENAI_API_KEY, kleebi oma võti ja salvesta.
 
-### 3. Mis järgmiseks?
+Tunni [17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst)jaoks jäta see API-võtme lisamise etapp vahele. Selle Python- ja .NET-näidetes kasutatakse Foundry projektiga sisselogimiseks Microsoft Entra ID-d. Järgi tunnis esitatud sõltuvuste ja keskkonna seadistamise juhiseid, sealhulgas Python 3.12 või uuema versiooni nõuet ((soovitatav on 3.14.11)) või .NET 8 SDK-d või uuemat.
 
-| Ma tahan…           | Liigu…                                                                   |
+### 3. Mis edasi?
+
+| Soovin…          | Minna…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Alustada õppetundi 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)      |
-| Töö offline’is      | [`setup-local.md`](02-setup-local.md)                                   |
-| Loo LLM-i pakkuja    | [`providers.md`](03-providers.md)                                        |
-| Tutvuda teiste õppijatega | [Liitu meie Discordiga](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Alusta 1. tunniga      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Töötada võrguühenduseta        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Seadistada LLM-i pakkuja | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Tutvuda teiste õppijatega | [Liitu meie Discordi serveriga](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Tõrkeotsing
 
 
-| Sümptom                                  | Lahendus                                                         |
-|------------------------------------------|-----------------------------------------------------------------|
-| Konteineri ehitus takerdub > 10 min        | **Codespaces ➜ “Rebuild Container”**                            |
-| `python: command not found`               | Terminal ei kinnitunud; klõpsake **+** ➜ *bash*                   |
-| `401 Unauthorized` OpenAI-lt              | Vale või aegunud `OPENAI_API_KEY`                                 |
-| VS Code kuvab “Dev container mounting…”   | Värskendage brauseri vahekaarti—Codespaces kaotab vahel ühenduse  |
-| Märkmiku tuuma puudumine                  | Märkmiku menüü ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| Probleem                                   | Lahendus                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Konteineri koostamine takerdus > 10 min            | **Codespaces ➜ „Rebuild Container”**                            |
+| `python: command not found`               | Terminal ei ühendanud; klõpsa **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI-st            | Vale / aegunud `OPENAI_API_KEY`                                |
+| VS Code kuvab „Dev container mounting…”   | Värskenda brauseri vahekaarti — Codespaces kaotab mõnikord ühenduse   |
+| Märkmiku kernel puudub                   | Märkmiku menüü ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   Unix-põhised süsteemid:
+   Unixil põhinevad süsteemid:
 
    ```bash
    touch .env
@@ -57,115 +59,108 @@ Oma forkis: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Muuda `.env` faili**: Ava `.env` fail tekstiredaktoris (nt VS Code, Notepad++ või mõnes muus redaktoris). Lisa faili järgmised read, asendades kohatäited oma Microsoft Foundry mudelite lõpp-punkti ja võtmega (vaata [`providers.md`](03-providers.md), kuidas neid saada):
+3. **Muuda `.env` faili**: Ava `.env` fail tekstiredaktoris (nt VS Code’is, Notepad++-is või mõnes muus redaktoris). Lisa faili järgmised read, asendades kohatäited oma Microsoft Foundry Modelsi lõpp-punkti ja võtmega (vaata [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) kust neid saada):
 
-   > **Märkus:** GitHub Models (ja selle `GITHUB_TOKEN` muutuja) suletakse 2026. aasta juuli lõpus. Kasuta selle asemel [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Märkus:** Kasuta [Microsoft Foundry Modelsi](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) hostitud mudelite jaoks. [17. tund](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) kasutab mudeli API-võtmete asemel Microsoft Entra ID-d; järgi tunnis esitatud seadistusjuhiseid.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Salvesta fail**: Salvesta tehtud muudatused ja sulge tekstiredaktor.
+4. **Salvesta fail**: Salvesta muudatused ja sulge tekstiredaktor.
 
-5. **Installi `python-dotenv`**: Kui sa pole seda veel teinud, pead paigaldama `python-dotenv` paketi, et laadida keskkonnamuutujad `.env` failist oma Python rakendusse. Seda saab paigaldada `pip` abil:
+5. **Installi `python-dotenv`**: Kui sa pole seda veel teinud, pead installima `python-dotenv` paketi, et laadida keskkonnamuutujad `.env` failist oma Pythoni rakendusse. Saad selle installida käsuga `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Laadi keskkonnamuutujad oma Python skriptis**: Oma Python skriptis kasuta `python-dotenv` paketti, et laadida keskkonnamuutujad `.env` failist:
+6. **Laadi Pythoni skriptis keskkonnamuutujad**: Kasuta Pythoni skriptis `python-dotenv` paketti, et laadida keskkonnamuutujad `.env` failist:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Laadi keskkonnamuutujad .env failist
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Juurdepääs Microsoft Foundry Models muutujatele
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-See on kõik! Oled edukalt loonud `.env` faili, lisanud Microsoft Foundry mudelite mandaadid ja laadinud need oma Python rakendusse.
+Valmis! Oled edukalt loonud `.env` faili, lisanud sinna oma Microsoft Foundry Modelsi mandaadid ja laadinud need Pythoni rakendusse.
 
-## Kuidas käivitada kohapeal arvutis
+## Kuidas arvutis kohapeal käivitada
 
-Koodi kohapeal arvutis käivitamiseks peab sul olema mõni [Python versioon paigaldatud](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Pythoni näidete kohapeal käivitamiseks [installi Python 3.14.11](https://www.python.org/downloads/release/python-31411/) ja järgi [kohapealse seadistamise juhendit](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 on kursuse miinimumnõue. Tunnil 17 on oma sõltuvused; selle .NET-i alternatiiv nõuab .NET 8 SDK-d või uuemat.
 
-Seejärel hoidla kasutamiseks tuleb see kloonida:
+Seejärel tuleb repo kasutamiseks see kloonida:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Kui kõik on kloonitud, võid alustada!
+Kui kõik on alla laaditud, saad alustada!
 
-## Valikulised sammud
+## Valikulised etapid
 
-### Miniconda paigaldamine
+### Miniconda installimine
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kerge paigaldaja, mis võimaldab paigaldada [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Pythonit ja mõningaid pakette.
-Conda ise on paketihaldur, mis lihtsustab erinevate Python [virtuaalsete keskkondade](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakettide seadistamist ning vahetamist. See on kasulik ka `pip`-ist mitte-saadaval olevate pakettide installimiseks.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) on kergekaaluline installer [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)ja Pythoni ning mõne paketi installimiseks.
+Conda ise on paketihaldur, mille abil on lihtne seadistada ja vahetada erinevaid Pythoni [**virtuaalkeskkondi**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ja pakette. See on kasulik ka selliste pakettide installimiseks, mida ei saa hankida `pip`.
 
-Järgi [MiniConda installatsioonijuhendit](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst), et selle üles seada.
+Saad järgida [MiniConda installimise juhendit](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) selle seadistamiseks.
 
-Miniconda paigaldamisel klooni hoidla [https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (kui seda pole veel tehtud)
+Kui Miniconda on installitud, pead kloonima [repo](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (kui sa pole seda juba teinud)
 
-Järgmiseks loo virtuaalne keskkond. Conda kasutamisel loo uus keskkonna fail (_environment.yml_). Kui järgite Codespaces keskkonnas, loo see `.devcontainer` kausta, st `.devcontainer/environment.yml`.
-
-Täida keskkonna fail alljärgneva näidisega:
+Kasuta kaasasolevat `.devcontainer/environment.yml` faili. See valib Conda
+kanalis saadaoleva uusima Pythoni 3.14 `defaults` :
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Kui Conda kasutamisel tekib vigu, saab Microsoft AI teegid installida käsitsi alljärgneva käsu abil terminalis.
+Conda väljalasked võivad Python.org-i omadest maha jääda. Python 3.14.11 täpse versiooni kasutamiseks
+järgi juhendi [kohapealse seadistamise juhendis toodud Pythoni natiivset paigaldusviisi](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Kui tunnil on oma nõuete fail, loo eraldi keskkond ja
+installi need nõuded, selle asemel et SDK-pinu kokku segada.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-Keskkonna fail määrab vajalikud sõltuvused. `<environment-name>` on nimi, mida soovid kasutada oma Conda keskkonnale, `<python-version>` on soovitud Python versioon, näiteks `3` on uusim tähtversioon.
-
-Kui see tehtud, loo Conda keskkond, käivitades alljärgnevad käsud käsureal/terminalis
+Kui see on tehtud, saad luua Conda keskkonna, käivitades käsureal alltoodud käsud/terminalis
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontaineri alamtee kehtib ainult Codespace'i seadistuste puhul
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Kui tekib probleeme, vaata [Conda keskkondade juhendit](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Vaata [Conda keskkondade juhendit](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) kui sul tekib probleeme.
 
-### Visual Studio Code kasutamine koos Python toega
+### Visual Studio Code’i kasutamine Pythoni laiendusega
 
-Soovitame selle kursuse jaoks kasutada [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) redaktorit koos [Python toe laiendusega](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst). See on pigem soovitus, mitte kohustus.
+Soovitame selle kursuse jaoks kasutada [Visual Studio Code’i (VS Code’i)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) redaktorit koos installitud [Pythoni laiendusega](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) . See on siiski vaid soovitus, mitte kohustuslik nõue
 
-> **Märkus**: Kursuse hoidla avamisel VS Codes on võimalik projekt seadistada konteineris. Selle võimaldab kursuse hoidlas olev eriline [`.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) kaust. Rohkem sellest hiljem.
+> **Märkus**: Kui avad kursuse repo VS Code’is, saad projekti seadistada konteineris. See on võimalik tänu [spetsiaalsele `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) kaustale kursuse repos. Sellest lähemalt hiljem.
 
-> **Märkus**: Kui kloonid ja avad kausta VS Codes, soovitab programm automaatselt paigaldada Python toe laienduse.
+> **Märkus**: Kui kloonid kataloogi ja avad selle VS Code’is, soovitatakse sul automaatselt installida Pythoni laiendus.
 
-> **Märkus**: Kui VS Code palub koduhoidla uuesti konteineris avada, keeldudes sellest, et kasutada kohalikult paigaldatud Pythonit.
+> **Märkus**: Kui VS Code soovitab repo konteineris uuesti avada, keeldu sellest, et kasutada kohapeal installitud Pythoni versiooni.
 
 ### Jupyteri kasutamine brauseris
 
-Võid tööd teha ka otse brauseris kasutades [Jupyterit](https://jupyter.org?WT.mc_id=academic-105485-koreyst). Nii klassikaline Jupyter kui ka [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) pakuvad mugavat arenduskeskkonda, mille funktsioonideks on automaatne täitmine, koodi esiletõstmine jne.
+Projekti kallal saab töötada ka [Jupyteri keskkonnas](https://jupyter.org?WT.mc_id=academic-105485-koreyst) otse brauseris. Nii klassikaline Jupyter kui ka [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) pakuvad üsna mugavat arenduskeskkonda, kus on näiteks automaatne koodi täiendamine, koodi esiletõstmine jms.
 
-Jupyteri käivitamiseks lokaalselt ava terminal/ käsurida, liigu kursuse kausta ja käivita:
+Jupyteri kohapeal käivitamiseks ava terminal/ja käsurida, liigu kursuse kataloogi ning käivita:
 
 ```bash
 jupyter notebook
@@ -177,59 +172,58 @@ või
 jupyterhub
 ```
 
-See käivitab Jupyteri ning käsureal kuvatakse sellele ligipääsu URL.
+See käivitab Jupyteri eksemplari ja selle kasutamiseks vajalik URL kuvatakse käsurea aknas.
 
-Kui jõuad URL-ini, näed kursuse sisu ning saad avada suvalise `*.ipynb` faili. Näiteks `08-building-search-applications/python/oai-solution.ipynb`.
+Kui avad URL-i, peaksid nägema kursuse sisukorda ja saama liikuda mis tahes `*.ipynb` faili juurde. Näiteks `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Käivitamine konteineris
+### Konteineris käivitamine
 
-Alternatiiviks arvutisse või Codespace’i seadistamisele on kasutada [konteinerit](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Kursuse hoidlas olev eriline `.devcontainer` kaust võimaldab VS Codel projekti konteineris seadistada. Outside of Codespaces nõuab see Dockeri installeerimist, mis võtab aega ja on keerulisem, seega soovitame seda ainult neile, kel on konteineritega kogemusi.
+Arvutis või Codespace’is kõige seadistamise asemel saab kasutada ka [konteinerit](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Kursuse repos olev spetsiaalne `.devcontainer` kaust võimaldab VS Code’il projekti konteineris seadistada. Väljaspool Codespacesi eeldab see Dockeri installimist ja, ausalt öeldes, nõuab üsna palju tööd, seega soovitame seda vaid neile, kel on konteineritega töötamise kogemus.
 
-Üks parimaid viise turvaliselt hoida oma API võtmeid GitHub Codespaces keskkonnas on kasutades Codespace Secrets funktsiooni. Palun vaata [Codespaces salajaste andmete halduse juhendit](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst).
+Üks parimaid viise API-võtmete kaitsmiseks GitHub Codespacesi kasutamisel on Codespace’i saladuste kasutamine. Lisateabe saamiseks järgi [Codespacesi saladuste haldamise](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) juhendit.
 
 
 ## Õppetunnid ja tehnilised nõuded
 
-Kursusel on "Learn" õppetunnid, mis selgitavad Generatiivse tehisintellekti mõisteid ning "Build" õppetunnid käed-külge koodinäidetega nii **Pythonis** kui ka **TypeScriptis**, kui võimalik.
+Kursusel on generatiivse tehisintellekti mõisteid selgitavad „Õpi“-tunnid ja praktiliste koodinäidetega „Ehita“-tunnid nii **Pythonis** kui ka **TypeScriptis** kui võimalik.
 
-Koodiõppetundides kasutame Azure OpenAI-d Microsoft Foundrys. Sul peab olema Azure tellimus ja API võti. Ligipääs on avatud - vajalikku taotlust ei ole - seega saad [luua Microsoft Foundry ressursi ja juurutada mudeli](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst), et saada oma lõpp-punkt ja võti.
+Kooditundides kasutame Microsoft Foundry keskkonnas Azure OpenAI-d. Sul on vaja Azure’i tellimust ja API-võtit. Juurdepääs on avatud — taotlust pole vaja esitada — nii et saad [luua Microsoft Foundry ressursi ja juurutada mudeli](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) et saada oma lõpp-punkt ja võti.
 
-Igas koodiõppetunnis on ka `README.md` fail, kus saad koodi ja väljundeid ilma käivitamata vaadata.
+Iga kooditunni juurde kuulub ka `README.md` fail, kus saad koodi ja väljundeid vaadata ilma midagi käivitamata.
 
-## Azure OpenAI teenuse kasutamine esimest korda
+## Azure OpenAI teenuse esmakordne kasutamine
 
-Kui kasutad Azure OpenAI teenust esimest korda, palun järgi juhendit, kuidas [luua ja juurutada Azure OpenAI Teenuse ressurss.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Kui kasutad Azure OpenAI teenust esimest korda, järgi seda juhendit, kus selgitatakse, kuidas [luua ja juurutada Azure OpenAI teenuse ressurss.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## OpenAI API kasutamine esimest korda
+## OpenAI API esmakordne kasutamine
 
-Kui kasutad OpenAI API-t esimest korda, palun järgi juhendit, kuidas [luua ja kasutada liidest.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Kui kasutad OpenAI API-t esimest korda, järgi juhendit, kus selgitatakse, kuidas [liidest luua ja kasutada.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
 ## Tutvu teiste õppijatega
 
-Oleme loonud oma ametlikus [AI kogukonna Discord serveris](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) kanaleid, kus saab suhelda teiste õppijatega. See on suurepärane viis võrgustiku loomiseks koos teiste idufirmade asutajate, arendajate, tudengite ja kõigiga, kes soovivad Generatiivse tehisintellekti oskusi täiustada.
+Oleme loonud kanalid meie ametlikus [AI Community Discordi serveris](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) teiste õppijatega tutvumiseks. See on suurepärane võimalus luua kontakte teiste sarnaste huvidega ettevõtjate, arendajate, õpilaste ja kõigiga, kes soovivad generatiivse tehisintellekti alal edasi areneda.
 
-[![Liitu discord kanaliga](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Liitu Discordi kanaliga](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Projektimeeskond on samuti sellel Discord serveril, et aidata õppijaid.
+Projektimeeskond aitab õppijaid ka selles Discordi serveris.
 
 ## Panusta
 
-See kursus on avatud lähtekoodiga algatus. Kui märkad parandusvõimalusi või vigu, loo palun [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) või sisesta [GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+See kursus on avatud lähtekoodiga algatus. Kui märkad parandamist vajavaid kohti või probleeme, loo palun [pull request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) või esita [GitHubi probleem](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projektimeeskond jälgib kõiki panuseid. Panustamine avatud lähtekoodi on suurepärane viis oma Generatiivse tehisintellekti karjääri arendamiseks.
+Projektimeeskond jälgib kõiki panuseid. Avatud lähtekoodiga projektidesse panustamine on suurepärane viis oma karjääri edendamiseks generatiivse tehisintellekti valdkonnas.
 
-Enamik panuseid nõuab, et nõustuksid Panustaja litsentsilepinguga (CLA), mis väidab, et sul on õigus ja sa annad meile õiguse sinu panust kasutada. Täpsemalt vaata [CLA, Panustaja litsentsilepingu veebisaiti](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Enamiku panuste tegemiseks tuleb nõustuda panustaja litsentsilepinguga (CLA-ga) millega kinnitad, et sul on õigus anda ja sa tegelikult annad meile õiguse oma panust kasutada. Üksikasjad leiad veebisaidilt [CLA ehk panustaja litsentsilepingu veebisait](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Oluline: Kui tõlgid selle hoidla teksti, siis palun ära kasuta masintõlget. Me kontrollime tõlkeid kogukonna abil, seega palun märgi ennast tõlketööle ainult neis keeltes, mida sa hästi valdad.
+Tähtis: selle repo teksti tõlkides ära kasuta masintõlget. Kontrollime tõlkeid kogukonna abiga, seega võta tõlkimine ette vaid keeltesse, mida valdad.
 
+Pull request’i esitamisel teeb CLA-bot automaatselt kindlaks, kas pead esitama CLA, ja lisab PR-ile vastava teabe (nt sildi või kommentaari). Järgi lihtsalt roboti antud juhiseid. Seda pead tegema ainult ühe korra kõigis meie CLA-d kasutavates repodes.
 
-Kui esitate tõmbepäringu, määrab CLA-bot automaatselt, kas peate esitama CLA ja märgistab tõmbepäringu vastavalt (näiteks sildi või kommentaariga). Lihtsalt järgige bot'i pakutud juhiseid. Seda peate tegema ainult korra kõigis meie CLA-d kasutavates hoidlates.
-
-See projekt on vastu võtnud [Microsofti avatud lähtekoodi käitumisjuhised](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisateabe saamiseks lugege käitumisjuhiste KKK-d või võtke ühendust aadressil [Email opencode](opencode@microsoft.com) kõigi täiendavate küsimuste või kommentaaride korral.
+See projekt järgib [Microsofti avatud lähtekoodi käitumiskoodeksit](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Lisateavet leiad käitumiskoodeksi KKK-st või võta ühendust: [Saada opencode’ile e-kiri](mailto:opencode@microsoft.com) kui sul on veel küsimusi või kommentaare.
 
 ## Alustame
 
-Nüüd, kui olete selle kursuse läbimiseks vajalikud sammud teinud, alustame [sissejuhatusega generatiivsel AI-l ja LLM-del](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Nüüd, kui oled kursuse läbimiseks vajalikud etapid läbinud, alustame [generatiivse tehisintellekti ja LLM-ide tutvustusega](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

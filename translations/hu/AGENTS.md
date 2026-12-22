@@ -1,325 +1,337 @@
 # AGENTS.md
 
-## Projekt áttekintés
+## A projekt áttekintése
 
-Ez a tárhely egy átfogó, 21 leckéből álló tananyagot tartalmaz, amely a Generatív AI alapjait és alkalmazásfejlesztést tanít. A kurzus kezdőknek készült, és mindent lefed az alapfogalmaktól a termelésre kész alkalmazások elkészítéséig.
+Ez a tárház egy átfogó, 21 leckéből álló tananyagot tartalmaz, amely a generatív MI alapjait és az alkalmazásfejlesztést tanítja. A kurzus kezdőknek készült, és az alapfogalmaktól az éles környezetben használható alkalmazások létrehozásáig terjed.
 
-**Fő technológiák:**
-- Python 3.9+ könyvtárakkal: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript Node.js-sel és könyvtárakkal: `openai` (Azure OpenAI a v1 végponton + Responses API), `@azure-rest/ai-inference` (Microsoft Foundry modellek)
-- Azure OpenAI Szolgáltatás, OpenAI API és Microsoft Foundry Modellek (a GitHub Modellek 2026 július végén megszűnnek)
-- Jupyter jegyzetfüzetek interaktív tanuláshoz
-- Fejlesztői konténerek az egységes fejlesztőkörnyezetért
+**Főbb technológiák:**
+- Python 3.12 vagy újabb (A Python 3.14.11 ajánlott) a következő könyvtárakkal: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript Node.js-szel és a következő könyvtárakkal: `openai` (Azure OpenAI és Microsoft Foundry Models, mindkettő a `/openai/v1/` végponton keresztül)
+- A béta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK kivezetésre került 2026-08-26-án; ne használd – helyette a `openai` SDK-t használd a Foundry `/openai/v1/` végponton keresztül
+- Azure OpenAI Service, OpenAI API és Microsoft Foundry Models (A GitHub Models szolgáltatás 2026. július végén megszűnt)
+- Jupyter Notebooks az interaktív tanuláshoz
+- Dev Containers az egységes fejlesztési környezethez
 
-**A tárhely szerkezete:**
-- 21 számozott lecke könyvtár (00-21), amelyek README-ket, kód példákat és feladatokat tartalmaznak
-- Több megvalósítás: Python, TypeScript és néha .NET példák
-- Fordítások könyvtár 40+ nyelvi verzióval
-- Központi konfiguráció `.env` fájlban (használd a `.env.copy` sablonként)
+**A tárház felépítése:**
+- 21 számozott leckekönyvtár (00-21) README-fájlokkal, kódpéldákkal és feladatokkal
+- Többféle megvalósítás: Python-, TypeScript- és esetenként .NET-példák
+- Translations könyvtár több mint 40 nyelvi változattal
+- Központi konfiguráció a `.env` fájlon keresztül (használd a `.env.copy` fájlt sablonként)
 
-## Beállító parancsok
+## Beállítási parancsok
 
-### Kezdeti tárhely beállítás
+### A tárház kezdeti beállítása
 
 ```bash
-# Klónozd a tárat
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Másold az környezeti sablont
+# Copy environment template
 cp .env.copy .env
-# Szerkeszd a .env fájlt az API kulcsaid és végpontjaid megadásával
+# Edit .env with your API keys and endpoints
 ```
 
-### Python környezet beállítása
+### Python-környezet beállítása
+
+Új környezetekhez a Python 3.14.11-et használd. A támogatott legkorábbi verzió a Python 3.12.
+A saját követelményfájllal rendelkező leckékhez hozz létre külön környezetet.
 
 ```bash
-# Virtuális környezet létrehozása
+# Create virtual environment
 python3 -m venv venv
 
-# Virtuális környezet aktiválása
-# macOS/Linux esetén:
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# Windows esetén:
+# On Windows:
 venv\Scripts\activate
 
-# Függőségek telepítése
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Node.js/TypeScript környezet beállítása
+### Node.js/TypeScript beállítása
 
 ```bash
-# Telepítse a root szintű függőségeket (a dokumentációs eszközökhöz)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# Az egyes leckék TypeScript példáihoz navigáljon a konkrét leckéhez:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Dev Container beállítás (ajánlott)
+### Dev Container beállítása (Ajánlott)
 
-A tárhely tartalmaz `.devcontainer` konfigurációt GitHub Codespaces vagy VS Code Dev Containers használatához:
+A tárház tartalmaz egy `.devcontainer` konfigurációt a GitHub Codespaceshez vagy a VS Code Dev Containers bővítményéhez:
 
-1. Nyisd meg a tárhelyet GitHub Codespaces-ben vagy VS Code-ban a Dev Containers kiterjesztéssel
+1. Nyisd meg a tárházat GitHub Codespacesben vagy VS Code-ban a Dev Containers bővítménnyel
 2. A Dev Container automatikusan:
-   - Telepíti a Python függőségeket a `requirements.txt` alapján
-   - Lefuttatja a létrehozás utáni scriptet (`.devcontainer/post-create.sh`)
+   - Telepíti a Python-függőségeket innen: `requirements.txt`
+   - Futtatja a létrehozás utáni szkriptet (`.devcontainer/post-create.sh`)
    - Beállítja a Jupyter kernelt
 
 ## Fejlesztési munkafolyamat
 
 ### Környezeti változók
 
-Minden API-hozzáférést igénylő lecke környezeti változókat használ, amelyek a `.env` fájlban vannak definiálva:
+Az API-hozzáférést igénylő leckék mind a következőben megadott környezeti változókat használják: `.env`:
 
-- `OPENAI_API_KEY` - OpenAI API kulcs
-- `AZURE_OPENAI_API_KEY` - Azure OpenAI a Microsoft Foundry-ban (az Azure OpenAI szolgáltatás most a Microsoft Foundry része: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI végpont URL (Foundry erőforrás végpont)
-- `AZURE_OPENAI_DEPLOYMENT` - Chat kiegészítés modell telepítés neve (kurzus alapértelmezés: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Beágyazások modell telepítés neve (kurzus alapértelmezés: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - API verzió (alapértelmezett: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Hugging Face modellekhez
-- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry Modellek végpont (többszolgáltatós modell katalógus)
-- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Modellek API kulcs (helyettesíti a megszűnő `GITHUB_TOKEN`-t)
-- `AZURE_INFERENCE_CHAT_MODEL` - Egy nem következtető modell (pl. `Llama-3.3-70B-Instruct`), amelyet a `temperature` példák használnak, mivel a következtetéses modellek nem támogatják a mintavétel vezérlőket
+- `OPENAI_API_KEY` - OpenAI API-hoz
+- `AZURE_OPENAI_API_KEY` - Azure OpenAI-hoz a Microsoft Foundryban (Az Azure OpenAI Service mostantól a Microsoft Foundry része: https://ai.azure.com)
+- `AZURE_OPENAI_ENDPOINT` - Azure OpenAI-végpont URL-je (Foundry-erőforrás végpontja)
+- `AZURE_OPENAI_DEPLOYMENT` - Chat completions modelltelepítés neve (a kurzus alapértelmezése: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Embeddings modelltelepítés neve (a kurzus alapértelmezése: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - API-verzió (alapértelmezés: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Hugging Face-modellekhez
+- `AZURE_INFERENCE_ENDPOINT` - Microsoft Foundry-erőforrás alap-URL-je (pl. `https://<resource-name>.services.ai.azure.com`, nincs `/models` utótag) a több szolgáltatót támogató modellkatalógushoz; a példák hozzáfűzik a `/openai/v1/` értéket, és a `openai` SDK-t használják
+- `AZURE_INFERENCE_CREDENTIAL` - Microsoft Foundry Models API-kulcs (a kivezetett `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Egy nem következtető modell (pl. `Llama-3.3-70B-Instruct`) amelyet a `temperature` példák használnak, mivel a következtető modellek nem támogatják a mintavételezési vezérlőket
 
-### Modell konvenciók (fontos)
+### Modellhasználati konvenciók (fontos)
 
-- **Az alapértelmezett chat modell a `gpt-5-mini`** - egy aktuális, nem elavult **következtető** modell. 2026-tól a régebbi, hőmérséklet-állítható "mini" modellek (`gpt-4o-mini`, `gpt-4.1-mini`) *elavulnak*, ezért a tananyag a GPT-5 családra szabványosít.
-- **A következtető modellek elutasítják a `temperature` és `top_p` paramétereket**, helyette `max_output_tokens`-t (Responses API) / `max_completion_tokens`-t (chat kiegészítések) használnak a `max_tokens` helyett. Ne adj hozzá `temperature`/`top_p`/`max_tokens` értéket azokhoz a mintákhoz, amelyek a `gpt-5-mini`-t hívják.
-- **A `temperature` demonstrálásához** a példák egy **Llama** modellt használnak (`Llama-3.3-70B-Instruct`) a Microsoft Foundry Modellek végpontján keresztül (`AZURE_INFERENCE_CHAT_MODEL`). Kövesd a következtetéses modelleket prompt tervezéssel és következtetési vezérlésekkel, ne mintavétel szabályozókkal.
-- **Finomhangolás (18. lecke)** megtartja a `gpt-4.1-mini`-t: a GPT-5 csak megerősítéses finomhangolást (RFT) támogat, nem a felügyelt finomhangolást (SFT), amely ott szerepel.
-- A 20. (Mistral) és 21. (Meta) leckék megtartják a `temperature`/`max_tokens` használatot, mert Mistral/Llama modelleket céloznak, amelyek támogatják ezt.
+- **Az alapértelmezett chatmodell egy `gpt-5-mini`** - aktuális, nem elavult **következtető** modell. 2026-ban a régebbi, hőmérséklet-beállítást támogató „mini” modellek (`gpt-4o-mini`, `gpt-4.1-mini`) éppen *kivezetés alatt állnak*, ezért a tananyag a GPT-5 családot használja szabványként.
+- **A következtető modellek elutasítják a `temperature` és a `top_p`**, használják a `max_output_tokens` (Responses API-t) / `max_completion_tokens` (chat completions helyett) a `max_tokens`helyett. Ne **add** hozzá a `temperature`/`top_p`/`max_tokens` értéket azokhoz a példákhoz, amelyek a következőt hívják meg: `gpt-5-mini`.
+- **A `temperature`**, bemutatására a példák egy **Llama** modellt (`Llama-3.3-70B-Instruct`) használnak a Microsoft Foundry Models végponton keresztül (`AZURE_INFERENCE_CHAT_MODEL`). A következtető modelleket mintavételezési beállítások helyett prompttervezéssel és következtetési vezérlőkkel irányítsd.
+- **Finomhangolás (A 18. lecke)** a következőt tárgyalja: `gpt-4.1-mini`: a GPT-5 csak a megerősítéses finomhangolást támogatja (RFT-t)nem pedig a felügyelt finomhangolást (SFT-t) amelyet ott mutatunk be.
+- A 20. lecke (Mistral) és a 21. lecke (Meta) esetében megtartja `temperature`/`max_tokens` mert ezek a Mistral- és/Llama-modelleket célozzák, amelyek támogatják ezeket.
 
-### Python példák futtatása
+### Python-példák futtatása
 
 ```bash
-# Navigáljon a tanfolyam könyvtárába
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Futtasson egy Python szkriptet
+# Run a Python script
 python aoai-app.py
 ```
 
-### TypeScript példák futtatása
+### TypeScript-példák futtatása
 
 ```bash
-# Navigáljon a TypeScript alkalmazás könyvtárába
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Fordítsa le a TypeScript kódot
+# Build the TypeScript code
 npm run build
 
-# Futtassa az alkalmazást
+# Run the application
 npm start
 ```
 
-### Jupyter jegyzetfüzetek futtatása
+### Jupyter Notebooks-füzetek futtatása
 
 ```bash
-# Indítsa el a Jupytert a tároló gyökérkönyvtárában
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Vagy használja a VS Code-ot Jupyter kiterjesztéssel
+# Or use VS Code with Jupyter extension
 ```
 
-### Különféle lecketípusok kezelése
+### Különböző lecketípusok használata
 
-- **"Learn" leckék**: A README.md dokumentációra és fogalmakra fókuszálnak
-- **"Build" leckék**: Működő kód példákat tartalmaznak Pythonban és TypeScriptben
-- Minden leckének van egy README.md-je elmélettel, kódmagyarázatokkal és videós tartalom linkekkel
+- **"„Learn” leckék**: A README.md dokumentációra és a fogalmakra összpontosítanak
+- **"„Build” leckék**: Működő Python- és TypeScript-kódpéldákat tartalmaznak
+- Minden leckéhez tartozik egy README.md, amely elméletet, kódismertetőt és videótartalmakra mutató hivatkozásokat tartalmaz
 
-## Kódstílus irányelvek
+## Kódstílus-irányelvek
 
 ### Python
 
-- Használd a `python-dotenv`-t a környezeti változók kezelésére
-- Importáld az `openai` könyvtárat az API-hívásokhoz
-- Használd a `pylint`-et a linteléshez (néhány példában szerepel `# pylint: disable=all` az egyszerűség kedvéért)
-- Kövesd a PEP 8 elnevezési szabványokat
-- Az API-kulcsokat tárold `.env` fájlban, soha ne a kódban
+- Használd a `python-dotenv` környezeti változók kezelésére
+- Importáld az `openai` API-műveletekhez használható könyvtárat
+- Használd a `pylint` linteléshez (néhány példa az egyszerűség kedvéért tartalmazza a `# pylint: disable=all` használatát)
+- Kövesd a PEP 8 elnevezési konvencióit
+- Az API-hitelesítő adatokat a `.env` fájlban tárold, soha ne a kódban
 
 ### TypeScript
 
-- Használd a `dotenv` csomagot a környezeti változókhoz
-- TypeScript konfiguráció alkalmazásonként a `tsconfig.json` fájlban
-- Használd az `openai` csomagot az Azure OpenAI-hoz (irányítsd a klienst a `/openai/v1/` végpontra és hívd a `client.responses.create` metódust); használd a `@azure-rest/ai-inference`-t a Microsoft Foundry Modellekhez
-- Fejlesztéshez használd a `nodemon`-t automatikus újratöltéssel
-- Futtatás előtt építsd meg: `npm run build`, majd `npm start`
+- Használd a `dotenv` csomagot a környezeti változók kezelésére
+- A TypeScript konfigurációja a `tsconfig.json` minden alkalmazásnál
+- Használd a `openai` csomagot az Azure OpenAI és a Microsoft Foundry Models esetében is (irányítsd az ügyfelet a `/openai/v1/` végpontra). Az olyan OpenAI-modellekhez, mint a `client.responses.create` , használd a `gpt-5-mini`-t; a nem OpenAI-modellekhez pedig a `client.chat.completions.create` -t ((pl. Llama, Mistral)) és a `temperature` bemutatókhoz
+- Használd a `nodemon` csomagot automatikus újratöltéssel történő fejlesztéshez
+- Futtatás előtt készítsd el a buildet: `npm run build` majd `npm start`
 
 ### Általános konvenciók
 
-- Tartsd a kód példákat egyszerűnek és oktatónak
-- Kommentáld a kulcsfontosságú fogalmakat
-- Minden lecke kódja önálló és futtatható legyen
-- Használj következetes elnevezést: `aoai-` az Azure OpenAI-hoz, `oai-` az OpenAI API-hoz, `githubmodels-` a Microsoft Foundry Modellekhez (a GitHub Modellek korszakából származó régi előtag megtartva)
+- A kódpéldák legyenek egyszerűek és oktató jellegűek
+- A kulcsfontosságú fogalmakat magyarázd megjegyzésekkel
+- Minden lecke kódja legyen önálló és futtatható
+- Használj következetes elnevezéseket: `aoai-` előtag Azure OpenAI-hoz, `oai-` OpenAI API-hoz, `githubmodels-` Microsoft Foundry Modelshez (a GitHub Models korszakából megmaradt régi előtag)
 
 ## Dokumentációs irányelvek
 
-### Markdown stílus
+### Markdown-stílus
 
-- Minden URL legyen `[text](../../url)` formátumban, szóközök nélkül
-- A relatív linkek `./` vagy `../`-val kezdődjenek
-- Minden Microsoft domainhez tartozó link tartalmazza a követési azonosítót: `?WT.mc_id=academic-105485-koreyst`
-- Ne használj ország-specifikus helyi beállítást az URL-ekben (kerüld az `/en-us/`-t)
-- Képeket a `./images` mappában tárolj leíró nevekkel
-- Használj angol karaktereket, számokat és kötőjeleket a fájlnevekben
+- Használj leíró Markdown-hivatkozásokat: a hivatkozás szövege szögletes zárójelbe, az URL pedig kerek zárójelbe kerüljön
+- A relatív hivatkozásoknak ezzel kell kezdődniük: `./` vagy `../`
+- Minden Microsoft-tartományra mutató hivatkozásnak tartalmaznia kell a követési azonosítót: `?WT.mc_id=academic-105485-koreyst`
+- A létrehozott `translations/` könyvtárra mutató hivatkozásokhoz nem kell követési azonosító; a célfájloknak azonban létezniük kell
+- Ne használj országonként eltérő területi beállításokat az URL-ekben (kerüld ezt: `/en-us/`)
+- A képeket a `./images` mappában tárold, leíró nevekkel
+- A fájlnevekben angol karaktereket, számokat és kötőjeleket használj
 
-### Fordítás támogatás
+### Fordítási támogatás
 
-- A tárhely 40+ nyelvet támogat automatizált GitHub Actions segítségével
-- A fordítások a `translations/` könyvtárban vannak tárolva
-- Ne nyújts részleges fordításokat
-- Gépi fordításokat ne fogadunk el
-- A lefordított képek a `translated_images/` könyvtárban találhatók
+- A tárház automatikus GitHub Actions-munkafolyamatokkal több mint 40 nyelvet támogat
+- A fordításokat a `translations/` könyvtár tárolja
+- Ne küldj be részleges fordításokat
+- Gépi fordításokat nem fogadunk el
+- A lefordított képeket a `translated_images/` könyvtár tárolja
 
-## Tesztelés és validáció
+## Tesztelés és ellenőrzés
 
 ### Beküldés előtti ellenőrzések
 
-Ez a tárhely GitHub Actions-t használ validációra. PR beküldés előtt:
+Ez a tárház GitHub Actions-munkafolyamatokat használ az ellenőrzéshez. PR beküldése előtt:
 
-1. **Markdown linkek ellenőrzése**:
+1. **Markdown-hivatkozások ellenőrzése**:
    ```bash
-   # A validate-markdown.yml munkafolyamat ellenőrzi:
-   # - Sérült relatív elérési útvonalak
-   # - Hiányzó nyomonkövetési azonosítók az elérési útvonalakon
-   # - Hiányzó nyomonkövetési azonosítók URL-eken
-   # - Ország szerinti lokalizációval rendelkező URL-ek
-   # - Sérült külső URL-ek
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
 2. **Kézi tesztelés**:
-   - Teszteld a Python példákat: Aktiváld a venv-t és futtasd a szkripteket
-   - Teszteld a TypeScript példákat: `npm install`, `npm run build`, `npm start`
-   - Ellenőrizd a környezeti változók megfelelő beállítását
-   - Győződj meg róla, hogy az API kulcsok működnek a kód példákban
+   - Python-példák tesztelése: aktiváld a venvet, majd futtasd a szkripteket
+   - TypeScript-példák tesztelése: `npm install`, `npm run build`, `npm start`
+   - Ellenőrizd, hogy a környezeti változók megfelelően vannak-e beállítva
+   - Ellenőrizd, hogy az API-kulcsok működnek-e a kódpéldákkal
 
-3. **Kód példák**:
-   - Biztosítsd, hogy minden kód hibamentesen fusson
-   - Teszteld mind Azure OpenAI-val, mind OpenAI API-val, ahol alkalmazható
-   - Ellenőrizd a példák kompatibilitását a Microsoft Foundry Modellekkel, ahol támogatott
+3. **Kódpéldák**:
+   - Győződj meg arról, hogy minden kód hibamentesen fut
+   - Ha alkalmazható, tesztelj az Azure OpenAI-jal és az OpenAI API-val is
+   - Ellenőrizd, hogy a példák működnek-e a Microsoft Foundry Modelsszel, ha támogatott
 
-### Nincs automatizált teszt
+### Automatizált tesztek
 
-Ez egy oktató jellegű tárhely, amely oktatóanyagokra és példákra fókuszál. Nincsenek egység- vagy integrációs tesztek. Az ellenőrzés elsősorban:
-- a kód példák kézi tesztelése
-- GitHub Actions a Markdown validációhoz
-- a közösségi véleményezés az oktatóanyag minőségéhez
+Futtasd a megosztott segédprogramok tesztjeit és a tudományos minták regressziós ellenőrzéseit a tárház gyökérkönyvtárából:
 
-## Pull Request irányelvek
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+A tudományos ellenőrzések valódi numerikus könyvtárakkal és szintetikus
+szolgáltatói válaszokkal futtatják a notebookok kódját. Nem ellenőrzik az élő modellek elérhetőségét, a hitelesítő adatokat vagy
+a szolgáltatás működését. Az élő szolgáltatókat ellenőrző teszteket külön kezeld, és soha ne véglegesítsd a titkaikat.
+
+## Pull requestekre vonatkozó irányelvek
 
 ### Beküldés előtt
 
-1. Teszteld a kódváltozásokat Pythonban és TypeScriptben, ahol alkalmazható
-2. Futtasd a Markdown validációt (PR beküldésekor automatikusan elindul)
-3. Ellenőrizd, hogy minden Microsoft URL tartalmazza a követési azonosítót
-4. Győződj meg a relatív linkek helyességéről
-5. Ellenőrizd, hogy a képek helyesen vannak-e hivatkozva
+1. Ha alkalmazható, teszteld a kódmódosításokat Pythonban és TypeScriptben is
+2. Futtasd a Markdown-ellenőrzést (PR esetén automatikusan elindul)
+3. Győződj meg arról, hogy minden Microsoft-URL tartalmaz követési azonosítót
+4. Ellenőrizd, hogy a relatív hivatkozások érvényesek-e
+5. Ellenőrizd, hogy a képekre megfelelően hivatkoznak-e
 
-### PR cím formátuma
+### PR-cím formátuma
 
-- Használj leíró címeket: `[Lesson 06] Javítás Python példa elírás` vagy `README frissítése a 08. leckéhez`
-- Hivatkozz hibaszámokra, ha van: `Fixes #123`
+- Használj leíró címeket: `[Lesson 06] Fix Python example typo` vagy `Update README for lesson 08`
+- Ha alkalmazható, hivatkozz a probléma számára: `Fixes #123`
 
 ### PR leírása
 
-- Írd le, mi változott és miért
-- Linkelj kapcsolódó problémákra
-- Kódváltozás esetén részletezd, mely példák lettek tesztelve
-- Fordítási PR esetén tartalmazd az összes fájlt a teljes fordításhoz
+- Magyarázd el, mi változott és miért
+- Hivatkozz a kapcsolódó problémákra
+- Kódmódosítás esetén sorold fel, mely példákat tesztelted
+- Fordítási PR esetén a teljes fordításhoz szükséges összes fájlt mellékeld
 
-### Hozzájárulási követelmények
+### Közreműködési követelmények
 
-- Írd alá a Microsoft CLA-t (automatikus az első PR-nál)
-- Forkold a tárhelyet a saját fiókodba, mielőtt változtatnál
-- Egy PR egy logikai változtatás legyen (ne kombinalj nem összefüggő javításokat)
-- Tartsd a PR-eket fókuszáltan és kicsin, ha lehetséges
+- Írd alá a Microsoft CLA-t (az első PR beküldésekor automatikusan)
+- Módosítások előtt forkoljad a tárházat a saját fiókodba
+- Logikai módosításonként egy PR-t küldj be (ne vonj össze egymástól független javításokat)
+- Amikor csak lehet, a PR-ek maradjanak célzottak és kis méretűek
 
 ## Gyakori munkafolyamatok
 
-### Új kód példa hozzáadása
+### Új kódpélda hozzáadása
 
-1. Navigálj a megfelelő lecke könyvtárba
-2. Hozd létre a példát a `python/` vagy `typescript/` alkönyvtárban
-3. Kövesd az elnevezési szabványt: `{provider}-{example-name}.{py|ts|js}`
-4. Teszteld valódi API hitelesítő adatokkal
-5. Dokumentáld az új környezeti változókat a lecke README-jében
+1. Lépj a megfelelő leckekönyvtárba
+2. Hozz létre egy példát a `python/` vagy `typescript/` alkönyvtárban
+3. Kövesd az elnevezési konvenciót: `{provider}-{example-name}.{py|ts|js}`
+4. Teszteld érvényes API-hitelesítő adatokkal
+5. Az új környezeti változókat dokumentáld a lecke README-fájljában
 
 ### Dokumentáció frissítése
 
-1. Szerkeszd a lecke könyvtárában a README.md fájlt
-2. Kövesd a Markdown irányelveket (követési azonosítók, relatív linkek)
-3. A fordítások frissítése GitHub Actions által történik (ne szerkeszd kézzel)
-4. Teszteld az összes linket, hogy érvényesek-e
+1. Szerkeszd a README.md fájlt a leckekönyvtárban
+2. Kövesd a Markdown-irányelveket (követési azonosítók, relatív hivatkozások)
+3. A fordítások frissítését a GitHub Actions kezeli (ne szerkeszd őket kézzel)
+4. Ellenőrizd, hogy minden hivatkozás érvényes-e
 
-### Dev Containerekkel való munka
+### Dev Containerek használata
 
-1. A tárhely tartalmazza a `.devcontainer/devcontainer.json` fájlt
-2. A létrehozás utáni script automatikusan telepíti a Python függőségeket
-3. A Python és Jupyter kiterjesztések előre konfiguráltak
-4. A környezet a `mcr.microsoft.com/devcontainers/universal:2.11.2` alapú
+1. A tárház tartalmazza a `.devcontainer/devcontainer.json`
+2. A létrehozás utáni szkript automatikusan telepíti a Python-függőségeket
+3. A Pythonhoz és a Jupyterhez tartozó bővítmények előre be vannak állítva
+4. A környezet alapja: `mcr.microsoft.com/devcontainers/universal:2.13`, a Python feature a Python 3.14.11-et választja ki
 
-## Telepítés és publikálás
+## Üzembe helyezés és közzététel
 
-Ez egy tanulási tárhely - nincs telepítési folyamat. A tananyagot az alábbi módokon használják:
+Ez egy tanulási célú tárház – nincs üzembe helyezési folyamat. A tananyagot a következők használják fel:
 
-1. **GitHub tárhely**: közvetlen hozzáférés a kódhoz és dokumentációhoz
-2. **GitHub Codespaces**: azonnali fejlesztői környezet előre konfigurált setup-pal
-3. **Microsoft Learn**: a tartalom hivatalos tanulási platformon is elérhető lehet
-4. **docsify**: Markdown alapú dokumentációs oldal (lásd `docsifytopdf.js` és `package.json`)
+1. **GitHub-tárház**: Közvetlen hozzáférés a kódhoz és a dokumentációhoz
+2. **GitHub Codespaces**: Azonnal használható fejlesztői környezet előre konfigurált beállításokkal
+3. **Microsoft Learn**: A tartalom átkerülhet a hivatalos tanulási platformra
+4. **docsify**: Markdownból létrehozott dokumentációs webhely (lásd: `docsifytopdf.js` és `package.json`)
 
-### Dokumentációs oldal építése
+### Dokumentációs webhely összeállítása
 
 ```bash
-# PDF generálása a dokumentációból (ha szükséges)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
-## Hibakeresés
+## Hibaelhárítás
 
 ### Gyakori problémák
 
-**Python import hibák**:
-- Győződj meg, hogy a virtuális környezet aktivált
-- Fuss le `pip install -r requirements.txt` parancsot
-- Ellenőrizd, hogy a Python verzió 3.9 vagy újabb
+**Python importálási hibák**:
+- Győződj meg arról, hogy a virtuális környezet aktiválva van
+- Futtasd a `pip install -r requirements.txt`
+- Ellenőrizd, hogy a Python verziója legalább 3.12-e (A 3.14.11 ajánlott)
 
-**TypeScript build hibák**:
-- Fuss `npm install` az adott alkalmazás könyvtárában
-- Ellenőrizd, hogy a Node.js verzió kompatibilis
-- Töröld a `node_modules` könyvtárat és telepítsd újra, ha szükséges
+**TypeScript buildhibák**:
+- Futtasd a `npm install` az adott alkalmazás könyvtárában
+- Ellenőrizd, hogy a Node.js verziója kompatibilis-e
+- Töröld a `node_modules` mappát, majd szükség esetén telepítsd újra
 
-**API hitelesítési hibák**:
-- Ellenőrizd, hogy létezik a `.env` fájl és helyes értékeket tartalmaz
-- Győződj meg, hogy az API kulcsok érvényesek és nem jártak le
-- Ellenőrizd, hogy a végpont URL-ek régiódnak megfelelőek
+**API-hitelesítési hibák**:
+- Ellenőrizd, hogy a `.env` fájl létezik-e, és a megfelelő értékeket tartalmazza-e
+- Ellenőrizd, hogy az API-kulcsok érvényesek-e és nem jártak-e le
+- Győződj meg arról, hogy a végpont URL-jei a régiódnak megfelelőek
 
 **Hiányzó környezeti változók**:
-- Másold a `.env.copy`-t `.env`-re
-- Töltsd ki az adott lecke összes szükséges értékét
-- Indítsd újra az alkalmazást a `.env` frissítése után
+- Másold át a `.env.copy` fájlba `.env`
+- Töltsd ki a munkádhoz kapcsolódó lecke összes kötelező értékét
+- A módosítások után indítsd újra az alkalmazást `.env`
 
 ## További források
 
-- [Kurzus beállítási útmutató](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Hozzájárulási irányelvek](./CONTRIBUTING.md)
-- [Magatartási kódex](./CODE_OF_CONDUCT.md)
-- [Biztonsági irányelvek](./SECURITY.md)
+- [Kurzusbeállítási útmutató](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
+- [Közreműködési irányelvek](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Magatartási kódex](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Biztonsági szabályzat](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Haladó kód minták gyűjteménye](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Speciális kódminták gyűjteménye](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Projektre vonatkozó megjegyzések
+## A projektre vonatkozó megjegyzések
 
-- Ez egy **oktató tárhely**, a tanulásra fókuszál, nem termelési kódra
-- A példák szándékosan egyszerűek és a fogalmak oktatására koncentrálnak
-- A kódminőség kiegyensúlyozott az oktatási tisztasággal
-- Minden lecke önálló és önállóan elvégezhető
-- A tárhely több API szolgáltatót támogat: Azure OpenAI, OpenAI, Microsoft Foundry Modellek és offline szolgáltatók, mint a Foundry Local és Ollama
+- Ez egy **oktatási célú tárház** amely a tanulásra, nem pedig éles kódra összpontosít
+- A példák szándékosan egyszerűek, és a fogalmak tanítására összpontosítanak
+- A kód minőségét az oktatási célú érthetőséggel egyensúlyozzuk
+- Minden lecke önálló, és külön is elvégezhető
+- A tárház több API-szolgáltatót támogat: Azure OpenAI, OpenAI, Microsoft Foundry Models, valamint olyan offline szolgáltatókat, mint a Foundry Local és az Ollama
 - A tartalom többnyelvű, automatizált fordítási munkafolyamatokkal
-- Aktív közösség Discord-on kérdésekre és támogatásra
+- Aktív Discord-közösség kérdések és támogatás céljából
 
 ---
 

@@ -1,49 +1,51 @@
-# Memulai dengan kursus ini
+# Memulai Kursus Ini
 
-Kami sangat bersemangat Anda memulai kursus ini dan melihat apa yang menginspirasi Anda untuk membangun dengan Generative AI!
+Kami sangat antusias menyambut Anda memulai kursus ini dan melihat apa yang terinspirasi untuk Anda buat dengan AI Generatif!
 
-Untuk memastikan keberhasilan Anda, halaman ini menjelaskan langkah-langkah persiapan, persyaratan teknis, dan tempat mendapatkan bantuan jika diperlukan.
+Untuk memastikan keberhasilan Anda, halaman ini menguraikan langkah-langkah penyiapan, persyaratan teknis, dan tempat mendapatkan bantuan jika diperlukan.
 
-## Langkah Persiapan
+## Langkah-Langkah Penyiapan
 
 Untuk mulai mengikuti kursus ini, Anda perlu menyelesaikan langkah-langkah berikut.
 
-### 1. Fork Repo ini
+### 1. Fork Repo Ini
 
-[Fork seluruh repo ini](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) ke akun GitHub Anda sendiri agar dapat mengubah kode dan menyelesaikan tantangan. Anda juga bisa [menandai (🌟) repo ini](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) agar lebih mudah menemukan repo ini dan yang terkait.
+[Fork seluruh repo ini](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) ke akun GitHub Anda sendiri agar dapat mengubah kode apa pun dan menyelesaikan tantangan. Anda juga dapat [memberi bintang pada (🌟) repo ini](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) agar lebih mudah menemukan repo ini dan repo terkait.
 
-### 2. Buat sebuah codespace
+### 2. Buat Codespace
 
-Untuk menghindari masalah dependency saat menjalankan kode, kami menyarankan menjalankan kursus ini di [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+Untuk menghindari masalah dependensi saat menjalankan kode, kami menyarankan Anda mengikuti kursus ini di [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
 Di fork Anda: **Code -> Codespaces -> New on main**
 
-![Dialog showing buttons to create a codespace](../../../translated_images/id/who-will-pay.4c0609b1c7780f44.webp)
+![Dialog yang menampilkan tombol untuk membuat codespace](../../../translated_images/id/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Tambahkan secret
+#### 2.1 Tambahkan secret untuk contoh OpenAI
 
-1. ⚙️ Ikon roda gigi -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
-2. Nama OPENAI_API_KEY, tempelkan kunci Anda, Simpan.
+1. ⚙️ Ikon roda gigi -> Command Palette-> Codespaces : Manage user secret -> Add a new secret.
+2. Nama OPENAI_API_KEY, tempelkan kunci Anda, lalu klik Save.
+
+Untuk [Pelajaran 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), lewati langkah kunci API ini. Contoh Python dan .NET-nya menggunakan login Microsoft Entra ID dengan proyek Foundry. Ikuti penyiapan dependensi dan lingkungan khusus dalam pelajaran tersebut, termasuk Python 3.12+ (3.14.11 disarankan) atau .NET 8 SDK atau versi lebih baru.
 
 ### 3. Apa selanjutnya?
 
-| Saya ingin…          | Pergi ke…                                                                |
+| Saya ingin…          | Buka…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Mulai Pelajaran 1   | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Bekerja offline     | [`setup-local.md`](02-setup-local.md)                                   |
-| Setup Penyedia LLM  | [`providers.md`](03-providers.md)                                        |
-| Bertemu pelajar lain| [Gabung Discord kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Mulai Pelajaran 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Bekerja secara offline        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Menyiapkan Penyedia LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Bertemu dengan peserta lain | [Bergabung dengan Discord kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## Pemecahan Masalah
 
 
-| Gejala                                   | Perbaikan                                                        |
-|-----------------------------------------|-----------------------------------------------------------------|
-| Build container terhenti > 10 menit    | **Codespaces ➜ “Rebuild Container”**                            |
-| `python: command not found`             | Terminal tidak terpasang; klik **+** ➜ *bash*                    |
-| `401 Unauthorized` dari OpenAI          | `OPENAI_API_KEY` salah / kadaluarsa                              |
-| VS Code menunjukkan “Dev container mounting…” | Segarkan tab browser—Kadang Codespaces kehilangan koneksi     |
-| Kernel notebook hilang                  | Menu Notebook ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
+| Gejala                                   | Perbaikan                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Build kontainer macet > 10 menit            | **Codespaces ➜ “Rebuild Container””**                            |
+| `python: command not found`               | Terminal tidak terhubung; klik **+** ➜ *bash*                    |
+| `401 Unauthorized` dari OpenAI            | Salah / kedaluwarsa `OPENAI_API_KEY`                                |
+| VS Code menampilkan “Dev container mounting…”   | Segarkan tab browser—terkadang Codespaces kehilangan koneksi   |
+| Kernel notebook tidak ditemukan                   | Menu Notebook ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
    Sistem berbasis Unix:
 
@@ -57,115 +59,108 @@ Di fork Anda: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Edit File `.env`**: Buka file `.env` di editor teks (misalnya, VS Code, Notepad++, atau editor lain). Tambahkan baris berikut, ganti placeholder dengan endpoint dan kunci Microsoft Foundry Models Anda yang sebenarnya (lihat [`providers.md`](03-providers.md) untuk cara mendapatkan keduanya):
+3. **Edit `.env` File**: Buka `.env` file di editor teks (misalnya VS Code, Notepad++, atau editor lainnya). Tambahkan baris berikut ke file, ganti placeholder dengan endpoint dan kunci Microsoft Foundry Models Anda yang sebenarnya (lihat [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) untuk mengetahui cara mendapatkannya):
 
-   > **Catatan:** GitHub Models (dan variabel `GITHUB_TOKEN`) akan dihentikan pada akhir Juli 2026. Gunakan [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) sebagai gantinya.
+   > **Catatan:** Gunakan [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) untuk model yang di-host. [Pelajaran 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) menggunakan Microsoft Entra ID, bukan kunci API model; ikuti penyiapan khusus dalam pelajaran tersebut.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **Simpan File**: Simpan perubahan dan tutup editor teks.
 
-5. **Pasang `python-dotenv`**: Jika belum, Anda harus memasang paket `python-dotenv` untuk memuat variabel lingkungan dari file `.env` ke aplikasi Python Anda. Anda bisa memasangnya menggunakan `pip`:
+5. **Instal `python-dotenv`**: Jika belum melakukannya, Anda perlu menginstal `python-dotenv` paket untuk memuat variabel lingkungan dari file `.env` ke aplikasi Python Anda. Anda dapat menginstalnya dengan `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Muat Variabel Lingkungan dalam Skrip Python Anda**: Dalam skrip Python Anda, gunakan paket `python-dotenv` untuk memuat variabel lingkungan dari file `.env`:
+6. **Memuat Variabel Lingkungan dalam Skrip Python Anda**: Dalam skrip Python, gunakan `python-dotenv` paket untuk memuat variabel lingkungan dari file `.env` :
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Muat variabel lingkungan dari file .env
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Akses variabel Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Itu dia! Anda telah berhasil membuat file `.env`, menambahkan kredensial Microsoft Foundry Models Anda, dan memuatnya ke aplikasi Python Anda.
+Selesai! Anda berhasil membuat file `.env` , menambahkan kredensial Microsoft Foundry Models, dan memuatnya ke aplikasi Python Anda.
 
-## Cara Menjalankan secara lokal di komputer Anda
+## Cara Menjalankannya Secara Lokal di Komputer Anda
 
-Untuk menjalankan kode secara lokal di komputer Anda, Anda perlu memasang beberapa versi [Python](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Untuk menjalankan contoh Python secara lokal, [instal Python 3.14.11](https://www.python.org/downloads/release/python-31411/) dan ikuti [panduan penyiapan lokal](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Python 3.12 adalah versi minimum untuk kursus ini. Pelajaran 17 memiliki dependensinya sendiri; alternatif .NET-nya memerlukan .NET 8 SDK atau versi lebih baru.
 
-Untuk menggunakan repositori, Anda perlu meng-clone-nya:
+Untuk menggunakan repositori ini, Anda perlu mengklonnya:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Setelah semuanya terunduh, Anda bisa mulai!
+Setelah semuanya berhasil di-checkout, Anda dapat mulai!
 
 ## Langkah Opsional
 
-### Memasang Miniconda
+### Menginstal Miniconda
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) adalah installer ringan untuk memasang [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, serta beberapa paket.
-Conda sendiri adalah manajer paket yang memudahkan pengaturan dan perpindahan antara berbagai [environment virtual](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) dan paket Python. Juga berguna untuk memasang paket yang tidak tersedia lewat `pip`.
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) adalah installer ringan untuk menginstal [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, serta beberapa paket.
+Conda adalah pengelola paket yang memudahkan penyiapan dan peralihan di antara berbagai [**lingkungan virtual**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) Python dan paket. Conda juga berguna untuk menginstal paket yang tidak tersedia melalui `pip`.
 
-Anda bisa mengikuti [panduan pemasangan MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) untuk mengaturnya.
+Anda dapat mengikuti [panduan instalasi MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) untuk menyiapkannya.
 
-Setelah Miniconda terpasang, Anda perlu meng-clone [repository](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (jika belum).
+Setelah Miniconda terinstal, Anda perlu mengklon [repositori](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (jika belum melakukannya)
 
-Selanjutnya, Anda perlu membuat environment virtual. Untuk ini dengan Conda, buat file environment baru (_environment.yml_). Jika menggunakan Codespaces, buat file ini dalam direktori `.devcontainer`, jadi `.devcontainer/environment.yml`.
-
-Silakan isi file environment Anda dengan potongan kode di bawah:
+Gunakan file `.devcontainer/environment.yml` yang disediakan. File ini memilih versi patch Python terbaru
+3.14 yang tersedia di kanal `defaults` Conda:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Jika Anda menemukan error saat menggunakan conda, Anda bisa memasang Microsoft AI Libraries secara manual dengan perintah berikut di terminal.
+Rilis Conda mungkin tertinggal dari Python.org. Untuk menggunakan rilis Python 3.14.11 secara persis,
+ikuti opsi Python native dalam [panduan penyiapan lokal](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Untuk pelajaran yang memiliki file persyaratannya sendiri, buat lingkungan terpisah dan
+instal persyaratan tersebut alih-alih mencampur tumpukan SDK.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-File environment menentukan dependensi yang diperlukan. `<environment-name>` adalah nama environment Conda yang ingin Anda gunakan, dan `<python-version>` adalah versi Python yang ingin Anda pakai, misalnya, `3` adalah versi utama Python terbaru.
-
-Setelah itu, Anda bisa membuat environment Conda dengan menjalankan perintah di bawah di terminal/command line Anda
+Setelah itu, Anda dapat membuat lingkungan Conda dengan menjalankan perintah di bawah ini pada/terminal
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # sub path .devcontainer hanya berlaku untuk pengaturan Codespace saja
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
 Lihat [panduan lingkungan Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) jika mengalami masalah.
 
-### Menggunakan Visual Studio Code dengan ekstensi dukungan Python
+### Menggunakan Visual Studio Code dengan Ekstensi Dukungan Python
 
-Kami menyarankan menggunakan editor [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) dengan ekstensi [dukungan Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) yang terpasang untuk kursus ini. Namun, ini hanyalah rekomendasi, bukan persyaratan mutlak.
+Kami menyarankan penggunaan editor [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) dengan [ekstensi dukungan Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) yang terinstal untuk kursus ini. Namun, ini hanya rekomendasi, bukan persyaratan mutlak
 
-> **Catatan**: Saat membuka repositori kursus di VS Code, Anda bisa mengatur proyek dalam container. Hal ini karena adanya direktori istimewa [`.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) dalam repositori kursus. Akan dijelaskan lebih lanjut nanti.
+> **Catatan**: Dengan membuka repositori kursus di VS Code, Anda memiliki opsi untuk menyiapkan proyek di dalam kontainer. Ini dimungkinkan karena adanya direktori [khusus `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) di dalam repositori kursus. Informasi lebih lanjut akan dibahas nanti.
 
-> **Catatan**: Setelah Anda clone dan buka direktori di VS Code, biasanya akan otomatis menyarankan memasang ekstensi dukungan Python.
+> **Catatan**: Setelah Anda mengklon dan membuka direktori di VS Code, VS Code akan otomatis menyarankan Anda untuk menginstal ekstensi dukungan Python.
 
-> **Catatan**: Jika VS Code menyarankan membuka ulang repositori dalam container, tolak permintaan ini jika ingin memakai versi Python yang dipasang secara lokal.
+> **Catatan**: Jika VS Code menyarankan Anda membuka ulang repositori di dalam kontainer, tolak permintaan ini agar dapat menggunakan versi Python yang terinstal secara lokal.
 
 ### Menggunakan Jupyter di Browser
 
-Anda juga bisa bekerja pada proyek menggunakan lingkungan [Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) langsung di browser Anda. Baik Jupyter klasik maupun [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) menyediakan lingkungan pengembangan yang menyenangkan dengan fitur seperti auto-completion, penyorotan kode, dll.
+Anda juga dapat mengerjakan proyek menggunakan [lingkungan Jupyter](https://jupyter.org?WT.mc_id=academic-105485-koreyst) langsung di browser. Jupyter klasik maupun [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) menyediakan lingkungan pengembangan yang cukup nyaman, dengan fitur seperti pelengkapan otomatis, penyorotan kode, dan sebagainya.
 
-Untuk memulai Jupyter secara lokal, buka terminal/command line, masuk ke direktori kursus, dan jalankan:
+Untuk memulai Jupyter secara lokal, buka terminal/baris perintah, navigasikan ke direktori kursus, lalu jalankan:
 
 ```bash
 jupyter notebook
@@ -177,59 +172,58 @@ atau
 jupyterhub
 ```
 
-Ini akan memulai instance Jupyter dan URL aksesnya akan ditampilkan dalam jendela command line.
+Ini akan memulai instans Jupyter, dan URL untuk mengaksesnya akan ditampilkan di jendela baris perintah.
 
-Setelah mengakses URL, Anda akan melihat garis besar kursus dan bisa menavigasi ke file `*.ipynb` mana saja. Misalnya, `08-building-search-applications/python/oai-solution.ipynb`.
+Setelah mengakses URL tersebut, Anda akan melihat garis besar kursus dan dapat menavigasi ke file `*.ipynb` mana pun. Misalnya, `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Menjalankan dalam container
+### Menjalankan di dalam Kontainer
 
-Alternatif selain mengatur semuanya di komputer atau Codespace Anda adalah menggunakan [container](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Folder `.devcontainer` khusus dalam repositori kursus memungkinkan VS Code mengatur proyek dalam container. Di luar Codespaces, ini memerlukan instalasi Docker, dan memang cukup rumit, jadi kami hanya menyarankan ini bagi yang berpengalaman dengan container.
+Alternatif untuk menyiapkan semuanya di komputer atau Codespace Anda adalah menggunakan [kontainer](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Folder khusus `.devcontainer` di dalam repositori kursus memungkinkan VS Code menyiapkan proyek di dalam kontainer. Di luar Codespaces, Anda perlu menginstal Docker. Terus terang, prosesnya cukup merepotkan, jadi kami hanya menyarankannya kepada mereka yang berpengalaman menggunakan kontainer.
 
-Salah satu cara terbaik menjaga keamanan kunci API Anda saat menggunakan GitHub Codespaces adalah memanfaatkan Codespace Secrets. Silakan ikuti panduan [pengelolaan secret di Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) ini untuk mempelajari lebih lanjut.
+Salah satu cara terbaik untuk menjaga keamanan kunci API saat menggunakan GitHub Codespaces adalah dengan menggunakan Codespace Secrets. Silakan ikuti [panduan pengelolaan secrets Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) untuk mempelajari lebih lanjut.
 
 
 ## Pelajaran dan Persyaratan Teknis
 
-Kursus ini memiliki pelajaran "Belajar" yang menjelaskan konsep Generative AI dan pelajaran "Bangun" dengan contoh kode langsung dalam **Python** dan **TypeScript** jika memungkinkan.
+Kursus ini memiliki pelajaran "Learn" yang menjelaskan konsep AI Generatif dan pelajaran "Build" dengan contoh kode praktik langsung dalam **Python** dan **TypeScript** jika memungkinkan.
 
-Untuk pelajaran coding, kami menggunakan Azure OpenAI di Microsoft Foundry. Anda butuh langganan Azure dan kunci API. Akses terbuka - tanpa aplikasi, jadi Anda bisa [membuat sumber daya Microsoft Foundry dan menerapkan model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) untuk mendapatkan endpoint dan kunci.
+Untuk pelajaran pemrograman, kami menggunakan Azure OpenAI di Microsoft Foundry. Anda memerlukan langganan Azure dan kunci API. Aksesnya terbuka—tidak perlu mengajukan permohonan—jadi Anda dapat [membuat sumber daya Microsoft Foundry dan menerapkan model](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) untuk mendapatkan endpoint dan kunci Anda.
 
-Setiap pelajaran coding juga menyertakan file `README.md` di mana Anda bisa melihat kode dan output tanpa perlu menjalankan apa pun.
+Setiap pelajaran pemrograman juga menyertakan file `README.md` yang dapat digunakan untuk melihat kode dan keluarannya tanpa menjalankan apa pun.
 
-## Menggunakan Azure OpenAI Service untuk pertama kali
+## Menggunakan Azure OpenAI Service untuk Pertama Kalinya
 
-Jika ini kali pertama Anda bekerja dengan layanan Azure OpenAI, silakan ikuti panduan ini tentang cara [membuat dan menerapkan sumber daya Azure OpenAI Service.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Jika ini pertama kalinya Anda menggunakan Azure OpenAI Service, ikuti panduan ini untuk mengetahui cara [membuat dan menerapkan sumber daya Azure OpenAI Service.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## Menggunakan OpenAI API untuk pertama kali
+## Menggunakan OpenAI API untuk Pertama Kalinya
 
-Jika ini kali pertama Anda bekerja dengan OpenAI API, silakan ikuti panduan cara [membuat dan menggunakan Interface.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Jika ini pertama kalinya Anda menggunakan OpenAI API, ikuti panduan tentang cara [membuat dan menggunakan Interface.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Bertemu Pelajar Lain
+## Bertemu dengan Peserta Lain
 
-Kami telah membuat saluran di [server Discord komunitas AI resmi](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) untuk bertemu pelajar lain. Ini adalah cara yang bagus untuk berjejaring dengan pengusaha, pembangun, pelajar, dan siapa pun yang ingin meningkatkan kemampuan di Generative AI.
+Kami telah membuat kanal di [server Discord Komunitas AI resmi kami](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) agar Anda dapat bertemu dengan peserta lain. Ini cara yang bagus untuk menjalin koneksi dengan wirausahawan, kreator, pelajar, dan siapa pun yang ingin meningkatkan kemampuan di bidang AI Generatif.
 
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Bergabung dengan kanal Discord](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Tim proyek juga akan ada di server Discord ini untuk membantu para pelajar.
+Tim proyek juga akan hadir di server Discord ini untuk membantu peserta.
 
 ## Berkontribusi
 
-Kursus ini adalah inisiatif open-source. Jika Anda melihat area yang bisa diperbaiki atau ada masalah, silakan buat [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) atau laporkan [isu GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Kursus ini merupakan inisiatif sumber terbuka. Jika Anda melihat hal yang dapat ditingkatkan atau menemukan masalah, silakan buat [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) atau laporkan [masalah di GitHub](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Tim proyek akan memantau semua kontribusi. Berkontribusi pada open source adalah cara luar biasa membangun karier Anda dalam Generative AI.
+Tim proyek akan memantau semua kontribusi. Berkontribusi pada proyek sumber terbuka adalah cara yang luar biasa untuk membangun karier di bidang AI Generatif.
 
-Kebanyakan kontribusi mengharuskan Anda menyetujui Contributor License Agreement (CLA) yang menyatakan Anda berhak dan benar-benar memberikan kami hak menggunakan kontribusi Anda. Untuk detail, kunjungi [situs CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Sebagian besar kontribusi mengharuskan Anda menyetujui Contributor License Agreement (CLA) yang menyatakan bahwa Anda berhak memberikan, dan memang memberikan, hak kepada kami untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi [situs CLA, Contributor License Agreement](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Penting: saat menerjemahkan teks di repo ini, pastikan Anda tidak menggunakan terjemahan mesin. Kami akan memverifikasi terjemahan melalui komunitas, jadi harap hanya jadi relawan untuk terjemahan dalam bahasa yang Anda kuasai.
+Penting: saat menerjemahkan teks di repo ini, pastikan Anda tidak menggunakan terjemahan mesin. Kami akan memverifikasi terjemahan melalui komunitas, jadi silakan menjadi sukarelawan hanya untuk bahasa yang Anda kuasai.
 
+Saat Anda mengirimkan pull request, bot CLA akan secara otomatis menentukan apakah Anda perlu memberikan CLA dan menandai PR dengan semestinya (misalnya, label atau komentar). Cukup ikuti instruksi yang diberikan bot. Anda hanya perlu melakukannya sekali untuk semua repositori kami yang menggunakan CLA.
 
-Ketika Anda mengirim pull request, sebuah CLA-bot akan secara otomatis menentukan apakah Anda perlu menyediakan CLA dan menghias PR dengan tepat (misalnya, label, komentar). Cukup ikuti instruksi yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali di semua repositori yang menggunakan CLA kami.
+Proyek ini telah mengadopsi [Kode Etik Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Untuk informasi lebih lanjut, baca FAQ Kode Etik atau hubungi [Email opencode](mailto:opencode@microsoft.com) jika memiliki pertanyaan atau komentar tambahan.
 
-Proyek ini telah mengadopsi [Kode Etik Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Untuk informasi lebih lanjut, baca FAQ Kode Etik atau hubungi [Email opencode](opencode@microsoft.com) untuk pertanyaan atau komentar tambahan.
+## Mari Mulai
 
-## Mari kita Mulai
-
-Sekarang setelah Anda menyelesaikan langkah-langkah yang diperlukan untuk menyelesaikan kursus ini, mari kita mulai dengan mendapatkan [pengenalan tentang Generative AI dan LLMs](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Setelah menyelesaikan langkah-langkah yang diperlukan untuk mengikuti kursus ini, mari kita mulai dengan mendapatkan [pengantar tentang AI Generatif dan LLM](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

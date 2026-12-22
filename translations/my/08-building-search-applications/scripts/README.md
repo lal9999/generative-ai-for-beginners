@@ -1,34 +1,34 @@
-# အသံနှင့် စာသားပြောင်းခြင်း ဒေတာ ပြင်ဆင်ခြင်း
+# စာသားမှတ်တမ်းဒေတာ ပြင်ဆင်ခြင်း
 
-အသံနှင့် စာသားပြောင်းခြင်း ဒေတာ ပြင်ဆင်ရေး စကရစ်ပတ်များသည် YouTube ဗီဒီယိုမှ အသံစာတမ်းများကို ဒေါင်းလုပ်လုပ်ပြီး Semantic Search with OpenAI Embeddings and Functions နမူနာနှင့် အသုံးပြုနိုင်ရန် ပြင်ဆင်ပေးသည်။
+စာသားမှတ်တမ်းဒေတာ ပြင်ဆင်ရေး script များသည် YouTube ဗီဒီယိုများ၏ စာသားမှတ်တမ်းများကို ဒေါင်းလုဒ်လုပ်ပြီး Semantic Search with OpenAI Embeddings and Functions နမူနာတွင် အသုံးပြုနိုင်ရန် ပြင်ဆင်ပေးသည်။
 
-အသံနှင့် စာသားပြောင်းခြင်း ဒေတာ ပြင်ဆင်ရေး စကရစ်ပတ်များကို Windows 11 နောက်ဆုံးထွက် မိတ်ဆက်မှုများ၊ macOS Ventura နှင့် Ubuntu 22.04 (နှင့်အထက်) တွင် စမ်းသပ်ပြီးဖြစ်သည်။
+စာသားမှတ်တမ်းဒေတာ ပြင်ဆင်ရေး script များကို Windows 11၊ macOS Ventura နှင့် Ubuntu 22.04 ၏ နောက်ဆုံးထွက်ဗားရှင်းများတွင် စမ်းသပ်ထားပြီး (နှင့်အထက်).
 
-## လိုအပ်သော Azure OpenAI ဝန်ဆောင်မှု အရင်းအမြစ်များ ဖန်တီးခြင်း
+## လိုအပ်သော Azure OpenAI Service အရင်းအမြစ်များ ဖန်တီးခြင်း
 
 > [!IMPORTANT]
-> OpenAI နှင့် တွဲဖက်အသုံးပြုမှု အတွက် သေချာစေရန် Azure CLI ကို နောက်ဆုံးဗားရှင်းသို့‌မြှင့်တင်ရန် အကြံပြုပါသည်။
-> ကြည့်ရှုရန် [စာတမ်းများ](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> OpenAI နှင့် ကိုက်ညီမှုရှိစေရန် Azure CLI ကို နောက်ဆုံးဗားရှင်းသို့ အပ်ဒိတ်လုပ်ရန် အကြံပြုပါသည်။
+> ကြည့်ရှုရန် [စာရွက်စာတမ်း](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Resource group တစ်ခု ဖန်တီးပါ
+1. အရင်းအမြစ်အုပ်စုတစ်ခု ဖန်တီးပါ
 
 > [!NOTE]
-> ဤညွှန်ကြားချက်များတွင် East US တွင်ရှိသည့် "semantic-video-search" ဟုအမည်ရသော resource group ကို အသုံးပြုထားသည်။
-> Resource group အမည်ကို ပြောင်းနိုင်သော်လည်း အရင်းအမြစ်များ၏ တည်နေရာကိုပြောင်းလဲသည့်အခါ 
-> [မော်ဒယ် ရရှိနိုင်မှုဇယား](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst) ကိုစစ်ဆေးပါ။
+> ဤညွှန်ကြားချက်များတွင် East US ရှိ "semantic-video-search" ဟု အမည်ပေးထားသော အရင်းအမြစ်အုပ်စုကို အသုံးပြုထားပါသည်။
+> အရင်းအမြစ်အုပ်စု၏အမည်ကို ပြောင်းလဲနိုင်သော်လည်း အရင်းအမြစ်များအတွက် တည်နေရာကို ပြောင်းလဲသည့်အခါ 
+> စစ်ဆေးရန် [မော်ဒယ်ရရှိနိုင်မှုဇယား](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Azure OpenAI Service အရင်းအမြစ် တစ်ခု ဖန်တီးပါ။
+1. Azure OpenAI Service အရင်းအမြစ်တစ်ခု ဖန်တီးပါ။
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. ဤလျှောက်လွှာတွင် အသုံးပြုရန် endpoint နှင့် key များ ရယူပါ
+1. ဤအပလီကေးရှင်းတွင် အသုံးပြုရန် endpoint နှင့် key များကို ရယူပါ။
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. အောက်ပါ မော်ဒယ်များကို တပ်ဆင်ပါ -
-   - `text-embedding-ada-002` ဗားရှင်း `2` သို့မဟုတ် များ၍ `text-embedding-ada-002` ဟုအမည်ပေးထားသည်။
-   - `gpt-5-mini` ဟုအမည်ပေးထားသည်။
+1. အောက်ပါမော်ဒယ်များကို deploy လုပ်ပါ:
+   - `text-embedding-3-small` ဗားရှင်း `1`၊ အမည်မှာ `text-embedding-3-small`
+   - `gpt-5-mini` အမည်မှာ `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## လိုအပ်သော ဆော့ဖ်ဝဲများ
+## လိုအပ်သော ဆော့ဖ်ဝဲ
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) သို့မဟုတ် ပိုမိုမူလတန်း
+- [Python 3.12 သို့မဟုတ် နောက်ပိုင်းဗားရှင်း](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); ပတ်ဝန်းကျင်အသစ်အတွက် Python 3.14.11 ကို အသုံးပြုရန် အကြံပြုပါသည်။
 
-## ပတ်ဝန်းကျင်အပြောင်းအလဲများ
+## ပတ်ဝန်းကျင် variable များ
 
-YouTube အသံနှင့် စာသားပြောင်းခြင်း ဒေတာ ပြင်ဆင်ရေး စကရစ်ပတ်များ လုပ်ဆောင်ရန် အောက်ပါ ပတ်ဝန်းကျင်အပြောင်းအလဲများ လိုအပ်သည်။
+YouTube စာသားမှတ်တမ်းဒေတာ ပြင်ဆင်ရေး script များကို လုပ်ဆောင်ရန် အောက်ပါပတ်ဝန်းကျင် variable များ လိုအပ်ပါသည်။
 
-### Windows ပေါ်တွင်
+### Windows တွင်
 
-ပတ်ဝန်းကျင်အပြောင်းအလဲများကို သင်၏ `user` ပတ်ဝန်းကျင်အပြောင်းအလဲများထဲ ထည့်သွင်းရန် အကြံပြုပါသည်။
-`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` အား [USER] အတွက် > `New` သို့သွားပါ။
+variable များကို သင့် `user` ပတ်ဝန်းကျင် variable များထဲသို့ ထည့်ရန် အကြံပြုပါသည်။
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` အတွက် [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- ပတ်ဝန်းကျင်အပြောင်းအလဲများကို သင့် PowerShell profile ထဲသို့ ထည့်နိုင်သည်။
+### Linux နှင့် macOS တွင်
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<သင့် Azure OpenAI Service API key>"
-$env:AZURE_OPENAI_ENDPOINT = "<သင့် Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<သင့် Azure OpenAI Service model deployment name>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<သင့် Google developer API key>"
-``` -->
-
-### Linux နှင့် macOS ပေါ်တွင်
-
-အောက်ပါ export များကို သင့် `~/.bashrc` သို့မဟုတ် `~/.zshrc` ဖိုင်ထဲသို့ ထည့်သွင်းရန် အကြံပြုပါသည်။
+အောက်ပါ export များကို သင့် `~/.bashrc` သို့မဟုတ် `~/.zshrc` ဖိုင်ထဲသို့ ထည့်ရန် အကြံပြုပါသည်။
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## လိုအပ်သော Python စာကြည့်တိုက်များ ထည့်သွင်းခြင်း
+## လိုအပ်သော Python library များကို ထည့်သွင်းပါ
 
-1. [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) ကို မတပ်ဆင်ရသေးလျှင် ထည့်သွင်းပါ။
-1. `Terminal` ပြကြည့်သောပြတင်းပေါက်မှ သင်နှစ်သက်ရာ repo ဖိုင်ဒါသို့ နမူနာကို clone ယူပါ။
+ဒေတာပြင်ဆင်ရေး script များကို ဤ repository တွင် ထည့်သွင်းထားပြီးဖြစ်သောကြောင့် သီးခြားနမူနာ repository တစ်ခုကို clone လုပ်ရန် မလိုအပ်ပါ။ Repository ၏ ပင်မဖိုလ်ဒါမှ scripts ဖိုလ်ဒါသို့ ဝင်ပြီး virtual environment တစ်ခု ဖန်တီးပါ။
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. `data_prep` ဖိုလ်ဒါသို့ သွားရောက်ပါ။
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Python virtual environment တစ်ခု ဖန်တီးပါ။
-
-    Windows ပေါ်တွင် -
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS နှင့် Linux ပေါ်တွင် -
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Python virtual environment ကို သွားရာ activation လုပ်ပါ။
-
-   Windows ပေါ်တွင် -
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS နှင့် Linux ပေါ်တွင် -
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. လိုအပ်သော စာကြည့်တိုက်များ ထည့်သွင်းပါ။
-
-   Windows ပေါ်တွင် -
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS နှင့် Linux ပေါ်တွင် -
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## YouTube အသံနှင့် စာသားပြောင်းခြင်း ဒေတာ ပြင်ဆင်ရေး စကရစ်ပတ်များ လုပ်ဆောင်ခြင်း
-
-### Windows ပေါ်တွင်
+Windows တွင်:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### macOS နှင့် Linux ပေါ်တွင်
+macOS နှင့် Linux တွင်:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## YouTube စာသားမှတ်တမ်းဒေတာ ပြင်ဆင်ရေး script များကို လုပ်ဆောင်ပါ
+
+သင့် operating system အတွက် သက်ဆိုင်ရာ command ကို `08-building-search-applications/scripts` ဖိုလ်ဒါမှ လုပ်ဆောင်ပါ။ Script များသည် YouTube Data API နှင့် Azure OpenAI ကို ခေါ်ဆိုအသုံးပြုသဖြင့် ကုန်ကျစရိတ်များ ကျသင့်နိုင်ပါသည်။
+
+### Windows တွင်
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### macOS နှင့် Linux တွင်
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+သုံးမိနစ်စာ ရှာဖွေရေးအညွှန်းကို ရေးသားသိမ်းဆည်းမည့်နေရာမှာ `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

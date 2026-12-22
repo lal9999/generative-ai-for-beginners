@@ -135,8 +135,8 @@ def sanitize_prompt_input(value: str, max_length: int = 1000, strict: bool = Fal
         sanitized = re.sub(pattern, "", sanitized, flags=re.IGNORECASE | re.DOTALL)
 
     if strict:
-        # In strict mode, only allow safe characters
-        sanitized = re.sub(r"[^\w\s,.\'\"-?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
+        # In strict mode, only allow safe characters (the hyphen is escaped, not a range)
+        sanitized = re.sub(r"[^\w\s,.\'\"\-/?!@#$%&*()+=:;]", "", sanitized, flags=re.UNICODE)
 
     # Normalize line endings and collapse runs of spaces to a single space, but
     # preserve the newlines and tabs deliberately kept above so multi-line and
@@ -198,12 +198,13 @@ def validate_url(url: str, require_https: bool = True) -> str:
     # (e.g. http://localhost:11434, http://127.0.0.1:1234/v1) validate correctly.
     # The port is restricted to ASCII digits and checked against the valid TCP
     # range below, matching what standard-library URL parsing accepts.
+    # A query or fragment may follow the host and port without a path.
     if require_https:
-        match = re.match(r"^https://[a-zA-Z0-9.-]+(?::([0-9]{1,5}))?(?:/[^\s]*)?$", url)
+        match = re.match(r"^https://[a-zA-Z0-9.-]+(?::([0-9]{1,5}))?(?:[/?#][^\s]*)?$", url)
         if not match:
             raise ValueError(f"Invalid HTTPS URL: {url}")
     else:
-        match = re.match(r"^https?://[a-zA-Z0-9.-]+(?::([0-9]{1,5}))?(?:/[^\s]*)?$", url)
+        match = re.match(r"^https?://[a-zA-Z0-9.-]+(?::([0-9]{1,5}))?(?:[/?#][^\s]*)?$", url)
         if not match:
             raise ValueError(f"Invalid URL: {url}")
 

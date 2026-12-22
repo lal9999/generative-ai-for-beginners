@@ -1,34 +1,34 @@
-# Príprava dát pre prepis
+# Príprava dát na prepis
 
-Skripty na prípravu dát pre prepis sťahujú prepisy videí z YouTube a pripravujú ich na použitie so vzorcom Semantic Search with OpenAI Embeddings and Functions.
+Skripty na prípravu dát na prepis sťahujú prepisy videí zo služby YouTube a pripravujú ich na použitie v ukážke sémantického vyhľadávania pomocou vkladania a funkcií OpenAI.
 
-Skripty na prípravu dát pre prepis boli testované na najnovších verziách Windows 11, macOS Ventura a Ubuntu 22.04 (a vyššie).
+Skripty na prípravu dát na prepis boli testované v najnovších vydaniach systémov Windows 11, macOS Ventura a Ubuntu 22.04 (a novších).
 
-## Vytvorenie požadovaných zdrojov služby Azure OpenAI Service
+## Vytvorenie požadovaných prostriedkov Azure OpenAI Service
 
 > [!IMPORTANT]
-> Odporúčame aktualizovať Azure CLI na najnovšiu verziu, aby bola zabezpečená kompatibilita s OpenAI
-> Pozrite si [Dokumentáciu](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Odporúčame aktualizovať Azure CLI na najnovšiu verziu, aby sa zaistila kompatibilita s OpenAI
+> Pozrite si [dokumentáciu](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Vytvorte skupinu zdrojov
+1. Vytvorte skupinu prostriedkov
 
 > [!NOTE]
-> Pre tieto pokyny používame skupinu zdrojov s názvom "semantic-video-search" v regióne East US.
-> Môžete zmeniť názov skupiny zdrojov, ale pri zmene lokácie zdrojov,
+> V týchto pokynoch používame skupinu prostriedkov s názvom „semantic-video-search“ vo východnej časti USA.
+> Názov skupiny prostriedkov môžete zmeniť, ale pri zmene umiestnenia prostriedkov 
 > skontrolujte [tabuľku dostupnosti modelov](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Vytvorte zdroj služby Azure OpenAI Service.
+1. Vytvorte prostriedok Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Získajte endpoint a kľúče na použitie v tejto aplikácii
+1. Získajte koncový bod a kľúče na použitie v tejto aplikácii
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Nasadzujte nasledujúce modely:
-   - `text-embedding-ada-002` verzia `2` alebo vyššia, pomenovaný `text-embedding-ada-002`
-   - `gpt-5-mini` pomenovaný `gpt-5-mini`
+1. Nasaďte nasledujúce modely:
+   - `text-embedding-3-small` vo verzii `1`, s názvom `text-embedding-3-small`
+   - `gpt-5-mini` s názvom `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Potrebný softvér
+## Požadovaný softvér
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) alebo vyšší
+- [Python 3.12 alebo novší](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); pre nové prostredie sa odporúča Python 3.14.11.
 
 ## Premenné prostredia
 
-Na spustenie skriptov na prípravu dát pre prepis YouTube sú potrebné nasledujúce premenné prostredia.
+Na spustenie skriptov na prípravu dát na prepis z YouTube sú potrebné nasledujúce premenné prostredia.
 
-### Vo Windows
+### V systéme Windows
 
-Odporúča sa pridať premenné do vašich používateľských premenných prostredia.
-`Windows Štart` > `Upraviť premenné systému` > `Premenné prostredia` > `Používateľské premenné` pre [USER] > `Nové`.
+Odporúčame pridať premenné do vašich `user` premenných prostredia.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` pre [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- Môžete pridať premenné prostredia do vášho PowerShell profilu.
+### V systémoch Linux a macOS
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<váš Azure OpenAI Service API kľúč>"
-$env:AZURE_OPENAI_ENDPOINT = "<váš Azure OpenAI Service endpoint>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<váš názov nasadenia modelu Azure OpenAI Service>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<váš Google developer API kľúč>"
-``` -->
-
-### V Linuxe a macOS
-
-Odporúča sa pridať nasledujúce exporty do súboru `~/.bashrc` alebo `~/.zshrc`.
+Odporúčame pridať nasledujúce príkazy export do `~/.bashrc` alebo do `~/.zshrc` súboru.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Inštalácia požadovaných Python knižníc
+## Inštalácia požadovaných knižníc Pythonu
 
-1. Nainštalujte [git klienta](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), ak ešte nie je nainštalovaný.
-1. Z terminálu sklonujte vzorový projekt do vášho preferovaného priečinka.
+Skripty na prípravu dát sú súčasťou tohto úložiska; samostatné ukážkové úložisko nemusíte klonovať. V koreňovom priečinku úložiska prejdite do priečinka scripts a vytvorte virtuálne prostredie.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
-
-1. Prejdite do priečinka `data_prep`.
-
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
-
-1. Vytvorte virtuálne prostredie Pythonu.
-
-    Vo Windows:
-
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Na macOS a Linuxe:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktivujte virtuálne prostredie Pythonu.
-
-   Vo Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Na macOS a Linuxe:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Nainštalujte požadované knižnice.
-
-   Vo Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Na macOS a Linuxe:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Spustenie skriptov na prípravu dát pre prepis YouTube
-
-### Vo Windows
+V systéme Windows:
 
 ```powershell
-.\transcripts_prepare.ps1
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### Na macOS a Linuxe
+V systémoch macOS a Linux:
 
 ```bash
-./transcripts_prepare.sh
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+## Spustenie skriptov na prípravu dát na prepis z YouTube
+
+Spustite príkaz pre svoj operačný systém z priečinka `08-building-search-applications/scripts` . Skripty volajú rozhranie YouTube Data API a službu Azure OpenAI, čo môže byť spoplatnené.
+
+### V systéme Windows
+
+```powershell
+.\prepare_transcripts_ai_show.ps1
+```
+
+### V systémoch macOS a Linux
+
+```bash
+./prepare_transcripts_ai_show.sh
+```
+
+Index vyhľadávania s trojminútovým rozsahom sa zapisuje do `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

@@ -1,19 +1,19 @@
-# Προετοιμασία δεδομένων μεταγραφής
+# Προετοιμασία δεδομένων απομαγνητοφώνησης
 
-Τα σενάρια προετοιμασίας δεδομένων μεταγραφής κατεβάζουν τα απομαγνητοφωνημένα κείμενα βίντεο από το YouTube και τα προετοιμάζουν για χρήση με το δείγμα Αναζήτησης Σημασιολογίας με OpenAI Embeddings και Λειτουργίες.
+Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης κατεβάζουν απομαγνητοφωνήσεις βίντεο YouTube και τις προετοιμάζουν για χρήση με το δείγμα Semantic Search with OpenAI Embeddings and Functions.
 
-Τα σενάρια προετοιμασίας δεδομένων μεταγραφής έχουν δοκιμαστεί στις τελευταίες εκδόσεις των Windows 11, macOS Ventura και Ubuntu 22.04 (και νεότερα).
+Τα σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης έχουν δοκιμαστεί στις πιο πρόσφατες εκδόσεις των Windows 11, macOS Ventura και Ubuntu 22.04 (και νεότερες).
 
 ## Δημιουργία απαιτούμενων πόρων Azure OpenAI Service
 
 > [!IMPORTANT]
-> Σας προτείνουμε να ενημερώσετε το Azure CLI στην τελευταία έκδοση για να εξασφαλίσετε συμβατότητα με το OpenAI
-> Δείτε [Documentation](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Σας προτείνουμε να ενημερώσετε το Azure CLI στην πιο πρόσφατη έκδοση, για να διασφαλίσετε τη συμβατότητα με το OpenAI
+> Δείτε [την τεκμηρίωση](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Δημιουργήστε μια ομάδα πόρων
 
 > [!NOTE]
-> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με όνομα "semantic-video-search" στην Ανατολική Αμερική.
+> Για αυτές τις οδηγίες χρησιμοποιούμε την ομάδα πόρων με όνομα «semantic-video-search» στις Ανατολικές ΗΠΑ.
 > Μπορείτε να αλλάξετε το όνομα της ομάδας πόρων, αλλά όταν αλλάζετε την τοποθεσία των πόρων, 
 > ελέγξτε τον [πίνακα διαθεσιμότητας μοντέλων](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Πάρτε το endpoint και τα κλειδιά για χρήση σε αυτήν την εφαρμογή
+1. Λάβετε το τελικό σημείο και τα κλειδιά για χρήση σε αυτήν την εφαρμογή
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -37,17 +37,17 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-1. Αναπτύξτε τα παρακάτω μοντέλα:
-   - `text-embedding-ada-002` έκδοση `2` ή μεγαλύτερη, με όνομα `text-embedding-ada-002`
+1. Αναπτύξτε τα ακόλουθα μοντέλα:
+   - `text-embedding-3-small` έκδοση `1`, με όνομα `text-embedding-3-small`
    - `gpt-5-mini` με όνομα `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Απαραίτητο λογισμικό
+## Απαιτούμενο λογισμικό
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) ή νεότερο
+- [Python 3.12 ή νεότερη έκδοση](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)· Συνιστάται η Python 3.14.11 για ένα νέο περιβάλλον.
 
 ## Μεταβλητές περιβάλλοντος
 
-Οι παρακάτω μεταβλητές περιβάλλοντος είναι απαραίτητες για την εκτέλεση των σεναρίων προετοιμασίας δεδομένων μεταγραφής YouTube.
+Για την εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube απαιτούνται οι ακόλουθες μεταβλητές περιβάλλοντος.
 
-### Σε Windows
+### Στα Windows
 
-Συνιστάται να προσθέσετε τις μεταβλητές στις μεταβλητές περιβάλλοντος του `user`.
-`Έναρξη Windows` > `Επεξεργασία μεταβλητών συστήματος` > `Μεταβλητές περιβάλλοντος` > `Μεταβλητές χρήστη` για [USER] > `Νέο`.
+Συνιστάται να προσθέσετε τις μεταβλητές στις `user` μεταβλητές περιβάλλοντος.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` για [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Μπορείτε να προσθέσετε τις μεταβλητές περιβάλλοντος στο προφίλ του PowerShell σας.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<το κλειδί API της υπηρεσίας Azure OpenAI σας>"
-$env:AZURE_OPENAI_ENDPOINT = "<το endpoint της υπηρεσίας Azure OpenAI σας>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<το όνομα ανάπτυξης μοντέλου Azure OpenAI σας>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<το κλειδί API προγραμματιστή Google σας>"
-``` -->
 
 ### Σε Linux και macOS
 
-Συνιστάται να προσθέσετε τις παρακάτω εξαγωγές στο αρχείο `~/.bashrc` ή `~/.zshrc`.
+Συνιστάται να προσθέσετε τις ακόλουθες εντολές export στο `~/.bashrc` ή `~/.zshrc` αρχείο.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Εγκατάσταση των απαραίτητων βιβλιοθηκών Python
+## Εγκατάσταση των απαιτούμενων βιβλιοθηκών Python
 
-1. Εγκαταστήστε τον [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) αν δεν είναι ήδη εγκατεστημένος.
-1. Από ένα παράθυρο `Τερματικού`, αντιγράψτε το δείγμα στον προτιμώμενο φάκελο αποθετηρίου σας.
+Τα σκριπτ προετοιμασίας δεδομένων περιλαμβάνονται σε αυτό το αποθετήριο· δεν χρειάζεται να κλωνοποιήσετε ξεχωριστό αποθετήριο δείγματος. Από τη ρίζα του αποθετηρίου, μεταβείτε στον φάκελο scripts και δημιουργήστε ένα εικονικό περιβάλλον.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Σε Windows:
 
-1. Μεταβείτε στον φάκελο `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+Σε macOS και Linux:
 
-1. Δημιουργήστε ένα εικονικό περιβάλλον Python.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Σε Windows:
+## Εκτέλεση των σκριπτ προετοιμασίας δεδομένων απομαγνητοφώνησης YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Σε macOS και Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Ενεργοποιήστε το εικονικό περιβάλλον Python.
-
-   Σε Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Σε macOS και Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Εγκαταστήστε τις απαιτούμενες βιβλιοθήκες.
-
-   Σε Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Σε macOS και Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Εκτελέστε τα σενάρια προετοιμασίας δεδομένων μεταγραφής YouTube
+Εκτελέστε την εντολή για το λειτουργικό σας σύστημα από τον `08-building-search-applications/scripts` φάκελο. Τα σκριπτ καλούν το YouTube Data API και το Azure OpenAI, κάτι που ενδέχεται να επιφέρει χρεώσεις.
 
 ### Σε Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Σε macOS και Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Ο δείκτης αναζήτησης τριών λεπτών αποθηκεύεται στο `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

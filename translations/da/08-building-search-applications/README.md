@@ -89,7 +89,7 @@ Fra et matematisk perspektiv måler cosinus-similaritet cosinus til vinklen mell
 
 Næste trin er at lære at bygge en søgeapplikation ved hjælp af embeddings. Søgeapplikationen vil tillade studerende at søge efter en video ved at skrive et spørgsmål. Søgeapplikationen vil returnere en liste over videoer, der er relevante for spørgsmålet. Søgeapplikationen vil også returnere et link til det sted i videoen, hvor svaret på spørgsmålet findes.
 
-Denne løsning er bygget og testet på Windows 11, macOS og Ubuntu 22.04 ved brug af Python 3.10 eller senere. Du kan downloade Python fra [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Brug Python 3.12 eller nyere til denne løsning; Python 3.14.11 anbefales til et nyt miljø. Følg den [lokale opsætningsvejledning](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) på Windows, macOS eller Linux, og installér denne lektions afhængigheder i et separat miljø.
 
 ## Opgave - byg en søgeapplikation, så studerende kan bruge den
 
@@ -141,9 +141,9 @@ Fra Azure Cloud Shell skal du køre følgende kommando for at implementere OpenA
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

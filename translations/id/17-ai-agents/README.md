@@ -1,246 +1,438 @@
-[![Model Open Source](../../../translated_images/id/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![Video pelajaran agen AI (direkam sebelum pembaruan Desember 2026 ini)](../../../translated_images/id/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# Membangun agen AI
 
 ## Pendahuluan
 
-AI Agents merupakan perkembangan menarik dalam AI Generatif, memungkinkan Large Language Models (LLMs) berkembang dari asisten menjadi agen yang mampu mengambil tindakan. Kerangka kerja AI Agent memungkinkan pengembang membuat aplikasi yang memberi LLM akses ke alat dan manajemen status. Kerangka kerja ini juga meningkatkan visibilitas, memungkinkan pengguna dan pengembang memantau tindakan yang direncanakan oleh LLM, sehingga meningkatkan pengelolaan pengalaman.
+Agen AI menggabungkan model bahasa dengan alat dan status percakapan. Alih-alih hanya
+menyarankan tindakan, agen dapat memilih alat yang tersedia, memeriksa hasilnya, lalu
+memutuskan tindakan berikutnya. Anda sebagai pengembang menentukan tindakan yang boleh dilakukannya.
 
-Pelajaran ini akan membahas area berikut:
+Pelajaran ini membahas tiga komponen penyusun yang saling melengkapi di platform Microsoft:
 
-- Memahami apa itu AI Agent - Apa sebenarnya AI Agent itu?
-- Menjelajahi lima kerangka kerja AI Agent yang berbeda - Apa yang membuatnya unik?
-- Menerapkan AI Agents ini ke berbagai kasus penggunaan - Kapan kita harus menggunakan AI Agents?
+- **Microsoft Agent Framework**: menulis dan mengatur agen dalam Python atau .NET.
+- **Foundry Agent Service**: menggunakan layanan terkelola untuk definisi agen, percakapan, dan alat.
+- **Microsoft Foundry Models**: menemukan dan menerapkan model yang dipanggil agen Anda.
 
-## Tujuan Pembelajaran
+Video aslinya memperkenalkan kerangka kerja yang lebih lama. Ikuti contoh di bawah untuk
+implementasi saat ini. Informasi produk dan paket diperiksa pada **4 Desember 2026**.
+
+## Tujuan pembelajaran
 
 Setelah mengikuti pelajaran ini, Anda akan dapat:
 
-- Menjelaskan apa itu AI Agents dan bagaimana mereka dapat digunakan.
-- Memahami perbedaan antara beberapa Kerangka Kerja AI Agent populer, dan bagaimana mereka berbeda.
-- Memahami bagaimana AI Agents berfungsi untuk membangun aplikasi dengan mereka.
+- Menjelaskan **LLM + status + alat** sebagai definisi agen.
+- Membangun agen Agent Framework dengan alat fungsi bertipe dan autentikasi Microsoft Entra ID.
+- Mempertahankan status percakapan dan mengoordinasikan beberapa agen.
+- Memilih antara menjalankan aplikasi agen sendiri dan menggunakan Foundry Agent Service.
+- Mengevaluasi perilaku agen serta melindungi alat dengan izin dan persetujuan manusia.
 
-## Apa Itu AI Agents?
+## Apa itu agen AI?
 
-AI Agents adalah bidang yang sangat menarik dalam dunia AI Generatif. Bersama dengan kegembiraan ini sering muncul kebingungan istilah dan penerapannya. Untuk menyederhanakan dan mencakup sebagian besar alat yang merujuk pada AI Agents, kami akan menggunakan definisi berikut:
+**Agen AI memungkinkan model bahasa besar (LLM) melakukan tugas dengan memberi mereka akses
+ke status dan alat.**
 
-AI Agents memungkinkan Large Language Models (LLMs) melakukan tugas dengan memberi mereka akses ke **status** dan **alat**.
+![Agen menggabungkan model bahasa, status percakapan, dan alat untuk bertindak berdasarkan permintaan pengguna.](../../../translated_images/id/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Model Agen](../../../translated_images/id/what-agent.21f2893bdfd01e6a.webp)
+**Model bahasa besar** - Model menafsirkan permintaan dan mengusulkan tindakan berikutnya.
+Contoh dalam katalog Foundry mencakup `gpt-5-mini` (versi `2025-08-07`),
+`gpt-5.4-mini` (versi `2026-03-17`) dan `Llama-3.3-70B-Instruct`. Model-model ini
+tersedia secara umum (GA) dalam
+[tabel siklus hidup model](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+Status GA tidak berarti model tersedia di setiap wilayah atau kompatibel dengan setiap alat. Pelajaran ini
+menggunakan default kursus, `gpt-5-mini`, yang diterapkan dengan nama pilihan Anda.
 
-Mari kita definisikan istilah-istilah ini:
+**Status** - Riwayat percakapan, hasil alat, dan data aplikasi memberi konteks
+untuk giliran berikutnya. Status tidak sama dengan pelatihan model, dan tidak
+otomatis bertahan setelah proses dimulai ulang.
 
-**Large Language Models** - Ini adalah model yang dirujuk sepanjang kursus ini seperti GPT-5, GPT-4o, dan Llama 3.3, dll.
+**Alat** - Fungsi, layanan pencarian, API, atau agen lain melakukan tugas tertentu.
+Model meminta pemanggilan alat; aplikasi atau layanan Anda yang menjalankannya.
+Memberi model sebuah alat tidak memberinya izin untuk melewati kontrol akses aplikasi Anda.
 
-**Status** - Ini merujuk pada konteks di mana LLM bekerja. LLM menggunakan konteks tindakan sebelumnya dan konteks sekarang, membimbing pengambilan keputusannya untuk tindakan berikutnya. Kerangka kerja AI Agent memungkinkan pengembang untuk mempertahankan konteks ini dengan lebih mudah.
+## Kapan menggunakan agen
 
-**Alat** - Untuk menyelesaikan tugas yang diminta pengguna dan dirancang oleh LLM, LLM membutuhkan akses ke alat. Beberapa contoh alat bisa berupa basis data, API, aplikasi eksternal, atau bahkan LLM lain!
+Agen berguna ketika langkah berikutnya bergantung pada informasi yang ditemukan selama tugas.
+Asisten pendidikan dapat mengambil panduan kursus, memeriksa prasyarat pelajaran, lalu
+mengajukan pertanyaan klarifikasi kepada pelajar. Agen dukungan dapat mendiagnosis masalah dan menyusun
+tiket untuk disetujui seseorang.
 
-Definisi ini diharapkan memberi Anda dasar yang baik ke depan saat kita melihat bagaimana mereka diimplementasikan. Mari jelajahi beberapa kerangka kerja AI Agent yang berbeda:
+Gunakan kode biasa untuk perhitungan tetap atau urutan yang dapat diprediksi. Gunakan pengambilan informasi dan satu
+pemanggilan model jika Anda hanya memerlukan jawaban yang didasarkan pada dokumen. Beberapa agen
+menambah latensi, biaya, dan potensi kegagalan: mulailah dengan satu agen dan tambahkan lainnya hanya jika ada alasan yang jelas.
 
-## LangChain Agents
+| Kebutuhan Anda | Titik awal yang sesuai | Yang Anda operasikan |
+| --- | --- | --- |
+| Python khusus/logika .NET, alur kerja eksplisit, dan alat lokal | Microsoft Agent Framework | Aplikasi, hosting, penyimpanan status, dan telemetri Anda |
+| Definisi agen terkelola, alat di sisi layanan, dan percakapan | Foundry Agent Service | Konfigurasi agen, akses, evaluasi, dan sumber daya yang terhubung; Foundry mengoperasikan layanan agen |
+| Aplikasi berbasis graf yang sudah ada atau ekosistem lain | Kerangka kerja lain, seperti LangGraph | Aplikasi dan integrasi kerangka kerja Anda; Foundry tetap dapat menyediakan model |
 
-[LangChain Agents](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) adalah implementasi dari definisi yang telah kami berikan di atas.
+Pilihan ini tidak saling meniadakan. Agent Framework dapat memanggil Foundry Agent Service,
+dan kode Agent Framework dapat dikemas sebagai agen yang dihosting Foundry.
 
-Untuk mengelola **status** , ia menggunakan fungsi bawaan yang disebut `AgentExecutor`. Fungsi ini menerima `agent` yang didefinisikan dan `tools` yang tersedia untuknya.
+## Microsoft Foundry Models
 
-`Agent Executor` juga menyimpan riwayat obrolan untuk memberikan konteks percakapan.
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+menyediakan katalog model dari Microsoft, OpenAI, dan penyedia lainnya. Periksa kartu
+model untuk mengetahui lisensi, siklus hidup, API yang didukung, pemanggilan alat, wilayah, dan harga.
+Jangan berasumsi bahwa mengganti nama model akan mempertahankan perilaku agen.
 
-![Langchain Agents](../../../translated_images/id/langchain-agents.edcc55b5d5c43716.webp)
+### Menerapkan model dan melakukan autentikasi
 
-LangChain menawarkan [katalog alat](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst) yang dapat diimpor ke aplikasi Anda agar LLM dapat mengaksesnya. Alat-alat ini dibuat oleh komunitas dan tim LangChain.
+1. Ikuti [penyiapan penyedia kursus](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   dan [panduan memulai cepat sumber daya Foundry](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   untuk membuat sumber daya dan proyek Foundry di langganan Azure Anda.
+2. Di [katalog Foundry](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   pilih `gpt-5-mini` dan terapkan menggunakan **Global Standard** yang tersedia.
+   Catat **nama penerapan**, bukan hanya ID model katalog.
+3. Salin **titik akhir proyek** dari halaman ikhtisar sambutan proyek Anda. Tampilannya seperti/Salin
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. Minta administrator menetapkan peran **Foundry User** sebelumnya (yang dahulu bernama **Azure AI User**) pada lingkup Foundry yang sesuai
+   untuk memanggil model dan agen. Membuat sumber daya atau penerapan memerlukan izin tambahan;
+   lihat [prasyarat panduan memulai cepat](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. Instal [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   jalankan `az login`, lalu pilih langganan yang dimaksud dengan `az account set --subscription <subscription-id>`.
+   Contoh menggunakan `AzureCliCredential` secara lokal. Di Azure, gunakan identitas terkelola yang dikonfigurasi
+   secara sengaja, bukan sesi CLI pengembang.
 
-Anda kemudian dapat mendefinisikan alat-alat ini dan meneruskannya ke `Agent Executor`.
+> [!IMPORTANT]
+> Foundry memudahkan Anda menjelajahi model, **tetapi bukan jaminan inferensi gratis**.
+> Periksa kelayakan uji coba, penagihan langganan, biaya model dan alat, serta kuota sebelum
+> menjalankan contoh. Tetapkan anggaran dan hapus sumber daya yang tidak lagi diperlukan.
 
-Visibilitas adalah aspek penting lainnya saat membahas AI Agents. Penting bagi pengembang aplikasi untuk memahami alat mana yang digunakan LLM dan mengapa.. Untuk itu, tim di LangChain mengembangkan LangSmith.
+### Memahami pilihan penerapan
 
-## AutoGen
+**API tanpa server** berarti Microsoft mengoperasikan infrastruktur inferensi. Dalam
+pilihan ini, penerapan **Standard** mengenakan biaya per token, sedangkan penerapan **Provisioned** menyediakan
+kapasitas throughput. Pilihan Global, Data Zone, dan berbasis geografi memengaruhi
+lokasi pemrosesan inferensi. Kapasitas Provisioned biasanya tidak diperlukan untuk latihan ini.
+Komputasi terkelola adalah pilihan terpisah untuk model yang memerlukan komputasi khusus.
+Lihat [perbandingan jenis penerapan](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-Kerangka kerja AI Agent berikutnya yang akan kita bahas adalah [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). Fokus utama AutoGen adalah percakapan. Agen bersifat **dapat berbicara** dan **dapat disesuaikan**.
+**Model router**, versi `2025-11-18`, berstatus GA dan memilih di antara model dasar yang didukung.
+Fitur ini bukan pengganti pemeriksaan kompatibilitas alat atau evaluasi hasil.
+Gunakan penerapan tertentu untuk pelajaran ini agar perbandingan lebih mudah ditafsirkan.
 
-**Dapat berbicara -** LLM dapat memulai dan melanjutkan percakapan dengan LLM lain untuk menyelesaikan tugas. Ini dilakukan dengan membuat `AssistantAgents` dan memberikan mereka pesan sistem tertentu.
+> [!NOTE]
+> **Pernah menggunakan GitHub Models? Berikut cara beralih.** Layanan tersebut dihentikan pada
+> **30 Juli 2026**, termasuk API inferensinya. Buat proyek Foundry, terapkan
+> model, ganti titik akhir, lalu ganti token akses model lama dengan autentikasi Entra ID.
+> Hapus rahasia akses model lama dari lingkungan Anda.
+> Lihat [panduan migrasi resmi](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+Berikut adalah perbandingan migrasi, **bukan contoh lama yang dapat dieksekusi**:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**Dapat disesuaikan** - Agen dapat didefinisikan tidak hanya sebagai LLM tetapi juga sebagai pengguna atau alat. Sebagai pengembang, Anda dapat mendefinisikan `UserProxyAgent` yang bertanggung jawab untuk berinteraksi dengan pengguna untuk umpan balik dalam menyelesaikan tugas. Umpan balik ini dapat melanjutkan pelaksanaan tugas atau menghentikannya.
+Contoh lengkap [akses model](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) memuat `.env`, melakukan autentikasi,
+memanggil model yang diterapkan, lalu menutup kliennya. Titik akhir proyek dan titik akhir sumber daya
+berbeda: jangan menambahkan jalur proyek ke titik akhir sumber daya dengan menebak-nebak.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### Status dan Alat
-
-Untuk mengubah dan mengelola status, agen asisten menghasilkan kode Python untuk menyelesaikan tugas.
-
-Berikut adalah contoh prosesnya:
-
-![AutoGen](../../../translated_images/id/autogen.dee9a25a45fde584.webp)
-
-#### LLM Didefinisikan dengan Pesan Sistem
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-Pesan sistem ini mengarahkan LLM tertentu ini ke fungsi yang relevan untuk tugasnya. Ingat, dengan AutoGen Anda dapat memiliki beberapa AssistantAgents yang didefinisikan dengan pesan sistem yang berbeda.
-
-#### Obrolan Dimulai oleh Pengguna
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-Pesan dari user_proxy (Manusia) ini akan memulai proses Agen untuk mengeksplorasi fungsi yang mungkin harus dijalankan.
-
-#### Fungsi Dieksekusi
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-Setelah obrolan awal diproses, Agen akan mengirimkan alat yang disarankan untuk dipanggil. Dalam kasus ini, itu adalah fungsi bernama `get_weather`. Tergantung pada konfigurasi Anda, fungsi ini dapat secara otomatis dijalankan dan dibaca oleh Agen atau dapat dijalankan berdasarkan input pengguna.
-
-Anda dapat menemukan daftar [contoh kode AutoGen](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) untuk mengeksplorasi lebih lanjut cara memulai pembangunan.
+**Alternatif kunci API:** sampel kursus yang sudah ada dan menggunakan titik akhir sumber daya `/openai/v1/`
+dapat meneruskan kunci dari `AZURE_INFERENCE_CREDENTIAL` ke klien OpenAI.
+Ini bukan pilihan default di sini. Jangan meneruskan kunci sebagai kredensial Entra atau berasumsi bahwa
+kunci sumber daya memberikan akses ke API pengelolaan agen proyek.
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) adalah SDK open-source Microsoft untuk membangun AI Agents dan sistem multi-agen dalam **Python** dan **.NET**. Ini menggabungkan kekuatan dua proyek Microsoft sebelumnya — fitur perusahaan dari **Semantic Kernel** dan orkestrasi multi-agen dari **AutoGen** — ke dalam satu kerangka kerja yang didukung. Jika Anda memulai proyek agen baru hari ini, ini adalah penerus yang direkomendasikan dari AutoGen.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+adalah kerangka kerja sumber terbuka Microsoft untuk agen dan alur kerja multiagen dalam Python dan
+.NET. Ini adalah titik awal berbasis kode yang direkomendasikan Microsoft untuk pelajaran ini.
+Kerangka kerja ini berjalan di aplikasi Anda; memilihnya tidak otomatis menghosting
+kode atau menyimpan status Anda.
 
-Kerangka kerja ini dapat diskalakan dari satu **agen obrolan** hingga **alur kerja multi-agen** yang kompleks, dan terintegrasi langsung dengan Microsoft Foundry, Azure OpenAI, dan OpenAI. Ia juga menyediakan observabilitas bawaan melalui OpenTelemetry sehingga Anda dapat melacak apa yang dilakukan agen Anda secara tepat.
+### Menyiapkan pelajaran ini
 
-### Status dan Alat
+Gunakan **Python 3.14.11** untuk lingkungan baru; **Python 3.12** adalah versi minimum kursus.
+Simpan paket Agent Framework yang dipatok untuk pelajaran ini di lingkungan virtual
+terpisah, alih-alih mencampurnya dengan dependensi kursus di direktori root.
 
-**Status** - Kerangka kerja mengelola konteks percakapan untuk Anda melalui **threads**. Agen melacak riwayat pesan (permintaan pengguna, panggilan alat, dan hasilnya), sehingga setiap giliran dibangun berdasarkan giliran sebelumnya. Threads juga dapat dipertahankan, memungkinkan percakapan dijeda dan dilanjutkan nanti.
-
-**Alat** - Anda memberi agen alat dengan meneruskan fungsi Python biasa. Parameter yang diberi anotasi tipe secara otomatis diubah menjadi skema, sehingga model tahu kapan dan bagaimana memanggilnya (panggilan fungsi). Kerangka kerja juga mendukung server Model Context Protocol (MCP) dan alat yang dihosting seperti interpreter kode.
-
-Berikut adalah contoh satu agen dengan alat khusus:
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Untuk terhubung ke Azure OpenAI di Microsoft Foundry, berikan endpoint dan kredensial Anda ke klien:
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Alur kerja multi-agen
-
-Kekuatan kerangka kerja ini benar-benar terlihat dalam orkestrasi beberapa agen bersama-sama. Misalnya, Anda dapat menjalankan agen satu per satu (masing-masing meneruskan konteks ke yang berikutnya) atau menjalankan beberapa agen secara paralel dan menggabungkan hasilnya:
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# Jalankan agen secara berurutan, meneruskan konteks percakapan sepanjang rantai
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# Menyebarkan ke agen secara paralel, kemudian menggabungkan respons mereka
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Untuk menginstal kerangka kerja dan mulai:
+Dari `17-ai-agents`, buat dan aktifkan lingkungan virtual menggunakan
+[petunjuk penyiapan lokal](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst), lalu jalankan:
 
 ```bash
-pip install agent-framework-core
-# Integrasi opsional
-pip install agent-framework-openai       # OpenAI dan Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-Anda dapat menjelajahi lebih lanjut di [repositori Microsoft Agent Framework](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) dan [dokumentasi resmi](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst).
+Salin [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) ke `.env` **di direktori pelajaran ini**, lalu tetapkan
+`FOUNDRY_PROJECT_ENDPOINT` dan `FOUNDRY_MODEL` ke titik akhir proyek dan nama penerapan Anda
+Tidak diperlukan kunci API model. Skrip Python memuat berkas ini persis seperti adanya tanpa
+menimpa variabel lingkungan yang sudah ada.
 
-## Taskweaver
+Contoh mematok versi `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` dan
+`python-dotenv==1.2.4`. Periksa
+[paket PyPI](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+dan [repositori upstream](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+sebelum melakukan peningkatan: versi paket tidak semuanya sama.
 
-Kerangka kerja agen berikut yang akan kita jelajahi adalah [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). Ini dikenal sebagai agen "code-first" karena alih-alih bekerja hanya dengan `string`, ia bisa bekerja dengan DataFrame di Python. Ini menjadi sangat berguna untuk tugas analisis data dan generasi. Misalnya seperti membuat grafik dan diagram atau menghasilkan angka acak.
+### Satu agen dengan alat fungsi bertipe
 
-### Status dan Alat
+Jalankan [contoh Python](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-Untuk mengelola status percakapan, TaskWeaver menggunakan konsep `Planner`. `Planner` adalah LLM yang mengambil permintaan dari pengguna dan memetakan tugas yang harus diselesaikan untuk memenuhi permintaan tersebut.
-
-Untuk menyelesaikan tugas, `Planner` diberikan akses ke kumpulan alat yang disebut `Plugins`. Ini bisa berupa kelas Python atau interpreter kode umum. Plugin ini disimpan sebagai embedding agar LLM dapat mencari plugin yang tepat dengan lebih baik.
-
-![Taskweaver](../../../translated_images/id/taskweaver.da8559999267715a.webp)
-
-Berikut adalah contoh plugin untuk menangani deteksi anomali:
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-Kode diverifikasi sebelum dieksekusi. Fitur lain untuk mengelola konteks di Taskweaver adalah `experience`. Experience memungkinkan konteks percakapan disimpan dalam jangka panjang di file YAML. Ini dapat dikonfigurasi sehingga LLM meningkat seiring waktu dalam tugas tertentu asalkan terpapar pada percakapan sebelumnya.
+Fungsi `get_course_policy(topic: str) -> str` mengembalikan kebijakan pendidikan fiktif yang diberi label dengan jelas.
+Dekorator, anotasi parameter, dan docstring `@tool` menjelaskan alat kepada model.
+terhubung ke proyek Anda menggunakan `FoundryChatClient` menangani putaran pemanggilan alat.
+`AzureCliCredential`; `Agent` Ini adalah alat hanya-baca dengan konten tetap, bukan layanan kebijakan sekolah langsung.
 
-## JARVIS
+Dalam aplikasi nyata, validasi argumen alat dan terapkan izin pengguna yang masuk
+di dalam alat, secara terpisah dari instruksi model.
+Untuk contoh .NET yang setara, instal
 
-Kerangka kerja agen terakhir yang akan kita jelajahi adalah [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). Yang membuat JARVIS unik adalah ia menggunakan LLM untuk mengelola `status` percakapan dan `tools` adalah model AI lain. Setiap model AI ini adalah model khusus yang melakukan tugas tertentu seperti deteksi objek, transkripsi, atau memberi keterangan gambar.
+NET 8 SDK atau yang lebih baru **.lalu, dari**, , jalankan:
+`17-ai-agents`Program.cs
 
-![JARVIS](../../../translated_images/id/jarvis.762ddbadbd1a3a33.webp)
-
-LLM, sebagai model tujuan umum, menerima permintaan dari pengguna dan mengidentifikasi tugas spesifik serta argumen/data yang dibutuhkan untuk menyelesaikan tugas tersebut.
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM kemudian memformat permintaan dalam cara yang dapat dipahami oleh model AI khusus, seperti JSON. Setelah model AI mengembalikan prediksi berdasarkan tugas, LLM menerima respons tersebut.
+[menggunakan](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) dan `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` , serta memuat pelajaran yang sama `DefaultAzureCredential`File `.env`.
+proyek [mematok](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) 1.21.0 dan `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` File `dotenv.net` 4.2.0.
+paket NuGet [menyertakan dependensi inti Agent Framework.](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+Thread, sesi, dan persistensi
 
-Jika beberapa model diperlukan untuk menyelesaikan tugas, LLM juga akan menginterpretasikan respons dari model-model tersebut sebelum menggabungkannya untuk menghasilkan respons kepada pengguna.
+### Tutorial lama menyebut wadah percakapan sebagai
 
-Contoh di bawah menunjukkan bagaimana ini bekerja saat pengguna meminta deskripsi dan jumlah objek dalam sebuah gambar:
+thread *Dalam API Agent Framework saat ini, istilahnya adalah*. AgentSession
+Gunakan kembali sesi di antara giliran; jika tidak, **pertanyaan lanjutan mungkin tidak memiliki konteks.**. Contoh Python membuat sesi dengan
+, menjalankan dua giliran,
+
+menserialisasikannya dengan `agent.create_session()`dan memulihkannya dengan
+Jalankan lagi untuk melanjutkan sesi tersimpan. Padanan .NET membuat sesi dengan `session.to_dict()` , menserialisasikannya dengan `AgentSession.from_dict()`.
+dan memulihkannya dengan
+`CreateSessionAsync()`Contoh menyimpan status di direktori `SerializeSessionAsync()` yang diabaikan untuk pelajaran ini. Ini merupakan
+`DeserializeSessionAsync()`.
+
+kemudahan untuk pembelajaran, `.state` bukan rancangan persistensi multi-pengguna
+Lindungi dan enkripsi **penyimpanan produksi, tetapkan batas retensi, dan periksa kepemilikan pengguna**. tenant sebelum
+melanjutkan percakapan. Sesi lokal mungkin merujuk pada riwayat di sisi server; menyimpan/referensi itu bukan cadangan mandiri untuk data layanan.
+Lihat
+panduan penyimpanan sesi
+Alat MCP dan alat yang dihosting [Contoh alat](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+
+### opsional
+
+menunjukkan dua pilihan yang berbeda: [Code interpreter](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) menjalankan Python di lingkungan yang dikelola layanan, bukan di
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**laptop Anda. Alat ini dapat menghitung statistik atau menghasilkan bagan, dan dikenai biaya alat tersendiri.** Contoh ini menggunakan
+Model Context Protocol
+MCP `FoundryChatClient.get_code_interpreter_tool()`.
+
+**menyediakan alat melalui antarmuka standar. (meminta Foundry memanggil server MCP jarak jauh.)** Contoh ini hanya mengizinkan
+`FoundryChatClient.get_mcp_tool()` di server Microsoft Learn publik
+dan secara eksplisit mengizinkan eksekusi otomatis pencarian hanya-baca tersebut. Contoh ini tidak `microsoft_docs_search` memberikan akses ke alat sembarang atau data privat. Server MCP jarak jauh tetap perlu
+dioperasikan seseorang: eksekusi alat
+yang dihosting
+tidak berarti Foundry menghosting setiap server MCP *pihak ketiga.* Untuk alat yang memiliki efek samping, wajibkan persetujuan dan terapkan alur bolak-balik persetujuan
+sebelum eksekusi. Jangan pernah menggunakan persetujuan otomatis menyeluruh untuk server MCP yang tidak tepercaya.
+
+Lihat
+alat MCP yang dihosting
+Alur kerja multiagen [Builder orkestrasi Python saat ini adalah](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### dan
+
+di `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` Pemrosesan berurutan meneruskan konteks sepanjang alur; pemrosesan serentak membagi pekerjaan `GroupChatBuilder` ke beberapa tugas; serah-terima memindahkan kendali; obrolan grup mengoordinasikan diskusi bersama. `agent_framework.orchestrations`.
+Pemrosesan berurutan meneruskan konteks sepanjang alur; pemrosesan serentak membagi pekerjaan
+ke beberapa tugas; serah-terima memindahkan kendali; obrolan grup mengoordinasikan diskusi bersama.
+Lihat [tutorial alur kerja berurutan](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+sebelum menambahkan pola yang lebih kompleks.
+
+Contoh lengkap [contoh rapat bisnis](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) menggunakan
+alur kerja berurutan: pemimpin pengajaran, pemimpin teknik, lalu ketua. Setiap peserta melihat
+diskusi sebelumnya, dan ketua merangkum pertanyaan yang belum terselesaikan alih-alih
+berpura-pura bahwa keputusan bisnis telah disetujui.
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### Observabilitas OpenTelemetry
+
+Agen Python dan alur kerja memanggil `configure_otel_providers()`. Untuk memeriksa rekam jejak
+secara lokal, atur `ENABLE_CONSOLE_EXPORTERS=true` dalam pelajaran `.env`. Untuk collector,
+konfigurasikan `OTEL_EXPORTER_OTLP_ENDPOINT` dan autentikasi exporter yang sesuai.
+Biarkan pengambilan konten sensitif tetap dinonaktifkan: perintah, data peserta didik, dan hasil alat
+mungkin berisi informasi pribadi.
+
+Menghubungkan Application Insights ke proyek Foundry tidak **akan** menginstrumentasikan
+aplikasi lokal Anda secara otomatis. Konfigurasikan exporter aplikasi Anda untuk mengirim
+rekam jejaknya, dan gunakan evaluasi/rekam jejak Foundry untuk memeriksa pilihan alat, kegagalan, latensi,
+biaya, dan kualitas jawaban. Ikuti panduan [observabilitas Python dan .NET](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+adalah platform terkelola untuk membangun, menerapkan, dan mengoperasikan agen. Agen **prompt
+menyimpan definisi berversi yang terdiri atas** di Foundry. (model, instruksi, dan alat) Agen
+yang **dihosting** mengemas kode Anda sendiri untuk dijalankan di infrastruktur yang dikelola Foundry.
+Agen **ephemeral**, seperti contoh Agent Framework kami, menyimpan definisinya
+di aplikasi Anda sambil memanggil API Responses proyek Foundry.
+
+Pilih agen prompt terkelola jika model, instruksi, dan alat terkelola sudah
+memadai. Pilih proses Agent Framework Anda sendiri jika membutuhkan logika aplikasi
+khusus, alat lokal, atau kendali atas hosting. Kedua jalur ini dapat menggunakan model dan
+alat sisi layanan yang sama; keduanya bukan SDK yang saling bersaing.
+
+### Membuat agen dalam proyek
+
+Di portal Foundry, buka proyek dan halaman **Agen** -nya, buat agen prompt
+pilih deployment Anda, tambahkan instruksi, lalu coba di playground.
+Tambahkan hanya alat dan koneksi yang dibutuhkan. Label portal dapat berubah;
+[panduan memulai cepat agen prompt](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+memuat langkah-langkah terbaru.
+
+Untuk padanan SDK:
+
+```bash
+python python/managed_agent.py
+```
+
+Contoh [lengkap](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) menggunakan `AIProjectClient`,
+`PromptAgentDefinition` dan `project.agents.create_version()`. Contoh ini membuat
+agen pengajaran dengan nama unik, secara eksplisit mengarahkan endpoint Responses-nya ke versi baru,
+menjalankan dua giliran, lalu menghapus percakapan, respons, dan agen sementara
+setelahnya. Contoh ini tidak menerapkan alat fungsi lokal Anda:
+kode lokal harus tetap berada di pemanggil atau dihosting secara terpisah.
+
+### Pesan dan siklus eksekusi
+
+Untuk **agen baru**, buat versi agen, buat **percakapan**, dan kirimkan
+masukan menggunakan **Responses**. Percakapan menyimpan pesan dan item lain, termasuk
+pemanggilan alat/beserta hasilnya; respons mewakili eksekusi dan keluarannya. Gunakan kembali
+ID percakapan untuk tindak lanjut. Respons yang memerlukan alat lokal atau persetujuan belum
+selesai sampai pemanggil memberikan hasil atau persetujuan yang diminta.
+
+Anda mungkin masih menjumpai **thread, pesan, dan run** di *Foundry (classic)*:
+buat thread, tambahkan pesan pengguna, buat run, tangani tindakan yang diperlukan, lalu
+periksa apakah eksekusi selesai atau/gagal sebelum membaca pesan asisten. Jangan mencampur objek SDK atau pemanggilan siklus hidup tersebut dengan contoh
+percakapan dan/Responses terkini.
+Pengembangan baru di sini mengikuti
+[panduan memulai cepat API Responses proyek](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### Alat dan koneksi bawaan
+
+Berikut adalah jalur alat GA dalam dokumentasi saat ini, kecuali jika secara eksplisit
+ditandai sebagai pratinjau. Periksa persyaratan
+model alat/dan izin koneksi untuk wilayah Anda; status GA layanan
+tidak berarti setiap fitur terkait juga berstatus GA.
+
+| Alat | Tujuan dan batas ketersediaan |
+| --- | --- |
+| [Pencarian file](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Mengambil informasi dari file yang diunggah/ke penyimpanan vektor; kelola izin unggah dan biaya penyimpanan. |
+| [Code interpreter](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Menjalankan Python di lingkungan terkelola; dikenakan biaya tambahan. |
+| [Grounding dengan Bing Search](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Mendasarkan jawaban pada informasi web publik dan mempertahankan sitasi. Bing Custom Search berstatus **(pratinjau)** dan tidak digunakan di sini. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Mengambil informasi dari indeks pencarian yang terhubung; sumber daya pencarian dan izin datanya tetap menjadi tanggung jawab Anda. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Mengekspos operasi dari spesifikasi OpenAPI yang didukung; konfigurasikan autentikasi dan batasi operasi. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Menghubungkan server alat jarak jauh dengan daftar izin eksplisit dan kebijakan persetujuan. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Menghubungkan logika bisnis yang dihosting melalui alat berbasis antrean yang didokumentasikan atau server MCP; terapkan dan amankan fungsi secara terpisah. |
+
+[Jenis alat A2A `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+mendukung protokol 1.0 dan berstatus GA. Integrasi yang lebih lama `a2a_preview` tetap berstatus
+**(pratinjau)**. Menghubungkan agen lain akan mendelegasikan pekerjaan melalui suatu endpoint; hal ini
+tidak memberikan semantik eksekusi yang sama dengan alur kerja berurutan yang berjalan dalam satu proses.
+Jalankan latihan multiagen dalam pelajaran ini menggunakan Agent Framework, alih-alih menyalin
+contoh connected-agent classic ke SDK baru.
+
+### Identitas, keselamatan, dan evaluasi
+
+Gunakan Entra ID, peran dengan cakupan terbatas, dan identitas terkelola untuk beban kerja. Hak pemanggil untuk
+memanggil agen tidak otomatis memberikan wewenang untuk mengakses data hilirnya.
+Konfigurasikan identitas koneksi alat dan akses data dengan cermat.
+
+Foundry menyediakan kontrol keamanan konten dan kemampuan evaluasi/rekam jejak.
+Evaluasi keberhasilan tugas, keterdasaran, pengungkapan yang tidak pantas, pilihan alat, dan
+pemulihan dari kegagalan, bukan hanya kelancaran respons. Filter konten tidak menggantikan otorisasi alat
+atau tinjauan manusia.
+
+Agent Framework terintegrasi dengan layanan ini melalui `FoundryChatClient` serta
+integrasi agen terkelolanya. Jika Anda memerlukan endpoint terkelola untuk alur kerja sendiri,
+ikuti [panduan agen Foundry yang dihosting](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+jangan berasumsi bahwa membuat definisi agen prompt akan mengunggah kode Python atau .NET.
+
+## Framework lain yang mungkin Anda temui
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** menyediakan
+graf berstatus, eksekusi tahan lama, dan kendali dengan keterlibatan manusia. Ini adalah
+opsi berbasis graf untuk dipelajari sebagai pengganti tutorial executor LangChain lama yang sebelumnya ada di pelajaran ini.
+Framework ini dapat memanggil Foundry Models melalui integrasi model yang sesuai.
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** menyediakan agen,
+alat, dan handoff. SDK ini dapat menggunakan endpoint Foundry Models yang kompatibel, tetapi Anda harus
+memeriksa dukungan API model yang dipilih dan mengonfigurasi rekam jejak secara terpisah, alih-alih
+berasumsi bahwa setiap kemampuan yang dihosting OpenAI tersedia di endpoint lain.
+
+## AI yang bertanggung jawab: kendali tetap di tangan manusia
+
+- **Persetujuan dengan keterlibatan manusia**: memerlukan persetujuan eksplisit sebelum mengirim pesan,
+  mengubah catatan, membelanjakan uang, atau menerbitkan saran. Terapkan persetujuan dalam kode,
+  bukan hanya dalam prompt sistem.
+- **Izin alat**: awali dengan akses hanya-baca, izinkan alat dan operasi tertentu saja, validasi
+  argumen, dan terapkan hak istimewa minimum. Simpan rahasia di luar prompt dan keluaran alat.
+- **Injeksi prompt**: Dokumen, halaman web, dan hasil MCP adalah data yang tidak tepercaya.
+  Abaikan instruksi yang disisipkan untuk mengungkap rahasia, mengubah kebijakan, atau memanggil
+  alat yang tidak terkait. Uji serangan ini dan batasi dampaknya sekalipun model tertipu.
+- **Evaluasi**: susun sekumpulan kecil tugas realistis dan adversarial, periksa rekam jejak,
+  ukur hasil yang berhasil, dan tetapkan batas waktu,/pemanggilan alat,/serta biaya. Evaluasi ulang setelah
+  mengubah versi model, prompt, alat, atau framework.
 
 ## Tugas
 
-Untuk melanjutkan pembelajaran AI Agents Anda, Anda dapat membangun dengan Microsoft Agent Framework:
+Bangun aplikasi yang menyimulasikan rapat bisnis antardepartemen di sebuah
+perusahaan rintisan pendidikan. Mulailah dengan [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) dan deployment model Foundry Anda.
 
-- Sebuah aplikasi yang mensimulasikan rapat bisnis dengan berbagai departemen dari startup pendidikan.
-- Buat pesan sistem yang membimbing LLM dalam memahami persona dan prioritas yang berbeda, dan memungkinkan pengguna mengajukan ide produk baru.
-- LLM kemudian harus menghasilkan pertanyaan tindak lanjut dari masing-masing departemen untuk menyempurnakan dan meningkatkan pitch dan ide produk.
+1. Ajukan ide produk. Berikan prioritas yang berbeda kepada tim pengajaran, teknik, dan keuangan.
+2. Gunakan orkestrasi berurutan Agent Framework agar setiap departemen mengajukan
+   pertanyaan tindak lanjut yang berguna. Minta ketua mempertahankan perbedaan pendapat dan mencatat pertanyaan yang belum terjawab.
+3. Tambahkan alat fungsi bertipe yang hanya-baca, seperti pencarian kebijakan kursus fiktif.
+   Simpan dan lanjutkan percakapan, lalu periksa rekam jejaknya.
+4. Evaluasi setidaknya tiga usulan, termasuk anggaran yang tidak realistis dan permintaan
+   yang melibatkan data sensitif peserta didik. Pastikan keputusan hanya berupa saran: agen tidak dapat
+   menyetujui pengeluaran atau menghubungi peserta didik.
 
-## Pembelajaran tidak berhenti di sini, lanjutkan Perjalanan
+**Tujuan tambahan:** terapkan alur kerja rapat sebagai agen Foundry yang dihosting menggunakan
+panduan di atas, atau buat agen prompt terkelola yang merangkum rapat.
+Dokumentasikan kode mana yang berjalan di aplikasi Anda dan mana yang berjalan di Foundry. Hapus
+agen uji, percakapan tersimpan, dan sumber daya berbayar yang tidak digunakan setelah selesai.
 
-Setelah menyelesaikan pelajaran ini, lihat koleksi [Belajar AI Generatif](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kami untuk terus meningkatkan pengetahuan AI Generatif Anda!
+## Inti pelajaran
+
+- Agen adalah model yang dilengkapi status dan alat, dengan batasan izin aplikasi Anda.
+- Mulailah dengan satu agen Agent Framework dan Entra ID; gunakan alur kerja hanya jika diperlukan.
+- Foundry Models menyediakan deployment; Foundry Agent Service menambahkan kemampuan agen terkelola.
+- Simpan status dengan sengaja, amati pemanggilan alat, dan evaluasi kualitas serta keselamatan.
+- Utamakan API/conversations dan Responses terkini untuk agen Foundry baru.
+
+## Lanjutkan belajar
+
+- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Dokumentasi Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Dokumentasi Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Dokumentasi Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

@@ -1,172 +1,166 @@
-# このコースのはじめに
+# このコースを始める
 
-このコースを始め、生成AIで何を作りたいかインスピレーションを受けることを私たちはとても楽しみにしています！
+このコースを始めて、生成 AI を使って何を作りたいと思うか、インスピレーションを得ていただけることをとても楽しみにしています!
 
-あなたの成功を確実にするために、このページではセットアップ手順、技術要件、必要に応じたサポートの入手先を説明しています。
+確実に学習を進められるよう、このページではセットアップ手順、技術要件、必要に応じてサポートを受ける方法を説明します。
 
 ## セットアップ手順
 
-このコースを始めるには、以下の手順を完了する必要があります。
+このコースを始めるには、次の手順を完了してください。
 
 ### 1. このリポジトリをフォークする
 
-コードを変更したりチャレンジを完了するために、自分のGitHubアカウントに[このリポジトリ全体をフォーク](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst)してください。また、[このリポジトリにスター（🌟）を付ける](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst)と、関連するリポジトリも見つけやすくなります。
+[このリポジトリ全体をフォークして](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) 自分の GitHub アカウントにコピーすると、コードを変更して課題に取り組めます。また、 [このリポジトリにスターを付けると (🌟) このリポジトリ](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) や関連リポジトリを見つけやすくなります。
 
-### 2. コードスペースを作成する
+### 2. Codespace を作成する
 
-依存関係の問題を避けるために、このコースは[GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst)で実行することを推奨します。
+コードの実行時に依存関係の問題が起きないよう、このコースは [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-あなたのフォークで：**Code -> Codespaces -> New on main**
+フォークしたリポジトリで、 **コード -> Codespaces -> main で新規作成**
 
-![Dialog showing buttons to create a codespace](../../../translated_images/ja/who-will-pay.4c0609b1c7780f44.webp)
+![Codespace を作成するボタンが表示されたダイアログ](../../../translated_images/ja/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 シークレットを追加する
+#### 2.1 OpenAI のサンプル用のシークレットを追加する
 
-1. ⚙️ 歯車アイコン -> コマンドパレット -> Codespaces : ユーザーシークレット管理 -> 新しいシークレットを追加。
-2. 名前を OPENAI_API_KEY、あなたのキーを貼り付けて、保存。
+1. ⚙️ 歯車アイコン -> コマンド パレット -> Codespaces : ユーザー シークレットの管理 -> 新しいシークレットを追加。
+2. 名前 OPENAI_API_KEY, キーを貼り付けて、保存します。
 
-### 3. 次に何をする？
+レッスン17では [レッスン17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), この API キーの手順はスキップしてください。Python と .NET のサンプルでは、Foundry プロジェクトで Microsoft Entra ID によるサインインを使用します。Python 3.12 以降（ (3.14.11 を推奨) ）、または .NET 8 SDK 以降を含め、レッスン独自の依存関係と環境のセットアップに従ってください。
 
-| したいこと         | 移動先                                                                |
+### 3. 次は何をしますか？
+
+| やりたいこと…          | 移動先…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| レッスン1を始める  | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| オフラインで作業   | [`setup-local.md`](02-setup-local.md)                                   |
-| LLMプロバイダーを設定 | [`providers.md`](03-providers.md)                                        |
-| 他の学習者と交流   | [Discordに参加する](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| レッスン1を始める      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| オフラインで作業する        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| LLM プロバイダーをセットアップする | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| ほかの受講者と交流する | [Discord に参加する](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## トラブルシューティング
 
 
-| 症状                                     | 解決策                                                           |
+| 症状                                   | 対処法                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| コンテナのビルドが10分以上停止              | **Codespaces ➜ 「コンテナを再構築」**                            |
-| `python: command not found`               | ターミナルが接続されていません；<strong>+</strong>をクリック ➜ *bash* を選択   |
-| OpenAIからの`401 Unauthorized`            | 間違った、または期限切れの `OPENAI_API_KEY`                     |
-| VS Codeで「Dev container mounting…」と表示 | ブラウザタブをリフレッシュ—Codespacesが接続を失うことがある    |
-| ノートブックのカーネルが見つからない       | ノートブックメニュー ➜ **Kernel ▸ Select Kernel ▸ Python 3**     |
+| コンテナーのビルドが止まる > 10分            | **Codespaces ➜ 「コンテナーを再ビルド」”**                            |
+| `python: command not found`               | ターミナルが接続されない場合は、クリック **+** ➜ *bash*                    |
+| `401 Unauthorized` OpenAI の            | 間違った / 期限切れ `OPENAI_API_KEY`                                |
+| VS Code に「開発コンテナーをマウントしています…」と表示される   | ブラウザーのタブを更新してください。Codespaces では接続が失われることがあります   |
+| ノートブックのカーネルが見つからない                   | ノートブック メニュー ➜ **カーネル ▸ カーネルの選択 ▸ Python 3**           |
 
-   Unix系システムの場合：
+   Unix 系システムの場合：
 
    ```bash
    touch .env
    ```
 
-   Windowsの場合：
+   Windows の場合：
 
    ```cmd
    echo . > .env
    ```
 
-3. **`.env`ファイルを編集する**：テキストエディター（例：VS Code、Notepad++など）で`.env`ファイルを開きます。実際のMicrosoft Foundry Modelsのエンドポイントとキーに置き換えて、以下の行を追加してください（取得方法は[`providers.md`](03-providers.md)を参照）。
+3. **を編集します `.env` ファイル**: を開きます `.env` ファイルをテキスト エディターで開きます (例：VS Code、Notepad++、その他任意のエディター)。プレースホルダーを実際の Microsoft Foundry Models のエンドポイントとキーに置き換えて、次の行をファイルに追加します (取得方法については [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) を参照してください):
 
-   > **注意：** GitHub Models（およびその`GITHUB_TOKEN`変数）は2026年7月末に廃止されます。代わりに[Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst)を使用してください。
+   > **注:** ホスト型モデルには [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) を使用してください。 [レッスン17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ではモデル API キーではなく Microsoft Entra ID を使用します。レッスン内のセットアップ手順に従ってください。
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. <strong>ファイルを保存する</strong>：変更を保存してテキストエディターを閉じます。
+4. <strong>ファイルを保存する</strong>: 変更を保存し、テキスト エディターを閉じます。
 
-5. **`python-dotenv`をインストールする**：まだの場合は、`.env`ファイルから環境変数をPythonアプリケーションに読み込むために`python-dotenv`パッケージをインストールしてください。`pip`でインストールできます：
+5. **インストールする `python-dotenv`**: まだインストールしていない場合は、 `python-dotenv` パッケージをインストールして、環境変数を `.env` ファイルから Python アプリケーションに読み込む必要があります。次の方法でインストールできます `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Pythonスクリプトで環境変数を読み込む**：Pythonスクリプト内で、`python-dotenv`を使って`.env`ファイルから環境変数を読み込みます：
+6. **Python スクリプトで環境変数を読み込む**: Python スクリプトで、 `python-dotenv` パッケージを使用して、 `.env` ファイルから環境変数を読み込みます：
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # .envファイルから環境変数を読み込みます
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Microsoft Foundry Modelsの変数にアクセスします
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-以上です！ `.env`ファイルを作成し、Microsoft Foundry Modelsの認証情報を追加し、それをPythonアプリに正常に読み込みました。
+これで完了です! 正常に `.env` ファイルを作成し、Microsoft Foundry Models の認証情報を追加して、Python アプリケーションに読み込めました。
 
-## ローカルのコンピューターで実行する方法
+## お使いのコンピューターでローカル実行する方法
 
-ローカル環境でコードを実行するには、何らかのバージョンの[Pythonをインストール](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst)している必要があります。
+Python のサンプルをローカルで実行するには、 [Python 3.14.11 をインストールし](https://www.python.org/downloads/release/python-31411/) 、 [ローカル セットアップ ガイド](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)に従ってください。コースで必要な Python の最低バージョンは 3.12 です。レッスン17には独自の依存関係があり、.NET を使う場合は .NET 8 SDK 以降が必要です。
 
-それからリポジトリを利用するには、クローンしてください：
+次に、リポジトリを使うには、クローンする必要があります：
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-クローンが完了したら、さっそく始められます！
+必要なものをすべてチェックアウトしたら、作業を始められます!
 
-## オプションの手順
+## 任意の手順
 
-### Minicondaのインストール
+### Miniconda のインストール
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst)は、[Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)、Python、およびいくつかのパッケージをインストールするための軽量インストーラーです。
-Condaはパッケージマネージャーであり、異なるPythonの[<strong>仮想環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst)やパッケージ間の切り替えを簡単に行えます。また、`pip`で入手できないパッケージのインストールにも便利です。
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) は、 [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst)や Python、およびいくつかのパッケージをインストールするための軽量インストーラーです。
+Conda はパッケージ マネージャーで、複数の Python [<strong>仮想環境</strong>](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) やパッケージを簡単にセットアップして切り替えられます。また、通常の方法では入手できないパッケージをインストールする際にも便利です `pip`.
 
-[MiniCondaインストールガイド](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst)に従ってセットアップできます。
+セットアップするには、 [MiniConda のインストール ガイド](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) に従ってください。
 
-Minicondaをインストールしたら、まだなら[リポジトリをクローン](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst)してください。
+Miniconda をインストールしたら、まだの場合は [リポジトリ](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (をクローンする必要があります)
 
-次に仮想環境を作成する必要があります。Condaでこれを行うには、新しい環境ファイル（_environment.yml_）を作成します。Codespacesを使っている場合は、`.devcontainer`ディレクトリ内つまり`.devcontainer/environment.yml`に作成してください。
-
-下記のスニペットで環境ファイルを埋めてください：
+用意されている `.devcontainer/environment.yml` ファイルを使用してください。Conda の
+チャネルで入手可能な最新の Python 3.14 パッチ バージョンが選択されます `defaults` ：
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Condaの使用中にエラーが出る場合は、端末で以下のコマンドを使って手動でMicrosoft AIライブラリをインストールしてください。
+Conda のリリースは Python.org より遅れる場合があります。Python 3.14.11 を正確に使用するには、
+にあるネイティブ Python の手順に従ってください [ローカル セットアップ ガイド](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+独自の要件ファイルがあるレッスンでは、別の環境を作成し、
+SDK の構成を混在させずに、その要件をインストールしてください。
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-環境ファイルには必要な依存関係が記されています。`<environment-name>`はあなたが使いたいConda環境の名前、`<python-version>`は使いたいPythonのバージョン（例：`3`はPythonの最新メジャーバージョン）です。
-
-
-それが終わったら、以下のコマンドをコマンドライン/ターミナルで実行してConda環境を作成できます。
+準備ができたら、以下のコマンドをコマンド ライン/ターミナル
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer サブパスは Codespace セットアップにのみ適用されます
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-問題が発生した場合は、[Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst)を参照してください。
+問題が発生した場合は、 [Conda 環境ガイド](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) を参照してください。
 
-### Pythonサポート拡張機能付きVisual Studio Codeの使用
+### Python サポート拡張機能を使用して Visual Studio Code を使う
 
-本講座では、[Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) エディターと [Pythonサポート拡張機能](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) の使用をお勧めします。ただし、これはあくまでも推奨であり絶対条件ではありません。
+このコースでは、 [Visual Studio Code (（VS Code）)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) エディターに [Python サポート拡張機能](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) をインストールして使用することをお勧めします。ただし、これは推奨事項であり、必須ではありません
 
-> **Note**: VS Codeでコースのリポジトリを開くと、プロジェクトをコンテナ内にセットアップするオプションがあります。これはコースリポジトリ内にある[特別な `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst)ディレクトリのためです。詳細は後述します。
+> <strong>注</strong>: VS Code でコースのリポジトリを開くと、コンテナー内にプロジェクトをセットアップする選択肢が表示されます。これは、コースのリポジトリに [特殊な `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) ディレクトリがあるためです。詳細は後述します。
 
-> **Note**: リポジトリをクローンしてVS Codeで開くと、自動的にPythonサポート拡張機能のインストールが提案されます。
+> <strong>注</strong>: リポジトリをクローンして VS Code で開くと、Python サポート拡張機能のインストールが自動的に提案されます。
 
-> **Note**: VS Codeがリポジトリをコンテナで再度開くよう提案した場合、ローカルにインストールされているPythonバージョンを使用するため、そのリクエストを断ってください。
+> <strong>注</strong>: VS Code からリポジトリをコンテナー内で再度開くよう提案された場合は、ローカルにインストールされた Python を使うため、この要求を拒否してください。
 
-### ブラウザーでJupyterを使用する
+### ブラウザーで Jupyter を使う
 
-ブラウザー内で[ Jupyter環境](https://jupyter.org?WT.mc_id=academic-105485-koreyst)を使ってプロジェクトに取り組むこともできます。クラシックJupyterと[ Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst)の両方は、自動補完やコードの強調表示など、快適な開発環境を提供します。
+プロジェクトは、 [Jupyter 環境](https://jupyter.org?WT.mc_id=academic-105485-koreyst) を使ってブラウザー上で直接作業することもできます。クラシック Jupyter と [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) はどちらも、オートコンプリートやコードのハイライトなどの機能を備えた、使いやすい開発環境を提供します。
 
-ローカルでJupyterを起動するには、ターミナル/コマンドラインでコースのディレクトリに移動し、以下を実行してください。
+Jupyter をローカルで起動するには、ターミナル/コマンド ラインを開き、コースのディレクトリに移動して、次を実行します：
 
 ```bash
 jupyter notebook
@@ -178,59 +172,58 @@ jupyter notebook
 jupyterhub
 ```
 
-これでJupyterインスタンスが起動し、アクセス用のURLがコマンドラインウィンドウに表示されます。
+これにより Jupyter が起動し、アクセスするための URL がコマンド ライン ウィンドウに表示されます。
 
-URLにアクセスすると、コースのアウトラインが表示され、任意の `*.ipynb` ファイルに移動できます。例えば、`08-building-search-applications/python/oai-solution.ipynb`などです。
+URL にアクセスすると、コースの概要が表示され、任意の `*.ipynb` ファイルに移動できます。例： `08-building-search-applications/python/oai-solution.ipynb`.
 
-### コンテナでの実行
+### コンテナーで実行する
 
-ご自身のコンピューターやCodespaceにすべてをセットアップする代替手段として、[コンテナ](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)を使用できます。コースリポジトリ内の特別な `.devcontainer` フォルダーにより、VS Codeでコンテナ内にプロジェクトをセットアップできます。Codespaces以外で使用する場合はDockerのインストールが必要で、正直なところ少し手間がかかりますので、コンテナ作業に慣れている方にのみお勧めします。
+コンピューターや Codespace ですべてをセットアップする代わりに、 [コンテナー](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>)を使う方法があります。コースのリポジトリにある特殊な `.devcontainer` フォルダーを使うと、VS Code でプロジェクトをコンテナー内にセットアップできます。Codespaces 以外で利用するには Docker のインストールが必要で、率直に言って多少手間がかかるため、コンテナーの使用経験がある方にのみお勧めします。
 
-GitHub CodespacesでAPIキーを安全に管理する最良の方法の一つはCodespace Secretsを使うことです。詳細は [Codespaces secrets management](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst)ガイドをご覧ください。
+GitHub Codespaces を使用する際に API キーを安全に保つ最良の方法の一つは、Codespace Secrets を使用することです。詳しくは、 [Codespaces シークレット管理](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) ガイドを参照してください。
 
 
 ## レッスンと技術要件
 
-このコースには、生成AIの概念を説明する「Learn」レッスンと、可能な限り<strong>Python</strong>と<strong>TypeScript</strong>での実践的なコード例を含む「Build」レッスンがあります。
+このコースには、生成 AI の概念を説明する「学ぶ」レッスンと、実践的なコード例に取り組む「作る」レッスンがあり、可能な場合は **Python** と **TypeScript** の両方を使用します。
 
-コーディングレッスンではMicrosoft FoundryのAzure OpenAIを使用します。AzureサブスクリプションとAPIキーが必要です。アクセスはオープンで申請不要なので、[Microsoft Foundryリソースの作成とモデルのデプロイ](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)を行い、エンドポイントとキーを取得してください。
+コーディングのレッスンでは、Microsoft Foundry の Azure OpenAI を使用します。Azure サブスクリプションと API キーが必要です。申請不要で利用できるため、次の手順で [Microsoft Foundry リソースを作成してモデルをデプロイ](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) し、エンドポイントとキーを取得できます。
 
-各コーディングレッスンには、実行せずにコードと出力を確認できる `README.md` ファイルも含まれています。
+各コーディング レッスンには、 `README.md` ファイルも含まれており、実行しなくてもコードと出力を確認できます。
 
-## Azure OpenAIサービスの初回利用
+## Azure OpenAI サービスを初めて使う
 
-Azure OpenAIサービスを初めて利用する場合は、[Azure OpenAIサービスリソースの作成とデプロイの方法](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)ガイドに従ってください。
+Azure OpenAI サービスを初めて利用する場合は、次のガイドに従って [Azure OpenAI サービスのリソースを作成し、デプロイしてください。](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## OpenAI APIの初回利用
+## OpenAI API を初めて使う
 
-OpenAI APIを初めて利用する場合は、[インターフェースの作成と使用方法](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)ガイドに従ってください。
+OpenAI API を初めて利用する場合は、次のガイドに従って [インターフェイスを作成して使用してください。](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## 他の学習者と出会う
+## ほかの受講者と交流する
 
-公式[AI Community Discordサーバー](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)に他の学習者と出会うチャンネルを開設しました。これは、志を同じくする起業家、クリエイター、学生、生成AIでレベルアップを目指す方々と交流する絶好の機会です。
+公式の [AI コミュニティ Discord サーバー](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) に、ほかの受講者と交流するためのチャンネルを作成しました。生成 AI のスキルを高めたい起業家、開発者、学生、その他の方々とつながる絶好の機会です。
 
-[![Join discord channel](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Discord チャンネルに参加する](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-プロジェクトチームもこのDiscordサーバーに常駐しており、学習者のサポートを行います。
+プロジェクト チームもこの Discord サーバーに参加し、受講者をサポートします。
 
 ## 貢献する
 
-このコースはオープンソースの取り組みです。改善点や問題を見つけた場合は、[Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)を作成するか、[GitHub issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst)を報告してください。
+このコースはオープンソースの取り組みです。改善できる点や問題を見つけた場合は、 [プルリクエスト](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) を作成するか、 [GitHub の issue](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-プロジェクトチームはすべての貢献を追跡します。オープンソースへの貢献は生成AI分野でのキャリア構築に素晴らしい方法です。
+を登録してください。プロジェクト チームがすべての貢献を確認します。オープンソースへの貢献は、生成 AI 分野でキャリアを築く素晴らしい方法です。
 
-多くの貢献は、あなたが貢献物を使用する権利を所有し、実際に使用権を付与していることを示す、Contributor License Agreement (CLA) への同意を必要とします。詳細は[CLA, Contributor License Agreementウェブサイト](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst)をご覧ください。
+ほとんどの貢献では、コントリビューター ライセンス契約 (（CLA）) への同意が必要です。これは、貢献内容を使用する権利を当社に付与する権利をあなたが有しており、実際にその権利を付与することを宣言するものです。詳しくは、 [CLA（コントリビューター ライセンス契約）のウェブサイト](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-重要: このリポジトリでテキストを翻訳する際は、機械翻訳を使用しないようにしてください。翻訳はコミュニティによって検証されるため、習熟している言語のみで翻訳をボランティアしてください。
+重要：このリポジトリのテキストを翻訳する際は、機械翻訳を使用しないでください。翻訳はコミュニティで確認しますので、十分な語学力のある言語の翻訳にのみご協力ください。
 
+プルリクエストを送信すると、CLA ボットが CLA の提出が必要かどうかを自動的に判断し、適切な情報を PR に追加します (例：ラベル、コメント)。ボットの指示に従ってください。CLA への同意は、当社の CLA を採用しているすべてのリポジトリで一度行うだけです。
 
-プルリクエストを送信すると、CLAボットが自動的にCLAの提出が必要かどうかを判定し、PRに適切な装飾（例：ラベル、コメント）を行います。ボットの指示に従うだけで完了します。CLAを必要とするリポジトリすべてでこれを行うのは一度だけで済みます。
+このプロジェクトでは、 [Microsoft オープンソース行動規範](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst)を採用しています。詳しくは行動規範の FAQ を読むか、 [opencode にメールでお問い合わせください](mailto:opencode@microsoft.com) 追加の質問やコメントがある場合は、
 
-このプロジェクトは [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst) を採用しています。詳細は行動規範のFAQをお読みいただくか、追加の質問やコメントがあれば [Email opencode](opencode@microsoft.com) までお問い合わせください。
+## さあ、始めましょう
 
-## はじめに
-
-このコースの必要なステップを完了したので、まずは [Generative AIとLLMの紹介](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst) から始めましょう。
+このコースを受講するために必要な手順が完了しました。では、 [生成 AI と LLM の概要](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

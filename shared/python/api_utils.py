@@ -72,7 +72,7 @@ def create_openai_client(api_key: str | None = None) -> Any:
 
     Example:
         >>> client = create_openai_client()
-        >>> response = client.responses.create(model="gpt-5-mini", input="Hello")
+        >>> response = client.responses.create(model="gpt-6-luna", input="Hello")
     """
     try:
         from openai import OpenAI
@@ -117,7 +117,7 @@ def create_azure_openai_client(
 
     Example:
         >>> client = create_azure_openai_client()
-        >>> response = client.responses.create(model="gpt-5-mini", input="Hello")
+        >>> response = client.responses.create(model="gpt-6-luna", input="Hello")
     """
     try:
         from openai import OpenAI
@@ -141,10 +141,10 @@ def create_azure_openai_client(
             "environment variable or pass api_key parameter."
         )
 
-    return OpenAI(
-        api_key=_api_key,
-        base_url=f"{_endpoint.rstrip('/')}/openai/v1/",
-    )
+    base_url = _endpoint.rstrip("/")
+    if not base_url.endswith("/openai/v1"):
+        base_url += "/openai/v1"
+    return OpenAI(api_key=_api_key, base_url=f"{base_url}/")
 
 
 def download_image(url: str, save_path: str, timeout: int = 30) -> str:

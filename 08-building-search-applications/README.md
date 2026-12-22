@@ -89,7 +89,7 @@ From a mathematic perspective, cosine similarity measures the cosine of the angl
 
 Next, we're going to learn how to build a search application using Embeddings. The search application will allow students to search for a video by typing a question. The search application will return a list of videos that are relevant to the question. The search application will also return a link to the place in the video where the answer to the question is located.
 
-This solution was built and tested on Windows 11, macOS, and Ubuntu 22.04 using Python 3.10 or later. You can download Python from [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Use Python 3.12 or later for this solution; Python 3.14.11 is recommended for a new environment. Follow the [local setup guide](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) on Windows, macOS, or Linux, and install this lesson's requirements in a separate environment.
 
 ## Assignment - building a search application, to enable students
 
@@ -141,9 +141,9 @@ From the Azure Cloud Shell, run the following command to deploy the OpenAI Embed
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

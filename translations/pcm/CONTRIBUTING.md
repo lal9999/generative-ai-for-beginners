@@ -1,130 +1,146 @@
-# Contributin
+# How to Contribute
 
-Dis project dey welcome contribution and suggestion. Most contribution go need make you agree to Contributor License Agreement (CLA) wey go show say you get di right to, and you dey really give us di right to use wetin you contribute. For more info, go <https://cla.microsoft.com>.
+Dis project dey welcome contributions and suggestions. Most contributions need you to
+agree to a Contributor License Agreement (CLA) wey dey declare say you get right to
+and you really dey give us the rights to use wetin you contribute. For more details, visit
+<https://cla.microsoft.com>.
 
-> Important: wen you dey translate text for dis repo, abeg no use machine translation. We go check di translation wit di community, so abeg only volunteer for language wey you sabi well.
+> Important: when you dey translate text for dis repo, abeg make sure say you no use machine translation. We go verify translations through the community, so abeg only volunteer to translate languages wey you sabi well.
 
-Wen you submit pull request, CLA-bot go automatically check if you need to provide CLA and go mark di PR well (e.g., label, comment). Just follow di instruction wey di bot give you. You go only need do dis one time for all di repositories wey dey use our CLA.
+When you submit pull request, CLA-bot go automatically check whether you need
+to provide CLA and label the PR well (for example, label or comment). Just follow the
+instructions wey the bot provide. Na only once you go need do dis across all repositories wey dey use our CLA.
 
 ## Code of Conduct
 
-Dis project don adopt di [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-For more info, read di [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any extra question or comment.
+Dis project don adopt the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+For more information, read the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get any other questions or comments.
 
 ## Question or Problem?
 
-Abeg no open GitHub issues for general support question because di GitHub list na for feature request and bug report. Dis one go help us track di real issues or bugs from di code and keep di general talk separate from di code.
+Abeg no open GitHub issues for general support questions, because make you use the GitHub list for feature requests and bug reports. Dis go make am easier for us to track real issues or bugs from the code and keep general discussion separate from the code itself.
 
-## Typos, Issues, Bugs and contribution
+## Typos, Issues, Bugs and Contributions
 
-Anytime you wan submit change for di Generative AI for Beginners repository, abeg follow dis recommendation.
+Anytime you dey submit changes to the Generative AI for Beginners repository, abeg follow these recommendations.
 
-* Always fork di repository go your own account before you make di change
-* No join plenty change for one pull request. Example, submit bug fix and documentation update as separate PRs
-* If your pull request get merge conflict, make sure say you update your local main to match wetin dey di main repository before you make di change
-* If you dey submit translation, abeg create one PR for all di translated files because we no dey accept half translation for di content
-* If you dey submit typo or documentation fix, you fit join di change for one PR if e dey okay
+* Always fork the repository to your own account before you make any changes
+* No combine plenty changes into one pull request. For example, submit any bug fix and documentation updates as separate PRs
+* If your pull request get merge conflicts, make sure say you update your local main to mirror wetin dey in the main repository before you make any changes
+* If you dey submit translation, abeg create one PR for all the translated files, because we no dey accept partial translations for the content
+* If you dey submit typo fix or documentation fix, you fit combine the changes into one PR where e make sense
+
+## Editorial scope and third-party products
+
+Dis curriculum focus on Microsoft technologies and open standards wey no depend on any vendor. Contributions suppose get clear educational purpose and no suppose mainly aim to introduce or promote any third-party commercial product, hosted service, model router, SDK, MCP server, or other offering wey belong to one vendor.
+
+Dem fit mention open-source software and third-party dependencies when dem dey necessary to explain open standard or interoperability scenario, dem present dem in neutral way, and dem no focus on any vendor product or hosted endpoint. If your proposed contribution include product or service wey belong to one vendor, open issue and get maintainer approval before you submit pull request.
+
+Contributors must disclose any relevant employment, ownership, sponsorship, or other connection to any product or service wey dem mention for their contribution. No include pricing, performance, security, privacy, or comparison claims wey no get support. Runnable examples no suppose send learner data or carry out public actions through external third-party service by default.
 
 ## General Guidance for writing
 
-- Make sure say all your URLs dey inside square bracket wey get parenthesis without extra space around or inside dem `[](../..)`.
-- Make sure say any relative link (i.e. link to other files and folders for di repository) dey start wit `./` wey dey refer to file or folder for di current working directory or `../` wey dey refer to file or folder for di parent working directory.
-- Make sure say any relative link (i.e. link to other files and folders for di repository) get tracking ID (i.e. `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) for di end.
-- Make sure say any URL from di following domains _github.com, microsoft.com, visualstudio.com, aka.ms, and azure.com_ get tracking ID (i.e. `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) for di end.
-- Make sure say your links no get country specific locale inside dem (i.e. `/en-us/` or `/en/`).
-- Make sure say all images dey inside di `./images` folder.
-- Make sure say di images get descriptive name wey use English characters, numbers, and dash for di name.
+- Make sure say you put all your URLs inside square brackets followed by parenthesis, with no extra spaces around or inside dem `[]()`.
+- Make sure say any relative link (meaning links to other files and folders inside the repository) start with `./` wey dey point to file or folder wey dey inside the current working directory or `../` wey dey point to file or folder wey dey inside parent working directory.
+- Make sure say any relative link (meaning links to other files and folders inside the repository) get tracking ID (meaning `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) for the end. Links wey go inside the generated `translations/` directory no need tracking IDs, but dem still must point to files wey dey exist.
+- Make sure say any URL from these domains _github.com, microsoft.com, visualstudio.com, aka.ms, and azure.com_ get tracking ID (meaning `?` or `&` then `wt.mc_id=` or `WT.mc_id=`) for the end.
+- Make sure say your links no get locale for any specific country (meaning `/en-us/` or `/en/`).
+- Make sure say you store all images inside the `./images` folder.
+- Make sure say image names describe wetin dey inside dem, using English characters, numbers, and dashes.
 
 ## GitHub Workflows
 
-Wen you submit pull request, four different workflows go run to check di rules wey we don talk.
-Just follow di instruction wey dey here to pass di workflow checks.
+For PDF export setup and TypeScript dependency maintenance, see
+[Repository tooling](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Check Broken Relative Paths](../..)
-- [Check Paths Have Tracking](../..)
-- [Check URLs Have Tracking](../..)
-- [Check URLs Don't Have Locale](../..)
+When you submit pull request, four different workflows go start to check say you follow the rules above.
+Just follow the instructions wey dey here to pass the workflow checks.
+
+- [Check Broken Relative Paths](#check-broken-relative-paths)
+- [Check Paths Have Tracking](#check-paths-have-tracking)
+- [Check URLs Have Tracking](#check-urls-have-tracking)
+- [Check URLs Don't Have Locale](#check-urls-dont-have-locale)
 
 ### Check Broken Relative Paths
 
-Dis workflow dey make sure say any relative path for your files dey work.
-Dis repository dey deploy to GitHub pages so you need to type di links well make e no mislead person.
+Dis workflow dey make sure say all relative paths in your files dey work.
+Dem dey deploy dis repository to GitHub pages, so you need take care well when you dey type the links wey connect everything, so you no go direct anybody to wrong place.
 
-To make sure say your links dey work well, use VS code to check am.
+To make sure say your links dey work well, just use VS code to check am.
 
-Example, wen you hover over any link for your files, VS code go show you say make you press **ctrl + click** to follow di link.
+For example, when you hover over any link for your files, e go prompt you to follow the link by pressing **ctrl + click**
 
-![VS code follow links screenshot](../../translated_images/pcm/vscode-follow-link.85520ab6a1237adc.webp)
+![Screenshot of VS code prompt to follow link when you hover over am](../../translated_images/pcm/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-If you click di link and e no work locally, e mean say e go trigger di workflow and e no go work for GitHub.
+If you click link and e no work locally, e go surely trigger the workflow and e no go work for GitHub.
 
-To fix dis issue, try type di link wit di help of VS code.
+To fix dis issue, try type the link with help from VS code.
 
-Wen you type `./` or `../` VS code go show you di available options wey match wetin you type.
+When you type `./` or `../` VS code go prompt you to choose from the available options based on wetin you type.
 
-![VS code select relative path screenshot](../../translated_images/pcm/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+![Screenshot of VS code selecting relative path from pop-up list](../../translated_images/pcm/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Follow di path by clicking di file or folder wey you want and you go dey sure say your path no break.
+Follow the path by clicking the file or folder wey you want, and you go know say your path no dey broken.
 
-Once you add di correct relative path, save am, and push your change, di workflow go run again to check your change.
-If you pass di check, you dey good to go.
+After you add the correct relative path, save and push your changes; the workflow go start again to check your changes.
+If you pass the check, you don finish.
 
 ### Check Paths Have Tracking
 
-Dis workflow dey make sure say any relative path get tracking inside am.
-Dis repository dey deploy to GitHub pages so we need to track di movement between di different files and folders.
+Dis workflow dey make sure say relative paths get tracking IDs, except links wey go inside the generated `translations/` directory. The broken-path check still dey validate those translation targets.
+Dem dey deploy dis repository to GitHub pages, so we need track movement between the different files and folders.
 
-To make sure say your relative paths get tracking inside dem, just check for dis text `?wt.mc_id=` for di end of di path.
-If e dey for your relative paths, you go pass dis check.
+To make sure say your relative paths get tracking, just check for dis text `?wt.mc_id=` for the end of the path.
+If e dey appended to your relative paths, you go pass dis check.
 
-If e no dey, you fit see dis error.
+If no be so, you fit get dis error.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/pcm/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+![Screenshot of GitHub check comment say paths no get tracking](../../translated_images/pcm/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-To fix dis issue, try open di file path wey di workflow highlight and add di tracking ID for di end of di relative paths.
+To fix dis issue, try open the file path wey the workflow highlight and add tracking ID for the end of the relative paths.
 
-Once you add di tracking ID, save am, and push your change, di workflow go run again to check your change.
-If you pass di check, you dey good to go.
+After you add the tracking ID, save and push your changes; the workflow go start again to check your changes.
+If you pass the check, you don finish.
 
 ### Check URLs Have Tracking
 
-Dis workflow dey make sure say any web URL get tracking inside am.
-Dis repository dey available to everybody so you need to make sure say you dey track di access to know where di traffic dey come from.
+Dis workflow dey make sure say every web URL get tracking.
+Everybody fit access dis repository, so you need make sure say you track access to know where the traffic dey come from.
 
-To make sure say your URLs get tracking inside dem, just check for dis text `?wt.mc_id=` for di end of di URL.
-If e dey for your URLs, you go pass dis check.
+To make sure say your URLs get tracking, just check for dis text `?wt.mc_id=` for the end of the URL.
+If e dey appended to your URLs, you go pass dis check.
 
-If e no dey, you fit see dis error.
+If no be so, you fit get dis error.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/pcm/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+![Screenshot of GitHub check comment say URLs no get tracking](../../translated_images/pcm/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-To fix dis issue, try open di file path wey di workflow highlight and add di tracking ID for di end of di URLs.
+To fix dis issue, try open the file path wey the workflow highlight and add tracking ID for the end of the URLs.
 
-Once you add di tracking ID, save am, and push your change, di workflow go run again to check your change.
-If you pass di check, you dey good to go.
+After you add the tracking ID, save and push your changes; the workflow go start again to check your changes.
+If you pass the check, you don finish.
 
 ### Check URLs Don't Have Locale
 
-Dis workflow dey make sure say any web URL no get country specific locale inside am.
-Dis repository dey available to everybody for di world so you need to make sure say you no add your country locale for URLs.
+Dis workflow dey make sure say no web URL get locale for any specific country.
+Everybody around the world fit access dis repository, so make sure say you no put your country locale inside URLs.
 
-To make sure say your URLs no get country locale inside dem, just check for dis text `/en-us/` or `/en/` or any other language locale anywhere for di URL.
-If e no dey for your URLs, you go pass dis check.
+To make sure say your URLs no get country locale, just check for dis text `/en-us/` or `/en/` or any other language locale anywhere inside the URL.
+If e no dey inside your URLs, you go pass dis check.
 
-If e dey, you fit see dis error.
+If no be so, you fit get dis error.
 
-![GitHub check country locale comment screenshot](../../translated_images/pcm/github-check-country-locale-comment.2f4fe93228161dee.webp)
+![Screenshot of GitHub check comment showing country locale](../../translated_images/pcm/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-To fix dis issue, try open di file path wey di workflow highlight and remove di country locale from di URLs.
+To fix dis issue, try open the file path wey the workflow highlight and remove the country locale from the URLs.
 
-Once you remove di country locale, save am, and push your change, di workflow go run again to check your change.
-If you pass di check, you dey good to go.
+After you remove the country locale, save and push your changes; the workflow go start again to check your changes.
+If you pass the check, you don finish.
 
-Congratulations! We go reach out to you as soon as possible wit feedback about your contribution.
+Congratulations! We go get back to you as soon as possible with feedback about your contribution.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important mata, na beta make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

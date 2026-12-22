@@ -1,126 +1,146 @@
 # Локална настройка 🖥️
 
-**Използвайте това ръководство, ако предпочитате да работите всичко на собствения си лаптоп.**   
-Имаш две възможности: **(A) нативен Python + virtual-env** или **(B) VS Code Dev Container с Docker**.  
-Избери това, което ти е по-лесно — и двете водят до същите уроци.
+**Използвайте това ръководство, ако предпочитате да изпълнявате всичко на собствения си лаптоп.**   
+Имате два варианта: **(A) нативен Python + виртуална среда** или **(B) VS Code Dev Container с Docker**.  
+Изберете този, който ви се струва по-лесен — и двата водят до едни и същи уроци.
 
 ## 1. Предварителни изисквания
 
-| Инструмент          | Версия / Забележки                                                                  |
+| Инструмент               | Версия / Бележки                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (вземи го от <https://python.org>)                                           |
-| **Git**            | Най-актуалната (идва с Xcode / Git за Windows / Linux пакетен мениджър)             |
-| **VS Code**        | По избор, но препоръчително <https://code.visualstudio.com>                         |
-| **Docker Desktop** | *Само* за Опция B. Безплатна инсталация: <https://docs.docker.com/desktop/>         |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) препоръчва се; минимум Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) за примерите с TypeScript в уроци 6–9 и 11 |
+| **Git**            | Най-нова (включен в Xcode / Git за Windows / мениджър на пакети за Linux)                   |
+| **VS Code**        | По избор, но се препоръчва <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Само* за вариант B. Безплатна инсталация: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Съвет** – Провери инструментите в терминала:  
+> 💡 **Съвет** – Проверете инструментите в терминал:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2. Опция A – Нативен Python (най-бързо)
+За примерите с TypeScript проверете `node --version` преди да инсталирате зависимостите. Във всяка директория с пример изпълнете `npm ci`, `npm run build`, а `npm start`. Запазете включения компилатор TypeScript 5: примерите използват `ts-node`, за което е необходим API за компилатора, какъвто TypeScript 7 не предоставя.
 
-### Стъпка 1 Клонирай това хранилище
+Python 3.14 получава корекции на програмни грешки и актуализации на сигурността от екипа на Python. Python
+3.12 и 3.13 продължават да получават актуализации на сигурността, но не се препоръчват като
+отправна точка за нова среда. Проверете [статуса на версиите на Python](https://devguide.python.org/versions/)
+при избора на интерпретатор.
+
+Започнете с препоръчителната версия, вместо да приемате, че за по-нова версия на Python
+има пакети за всеки урок. По-специално, библиотеката FAISS, използвана в урок 20,
+изисква компилация за вашата версия на Python и операционна система.
+
+## 2. Вариант A – Нативен Python (най-бързият)
+
+### Стъпка 1 Клонирайте това хранилище
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Стъпка 2 Създай и активирай виртуална среда
+### Стъпка 2 Създайте и активирайте виртуална среда
+
+Първо изпълнете `python --version` за да проверите кой интерпретатор използва терминалът ви.
+Ако надграждате съществуваща среда, създайте нова с по-новата
+инсталация на Python, вместо да копирате старата среда. Виртуалната среда
+държи пакетите за този курс отделно от тези за другите проекти.
 
 ```bash
-python -m venv .venv          # направи един
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Подканата трябва сега да започва с (.venv) — означава, че си в средата.
+✅ Подканата вече трябва да започва с (.venv)— това означава, че сте във виртуалната среда.
 
-### Стъпка 3 Инсталирай зависимости
+### Стъпка 3 Инсталирайте зависимостите
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Прескочи към Раздел 3 за [API ключове](#3-добави-твоите-api-ключове)
+Ако даден урок има собствен `requirements.txt`, създайте отделна виртуална среда
+за този урок и вместо това инсталирайте този файл. Така версиите на SDK остават заедно;
+например в урок 17 се използва отделен стек Agent Framework с фиксирани версии.
 
-## 2. Опция B – VS Code Dev Container (Docker)
+Преминете към раздел 3 за [API ключове](#3-add-your-api-keys)
 
-Настроихме това хранилище и курса с [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst), който разполага с Универсална среда за изпълнение, поддържаща Python3, .NET, Node.js и Java разработка. Свързаната конфигурация е дефинирана в `devcontainer.json` файл, който се намира в `.devcontainer/` папката в корена на това хранилище.
+## 2. Вариант B – VS Code Dev Container (Docker)
 
->**Защо да избереш това?**
->Идентична среда като Codespaces; няма изместване на зависимости.
+Настроихме това хранилище и курса с [контейнер за разработка](https://containers.dev?WT.mc_id=academic-105485-koreyst) който включва инструментите .NET, Node.js и Java от универсалния образ и избира Python 3.14.11. Конфигурацията е в `.devcontainer/devcontainer.json`. Когато отваряте бележник, изберете ядрото **Python (GenAI course)** .
 
-### Стъпка 0 Инсталирай допълнителните неща
+>**Защо да изберете това?**
+>Идентична среда с тази в Codespaces; без разминавания в зависимостите.
 
-Docker Desktop – потвърди с ```docker --version```, че работи.
-VS Code Remote – Containers разширение (ID: ms-vscode-remote.remote-containers).
+### Стъпка 0 Инсталирайте допълнителните компоненти
 
-### Стъпка 1 Отвори хранилището във VS Code
+Docker Desktop – проверете дали ```docker --version``` работи.
+Разширение VS Code Remote – Containers (ИД: ms-vscode-remote.remote-containers).
 
-File ▸ Open Folder…  → generative-ai-for-beginners
+### Стъпка 1 Отворете хранилището във VS Code
 
-VS Code разпознава .devcontainer/ и показва подканващ прозорец.
+Файл ▸ Отваряне на папка… → generative-ai-for-beginners
 
-### Стъпка 2 Преотвори в контейнер
+VS Code открива .devcontainer/ и показва подкана.
 
-Кликни „Reopen in Container“. Docker изгражда образа (≈ 3 минути първи път).
-Когато се появи терминалът, си вътре в контейнера.
+### Стъпка 2 Отворете отново в контейнер
 
-## 2. Опция C – Miniconda
+Щракнете върху „Отваряне отново в контейнер“. Първото изграждане може да отнеме няколко минути, докато се инсталират Python и пакетите за курса.
+Когато се появи подканата в терминала, вече сте в контейнера.
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) е лек инсталатор за инсталиране на [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, както и няколко пакета.
-Conda сам по себе си е пакетен мениджър, който улеснява настройването и превключването между различни Python [**виртуални среди**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) и пакети. Той е полезен и за инсталиране на пакети, които не са налични чрез `pip`.
+## 2. Вариант C – Miniconda
 
-### Стъпка 0 Инсталирай Miniconda
+[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) е олекотен инсталатор за инсталиране на [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python и няколко пакета.
+Conda е мениджър на пакети, който улеснява настройването и превключването между различни виртуални среди на Python [**и пакети. Освен това е удобен за инсталиране на пакети, които не са налични чрез**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) Инсталирайте Miniconda `pip`.
 
-Следвай [Ръководството за инсталация на MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst), за да я настроиш.
+### Стъпка 0 Инсталирайте Miniconda
+
+Следвайте [ръководството за инсталиране на MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) за да я настроите.
 
 ```bash
 conda --version
 ```
 
-### Стъпка 1 Създай виртуална среда
+### Стъпка 1 Създайте виртуална среда
 
-Създай нов файл на средата (*environment.yml*). Ако използваш Codespaces, създай го в `.devcontainer` директорията, т.е. `.devcontainer/environment.yml`.
+Използвайте предоставения `.devcontainer/environment.yml` файл от основната директория на хранилището.
 
-### Стъпка 2 Попълни файла с конфигурация на средата
+### Стъпка 2 Попълнете файла на средата
 
-Добави следния кодов фрагмент в твоя `environment.yml`
+Файлът избира най-новата корекция на Python 3.14, налична в канала на Conda `defaults`
+. Пакетите за Conda може да се появят по-късно от издание на Python.org; използвайте вариант A,
+ако веднага ви е необходим точно интерпретаторът Python 3.14.11.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### Стъпка 3 Създай Conda средата
+### Стъпка 3 Създайте средата си Conda
 
-Изпълни командите по-долу в командния ред/терминал
+Изпълнете командите по-долу в терминала на/командния ред
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer подпътят се прилага само за настройки на Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Обърни се към [Ръководството за Conda среди](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst), ако имаш проблеми.
+Ако срещнете проблеми, вижте [ръководството за среди Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-## 2. Опция D – Класически Jupyter / Jupyter Lab (в браузъра)
+## 2. Вариант D – Класически Jupyter / Jupyter Lab (в браузъра ви)
 
 > **За кого е това?**  
-> За всеки, който обича класическия интерфейс на Jupyter или иска да използва бележници без VS Code.  
+> За всеки, който харесва класическия интерфейс на Jupyter или иска да изпълнява бележници без VS Code.  
 
-### Стъпка 1 Увери се, че Jupyter е инсталиран
+### Стъпка 1 Уверете се, че Jupyter е инсталиран
 
-За да стартираш Jupyter локално, отиди на терминала/командния ред, насочи се в директорията на курса и изпълни:
+За да стартирате Jupyter локално, отворете терминала/на командния ред, преминете към директорията на курса и изпълнете:
 
 ```bash
 jupyter notebook
@@ -132,26 +152,26 @@ jupyter notebook
 jupyterhub
 ```
 
-Това ще стартира Jupyter инстанция, а URL адресът за достъп до нея ще се покаже в командния прозорец.
+Това ще стартира екземпляр на Jupyter, а URL адресът за достъп до него ще се покаже в прозореца на командния ред.
 
-След като достъпиш URL адреса, трябва да видиш съдържанието на курса и да можеш да навигираш до всеки `*.ipynb` файл. Например, `08-building-search-applications/python/oai-solution.ipynb`.
+След като отворите URL адреса, би трябвало да видите общия план на курса и да можете да отворите всеки `*.ipynb` файл. Например, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Добави твоите API ключове
+## 3. Добавете API ключовете си
 
-Защитата на API ключовете ти е важна при изграждането на всякакви приложения. Препоръчваме да не съхраняваш API ключове директно в кода си. Качването на тези данни в публично хранилище може да доведе до проблеми със сигурността и дори нежелани разходи, ако бъдат използвани злонамерено.
-Ето стъпка по стъпка ръководство как да създадеш `.env` файл за Python и да добавиш своите идентификационни данни за Microsoft Foundry Models:
+Когато създавате какъвто и да е тип приложение, е важно да пазите API ключовете си в безопасност. Препоръчваме да не съхранявате API ключове директно в кода си. Записването на тези данни в публично хранилище може да доведе до проблеми със сигурността и дори до нежелани разходи, ако бъдат използвани от злонамерено лице.
+Ето ръководство стъпка по стъпка за създаване на `.env` файл за Python и добавяне на идентификационните данни за Microsoft Foundry Models:
 
-> **Забележка:** GitHub Models (и неговата променлива `GITHUB_TOKEN`) се прекратяват в края на юли 2026 г. Това ръководство използва [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). Предпочиташ да работиш изцяло офлайн? Виж [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Забележка:** В това ръководство се използват [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [В урок 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) се използва същият минимално необходим вариант на Python и удостоверяване чрез Microsoft Entra ID вместо API ключове за модел; следвайте инструкциите за настройка в самия урок. Предпочитате да работите изцяло офлайн? Вижте [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Навигирай до директорията на проекта си**: Отвори терминала или командния ред и се насочи до кореновата директория на проекта, където искаш да създадеш `.env` файла.
+1. **Отидете в директорията на проекта**: Отворете терминала или командния ред и отидете в основната директория на проекта, където искате да създадете `.env` файла.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Създай `.env` файла**: Използвай предпочитания текстов редактор, за да създадеш нов файл с име `.env`. Ако използваш командния ред, можеш да използваш `touch` (на Unix базирани системи) или `echo` (на Windows):
+2. **Създайте `.env` файл**: Използвайте предпочитания от вас текстов редактор, за да създадете нов файл с име `.env`. Ако използвате командния ред, можете да използвате `touch` (в системи, базирани на Unix,) или `echo` (в Windows):
 
-   Unix базирани системи:
+   Системи, базирани на Unix:
 
    ```bash
    touch .env
@@ -163,61 +183,61 @@ jupyterhub
    echo . > .env
    ```
 
-3. **Редактирай `.env` файла**: Отвори `.env` файла в текстов редактор (напр. VS Code, Notepad++ или друг). Добави следните редове във файла, като заместиш шаблоните със своята действителна крайна точка на Microsoft Foundry проект и API ключ:
+3. **Редактирайте `.env` файла**: Отворете `.env` файла в текстов редактор (например VS Code, Notepad++ или друг редактор). Добавете следните редове във файла, като замените заместителите с реалната крайна точка на проекта си в Microsoft Foundry и API ключа:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Запази файла**: Запази промените и затвори редактора.
+4. **Запазете файла**: Запазете промените и затворете текстовия редактор.
 
-5. **Инсталирай `python-dotenv`**: Ако още не си го направил, трябва да инсталираш пакет `python-dotenv`, за да зареждаш променливите на средата от `.env` файла в Python приложението си. Можеш да го инсталираш чрез `pip`:
+5. **Инсталирайте `python-dotenv`**: Ако все още не сте го направили, ще трябва да инсталирате `python-dotenv` пакета, за да заредите променливите на средата от `.env` файла в приложението си на Python. Можете да го инсталирате с `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Зареди променливите на средата в Python скрипта си**: В Python скрипта си използвай пакета `python-dotenv`, за да заредиш променливите на средата от `.env` файла:
+6. **Заредете променливите на средата в скрипта си на Python**: В скрипта си на Python използвайте пакета `python-dotenv` за да заредите променливите на средата от `.env` файла:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Зареждане на променливи на средата от .env файл
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Достъп до променливите на Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Това е! Успешно създаде `.env` файл, добави своите идентификационни данни на Microsoft Foundry Models и ги зареди в Python приложението си.
+Готово! Успешно създадохте `.env` файл, добавихте идентификационните данни за Microsoft Foundry Models и ги заредихте в приложението си на Python.
 
-🔐 Никога не комитвай `.env` — той вече е в `.gitignore`.
-Пълните инструкции за доставчиците се намират в [`providers.md`](03-providers.md).
+🔐 Никога не комитвайте .env — той вече е включен в .gitignore.
+Пълните инструкции за доставчиците можете да намерите в [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Какво следва?
 
-| Искам да…         | Отиди на…                                                              |
+| Искам да…          | Отиди на…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Започна урок 1     | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Настроя LLM доставчик| [`providers.md`](03-providers.md)                                       |
-| Срещна други ученици | [Присъедини се към нашия Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Започнете урок 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Настройте доставчик на LLM | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Запознайте се с други обучаеми | [Присъединете се към нашия Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
 ## 5. Отстраняване на проблеми
 
-| Симптом                                   | Решение                                                         |
+| Симптом                                   | Решение                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | Добави Python в PATH или отвори терминала отново след инсталация|
-| `pip` не може да компилира колела (Windows) | Изпълни `pip install --upgrade pip setuptools wheel` и опитай пак.|
-| `ModuleNotFoundError: dotenv`             | Изпълни `pip install -r requirements.txt` (средата не е инсталирана).|
-| Docker build се проваля *No space left*  | Docker Desktop ▸ *Settings* ▸ *Resources* → увеличи дисковото пространство.|
-| VS Code продължава да иска преотваряне    | Вероятно имаш активни и двете опции; избери една (venv **или** контейнер)|
-| OpenAI 401 / 429 грешки                   | Провери стойността на `OPENAI_API_KEY` / ограничения в заявките.|
-| Грешки при използване на Conda            | Инсталирай Microsoft AI библиотеки с `conda install -c microsoft azure-ai-ml`|
+| `python not found`                        | Добавете Python към PATH или отворете отново терминала след инсталирането            |
+| `pip` не може да създаде wheels (Windows)       | `pip install --upgrade pip setuptools wheel` и опитайте отново.        |
+| `ModuleNotFoundError: dotenv`             | Изпълнете `pip install -r requirements.txt` (средата не е инсталирана).   |
+| Изграждането на Docker е неуспешно *Няма останало свободно място*        | Docker Desktop ▸ *Настройки* ▸ *Ресурси* → увеличете размера на диска. |
+| VS Code продължава да подканва за повторно отваряне         | Възможно е да имате активни и двата варианта; изберете един (виртуална среда **или** контейнер)|
+| OpenAI 401 / 429 грешки                   | Проверете `OPENAI_API_KEY` стойността / и ограниченията за честота на заявките.             |
+| Conda не може да намери търсената версия на Python    | Проверете наличните версии в избрания канал или използвайте вариант A за изданието от Python.org. |
 
 ---
 

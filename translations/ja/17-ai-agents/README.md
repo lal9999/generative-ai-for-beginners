@@ -1,246 +1,438 @@
-[![オープンソースモデル](../../../translated_images/ja/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![AIエージェントのレッスン動画 (2026年12月の今回の更新前に収録)](../../../translated_images/ja/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# AIエージェントの構築
 
 ## はじめに
 
-AI エージェントは、生成AIのエキサイティングな進展を表しており、大規模言語モデル（LLM）がアシスタントから実際にアクションを起こせるエージェントへと進化することを可能にします。AIエージェントのフレームワークは、開発者がLLMにツールや状態管理へのアクセスを提供できるアプリケーションを作成することを可能にします。また、これらのフレームワークは可視性を高め、ユーザーや開発者がLLMによって計画されたアクションを監視できるようにし、体験管理を改善します。
+AIエージェントは、言語モデルにツールと会話状態を組み合わせたものです。単に
+次にすべきことを提案するだけでなく、エージェントは利用可能なツールを選び、その結果を確認して、
+次に何をするかを決定できます。開発者であるあなたが、実行可能な操作を決めます。
 
-本レッスンでは以下の内容をカバーします：
+このレッスンでは、Microsoftのプラットフォームにおける、相互に補完し合う3つの構成要素を取り上げます。
 
-- AIエージェントとは何かを理解する - AIエージェントとは正確には何か？
-- 5つの異なるAIエージェントフレームワークを探る - それぞれの特徴は？
-- これらのAIエージェントを異なるユースケースに適用する - いつAIエージェントを使うべきか？
+- **Microsoft Agent Framework**: Pythonまたは.NETでエージェントを作成し、オーケストレーションします。
+- **Foundry Agent Service**: エージェントの定義、会話、ツールにマネージドサービスを利用します。
+- **Microsoft Foundry Models**: エージェントが呼び出すモデルを見つけてデプロイします。
+
+元の動画では以前のフレームワークを紹介しています。現在の実装については、以下の
+例を参照してください。製品とパッケージの情報は **2026年12月4日**.
 
 ## 学習目標
 
-本レッスンを修了後には、以下のことができるようになります：
+このレッスンを終えると、次のことができるようになります。
 
-- AIエージェントとは何か、どのように使われるか説明できる。
-- 人気のあるAIエージェントフレームワークの違いと特徴を理解する。
-- AIエージェントの機能を理解し、それを使ったアプリケーションを構築できる。
+- エージェントの定義である **LLM + 状態 + ツール** を説明する。
+- 型指定された関数ツールとMicrosoft Entra ID認証を使って、Agent Frameworkエージェントを構築する。
+- 会話状態を保持し、複数のエージェントを連携させる。
+- 独自のエージェントアプリケーションを実行するか、Foundry Agent Serviceを利用するかを選択する。
+- エージェントの動作を評価し、権限と人間による承認でツールを保護する。
 
 ## AIエージェントとは？
 
-AIエージェントは生成AIの世界で非常にエキサイティングな分野です。この興奮には用語やその応用の混乱が伴う場合があります。多くのAIエージェントと呼ばれるツールを包括的かつシンプルに扱うために、以下の定義を使用します：
+**AIエージェントを使うと、大規模言語モデルが (LLM) タスクを実行できるようになります。モデルにアクセス権を与えることで、
+状態とツールを使えるようにします.**
 
-AIエージェントは大規模言語モデル（LLM）に<strong>状態</strong>と<strong>ツール</strong>へのアクセスを与えることでタスクを実行できるようにします。
+![エージェントは、言語モデル、会話状態、ツールを組み合わせて、ユーザーの要求に基づいて動作します。](../../../translated_images/ja/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![エージェントモデル](../../../translated_images/ja/what-agent.21f2893bdfd01e6a.webp)
+<strong>大規模言語モデル</strong> - モデルは要求を解釈し、次のアクションを提案します。
+Foundryカタログにある例には、 `gpt-5-mini` (バージョン `2025-08-07`),
+`gpt-5.4-mini` (バージョン `2026-03-17`) および `Llama-3.3-70B-Instruct`があります。これらは、確認時点で
+一般提供 (GA) されています。詳しくは、確認した
+[モデルのライフサイクル表](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GAであっても、すべてのリージョンで利用できることや、あらゆるツールと互換性があることを意味しません。このレッスンでは、
+コースの既定のモデルを使用します。 `gpt-5-mini`任意の名前でデプロイします。
 
-これらの用語を定義しましょう：
+<strong>状態</strong> - 会話履歴、ツールの結果、アプリケーションデータが、次のターンの
+コンテキストになります。状態はモデルのトレーニングとは異なり、
+プロセスを再起動しても自動的に保持されるわけではありません。
 
-<strong>大規模言語モデル</strong> - 本コースで言及されるモデルで、GPT-5、GPT-4o、Llama 3.3などがあります。
+<strong>ツール</strong> - 関数、検索サービス、API、その他のエージェントが、特定のタスクを実行します。
+モデルはツール呼び出しを要求し、アプリケーションまたはサービスがそれを実行します。
+モデルにツールを与えても、アプリケーションのアクセス制御を回避する権限を与えることにはなりません。
 
-<strong>状態</strong> - LLMが作業しているコンテキストを指します。LLMは過去のアクションの文脈と現在の文脈を利用し、その後のアクションの意思決定を導きます。AIエージェントフレームワークはこのコンテキストの管理を容易にします。
+## エージェントを使う場面
 
-<strong>ツール</strong> - ユーザーが要求しLLMが計画したタスクを完了するために、LLMはツールへアクセスする必要があります。ツールの例としてはデータベース、API、外部アプリケーション、または別のLLMも含まれます。
+タスクの途中で見つかった情報によって次のステップが変わる場合、エージェントが役立ちます。
+教育アシスタントは、コースのガイダンスを取得し、レッスンの前提条件を確認して、
+学習者に確認の質問をすることができます。サポートエージェントは、問題を診断し、
+担当者の承認を得るためのチケットを作成できます。
 
-これらの定義は、これからの実装を理解する上で基礎となるでしょう。さまざまなAIエージェントフレームワークを見てみましょう：
+固定された計算や予測可能な手順には、通常のコードを使いましょう。ドキュメントに基づく回答だけが必要なら、検索と
+単一のモデル呼び出しを使います。複数のエージェントを使うと、遅延、コスト、障害要因が
+増えます。まずは1つから始め、明確な理由がある場合にのみ追加しましょう。
 
-## LangChain エージェント
+| ニーズ | 適切な出発点 | 運用するもの |
+| --- | --- | --- |
+| カスタムPython/、.NETのロジック、明示的なワークフロー、ローカルツール | Microsoft Agent Framework | アプリケーション、ホスティング、状態ストレージ、テレメトリ |
+| マネージドエージェント定義、サービス側のツール、会話 | Foundry Agent Service | エージェント構成、アクセス、評価、接続済みリソース。エージェントサービスはFoundryが運用 |
+| 既存のグラフベースアプリケーション、または別のエコシステム | LangGraphなどのその他のフレームワーク | アプリケーションとフレームワークの統合。Foundryからモデルを提供することも可能 |
 
-[LangChain Agents](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) は上記定義の実装例です。
+これらは相互に排他的ではありません。Agent FrameworkからFoundry Agent Serviceを呼び出せます。
+また、Agent FrameworkのコードをFoundryのホステッドエージェントとしてパッケージ化できます。
 
-<strong>状態</strong> を管理するために、組み込みの `AgentExecutor` 関数を使用します。これは定義された `agent` と利用可能な `tools` を受け入れます。
+## Microsoft Foundry Models
 
-`AgentExecutor` はチャット履歴も保存し、チャットの文脈を提供します。
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+では、Microsoft、OpenAIなどのプロバイダーのモデルカタログを利用できます。モデルの
+カードで、ライセンス、ライフサイクル、サポートされるAPI、ツール呼び出し、リージョン、料金を確認してください。
+モデル名を変更しても、エージェントの動作が変わらないとは限りません。
 
-![Langchain エージェント](../../../translated_images/ja/langchain-agents.edcc55b5d5c43716.webp)
+### モデルをデプロイして認証する
 
-LangChainはLLMがアクセスできるコミュニティおよびLangChainチームによる[ツールカタログ](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst)を提供しています。
+1. 次の手順に従って [コースのプロバイダー設定](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   と [Foundryリソースのクイックスタート](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   を参照し、AzureサブスクリプションにFoundryリソースとプロジェクトを作成します。
+2. で [Foundryカタログ](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   から `gpt-5-mini` を選択し、利用可能な **Global Standard** デプロイでデプロイします。
+   記録するのは <strong>デプロイ名</strong>, であり、カタログのモデルIDだけではありません。
+3. コピーするのは <strong>プロジェクトのエンドポイント</strong> です。プロジェクトのウェルカム/概要ページにあります。形式は次のようになります。
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. 管理者に依頼して、適切なFoundryスコープで **Foundry User** ロール (以前の名称は **Azure AI User**) を割り当ててもらいます。これにより、モデルとエージェントを呼び出せます。
+   リソースやデプロイの作成には、追加の
+   権限が必要です。 [クイックスタートの前提条件](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. を参照してください。 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   をインストールして、 `az login`を実行し、意図したサブスクリプションを選択します。 `az account set --subscription <subscription-id>`.
+   例では、 `AzureCliCredential` をローカルで使用します。Azureでは、開発者のCLIセッションではなく、
+   意図的に構成したマネージドIDを使用してください。
 
-これらのツールを定義し、`AgentExecutor` に渡すことができます。
+> [!IMPORTANT]
+> Foundryは、手軽にモデルを試すためのものであり、 <strong>推論が無料であることを保証するものではありません</strong>.
+> 例を実行する前に、トライアルの利用資格、サブスクリプションの課金、モデルとツールの料金、クォータを確認してください。
+> 予算を設定し、不要になったリソースは削除してください。
 
-可視性はAIエージェントを語る上で重要な要素です。開発者がLLMがどのツールをなぜ使っているのか理解することが重要です。そのためLangChainチームはLangSmithを開発しました。
+### デプロイの選択肢を理解する
 
-## AutoGen
+**サーバーレスAPI** では、Microsoftが推論インフラストラクチャを運用します。この
+選択肢では、 **Standard** デプロイはトークン単位で課金され、 **Provisioned** デプロイはスループット容量を予約します。
+Global、Data Zone、地理的な選択肢によって、推論の処理場所が変わります。
+この演習では通常、Provisioned容量は必要ありません。
+マネージドコンピューティングは別の選択肢で、専用コンピューティングが必要なモデル向けです。
+詳しくは、 [デプロイの種類の比較](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-次に紹介するAIエージェントフレームワークは [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst)です。AutoGenの主な焦点は会話であり、エージェントは<strong>対話可能</strong>かつ<strong>カスタマイズ可能</strong>です。
+**Model routerの**, バージョン `2025-11-18`はGAであり、サポートされる基盤
+モデルから選択します。ツールとの互換性の確認や結果の評価に代わるものではありません。
+このレッスンでは、比較を解釈しやすくするため、特定のデプロイを使用します。
 
-<strong>対話可能</strong> - LLMは別のLLMと会話を開始し、継続してタスクを完了できます。これは `AssistantAgents` を作成し、特定のシステムメッセージを与えることで実現します。
+> [!NOTE]
+> **GitHub Modelsを以前使っていた方へ：移行方法.** サービスは
+> **2026年7月30日**, に推論APIを含めて廃止されました。Foundryプロジェクトを作成し、
+> モデルをデプロイして、エンドポイントを置き換え、古いモデルアクセス用トークンをEntra ID
+> 認証に置き換えてください。古いモデルアクセス用シークレットは環境から削除してください。
+> 詳しくは、 [公式の移行ガイド](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+以下は移行の比較であり、 <strong>実行可能な旧式の例ではありません</strong>:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-<strong>カスタマイズ可能</strong> - エージェントはLLMだけでなくユーザーやツールとして定義できます。開発者は `UserProxyAgent` を定義し、ユーザーからのフィードバックを受け取りタスクの進行を継続または停止させることができます。
+完全な [モデルアクセスの例](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) 読み込み、 `.env`認証し、
+デプロイ済みモデルを呼び出して、クライアントを閉じます。プロジェクトのエンドポイントとリソースの
+エンドポイントは異なります。推測でプロジェクトパスをリソースエンドポイントに追加しないでください。
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### 状態とツール
-
-状態を変更し管理するために、Assistant AgentはPythonコードを生成してタスクを完遂します。
-
-プロセスの例は以下の通りです：
-
-![AutoGen](../../../translated_images/ja/autogen.dee9a25a45fde584.webp)
-
-#### システムメッセージで定義されたLLM
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-このシステムメッセージは特定のLLMにどの機能がタスクに関係しているかを指示します。AutoGenでは異なるシステムメッセージを持つ複数のAssistantAgentsを定義できます。
-
-#### ユーザーによってチャットが開始される
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-user_proxy（人間）からのこのメッセージがAgentが実行すべき関数を探るプロセスを始めます。
-
-#### 関数が実行される
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-初期チャットの処理後、Agentは呼び出す提案ツールを送信します。ここでは `get_weather` という関数です。設定によってはこの関数は自動で実行されAgentに読み取られるか、ユーザーの入力に基づき実行されます。
-
-[AutoGenのコードサンプル](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst)も参照し、構築方法をさらに探索できます。
+**APIキーを使う場合:** リソースの `/openai/v1/`
+エンドポイントを使う既存のコースサンプルでは、 `AZURE_INFERENCE_CREDENTIAL` から取得したキーをOpenAIクライアントに渡す場合があります。
+ここではこれを既定の方法としていません。キーをEntraの資格情報として渡したり、
+リソースキーでプロジェクトのエージェント管理APIにアクセスできると考えたりしないでください。
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) はMicrosoftのオープンソースSDKで、<strong>Python</strong>と<strong>.NET</strong>の両方でAIエージェントやマルチエージェントシステムの構築が可能です。これは以前のMicrosoftプロジェクトの強みである<strong>Semantic Kernel</strong>の企業向け機能と<strong>AutoGen</strong>のマルチエージェントオーケストレーションを統合した単一のサポートされるフレームワークです。新しいエージェントプロジェクトを始めるなら、AutoGenの推奨後継とされています。
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+は、Pythonおよび.NETでエージェントやマルチエージェントのワークフローを構築するための、Microsoftのオープンソースフレームワークです。
+このレッスンでは、Microsoftが推奨するコードファーストの出発点です。
+フレームワークはアプリケーション内で実行されます。これを選んでも、コードが自動的にホストされたり、
+状態が永続化されたりするわけではありません。
 
-フレームワークは単一の<strong>チャットエージェント</strong>から複雑な<strong>マルチエージェントワークフロー</strong>まで拡張可能で、Microsoft Foundry、Azure OpenAI、OpenAIと直接統合します。OpenTelemetryによる組み込みの可観測性も提供し、エージェントの動作を正確に追跡できます。
+### このレッスンのセットアップ
 
-### 状態とツール
+新しい環境には **Python 3.14.11** を使用してください。 **Python 3.12** がコースの最低バージョンです。
+このレッスンで固定されているAgent Frameworkパッケージは、ルートのコース依存関係に混ぜず、
+専用の仮想環境にインストールしてください。
 
-<strong>状態</strong> - フレームワークは<strong>スレッド</strong>を通じて会話のコンテキストを管理します。エージェントはメッセージ履歴（ユーザーの要求、ツール呼び出し、それらの結果）を追跡し、各ターンが前のターンに基づいて積み重なります。スレッドは永続化可能で、会話を中断して再開できます。
-
-<strong>ツール</strong> - エージェントにツールを渡すには、通常のPython関数を渡します。型アノテーションされたパラメーターは自動的にスキーマに変換され、モデルがどのようにいつ呼び出すかを知ることができます（関数呼び出し）。また、Model Context Protocol (MCP) サーバーやコードインタプリタのようなホストされたツールもサポートしています。
-
-カスタムツールを持つ単一エージェントの例はこちらです：
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Microsoft FoundryでAzure OpenAIに接続するには、エンドポイントと資格情報をクライアントに渡します：
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### マルチエージェントワークフロー
-
-フレームワークの真価は複数のエージェントをオーケストレーションする点にあります。例として、エージェントを順番に実行し（それぞれがコンテキストを次に渡す）、または複数のエージェントを並列で実行して結果を集約できます。
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# エージェントを順番に実行し、会話のコンテキストをチェーンに沿って渡す
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# エージェントに並列でファンアウトし、それから彼らの応答を集約する
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-フレームワークのインストールと開始方法：
+から `17-ai-agents`仮想環境を作成して有効化し、
+[ローカルセットアップ手順](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)に従ってから、次を実行します。
 
 ```bash
-pip install agent-framework-core
-# オプションの統合
-pip install agent-framework-openai       # OpenAI と Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-[Microsoft Agent Frameworkリポジトリ](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)や[公式ドキュメント](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)も参照してください。
+この内容を [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) にコピーして、 `.env` <strong>このレッスンのディレクトリに</strong>, を設定し、
+`FOUNDRY_PROJECT_ENDPOINT` と `FOUNDRY_MODEL` をプロジェクトのエンドポイントとデプロイ名に設定します。
+モデルAPIキーは不要です。Pythonスクリプトはこのファイルを読み込み、
+既存の環境変数を上書きしません。
 
-## Taskweaver
+例では `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` と
+`python-dotenv==1.2.4`を固定しています。アップグレードの前に、
+[PyPIパッケージ](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+と [上流リポジトリ](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+を確認してください。パッケージのバージョンはすべて同じではありません。
 
-次に紹介するエージェントフレームワークは [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst) です。これは "コードファースト" エージェントとして知られており、`strings` だけでなくPythonのDataFrameを扱えるため、データ分析や生成タスクに非常に有用です。グラフやチャートの作成、乱数生成などが可能です。
+### 型指定された関数ツールを使う単一エージェント
 
-### 状態とツール
+完全な [Pythonの例](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-会話の状態管理には `Planner` の概念を使います。`Planner` はユーザーのリクエストを受け取り、そのリクエストを満たすために完了すべきタスクをマッピングするLLMです。
-
-タスクを完了するために、`Planner` は `Plugins` と呼ばれるツールのコレクションにアクセスします。これはPythonクラスや一般的なコードインタプリタです。プラグインは埋め込み（embeddings）として保存され、LLMが正しいプラグインをより良く検索できるようにしています。
-
-![Taskweaver](../../../translated_images/ja/taskweaver.da8559999267715a.webp)
-
-異常検知を扱うプラグインの例：
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-コードは実行前に検証されます。Taskweaverでコンテキスト管理を助けるもう一つの機能が `experience` です。Experienceは会話のコンテキストをYAMLファイルに長期保存でき、設定によりLLMは過去の会話を通じて特定タスクを時間とともに改善します。
+を実行します。 `get_course_policy(topic: str) -> str` 関数は、明確にラベル付けされた簡単な
+架空の教育方針を返します。 `@tool` デコレーター、パラメーターの型注釈、docstringが、
+モデルにツールの内容を説明します。 `FoundryChatClient` を使ってプロジェクトに接続し、
+`AzureCliCredential`; `Agent` がツール呼び出しのループを処理します。
 
-## JARVIS
+これは読み取り専用で、内容が固定されたツールであり、実際の学校方針サービスではありません。
+実際のアプリケーションでは、ツールの引数を検証し、モデルの指示とは独立して、
+サインイン中のユーザーの権限をツール内で適用してください。
 
-最後に紹介するエージェントフレームワークは [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst) です。特徴として、JARVISは会話の `state` を管理するのにLLMを使用し、`tools` は他のAIモデルになっています。各AIモデルは物体検出、文字起こし、画像キャプション付けなど特定のタスクを専門的に実行します。
+.NET版の例を使う場合は、 **.NET 8 SDK以降**, をインストールし、
+`17-ai-agents`から次を実行します。
 
-![JARVIS](../../../translated_images/ja/jarvis.762ddbadbd1a3a33.webp)
-
-汎用モデルであるLLMはユーザーのリクエストを受け取り、特定のタスクと完遂に必要な引数／データを特定します。
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-次に、LLMはAIモデルが解釈可能な形式（JSONなど）でリクエストを整形します。AIモデルがタスクに基づく予測を返したら、そのレスポンスをLLMが受け取ります。
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) は `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` と `DefaultAzureCredential`を使用し、同じレッスンを読み込みます。 `.env`.
+は [プロジェクトファイル](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) で `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0と `dotenv.net` 4.2.0.
+を固定しています。 [NuGetパッケージ](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+には、Agent Frameworkのコア依存関係が含まれます。
 
-複数のモデルがタスク完遂に必要な場合は、それらのレスポンスを解釈しまとめてユーザーへの応答を生成します。
+### スレッド、セッション、永続化
 
-下記の例は、ユーザーが画像内の物体の説明と数を要求した場合の動作例です：
+以前のチュートリアルでは、会話のコンテナを <em>スレッド</em>. と呼んでいました。現在のAgent
+Framework APIでは、 **AgentSession**. を使います。ターンをまたいでセッションを再利用しないと、
+後続の会話でコンテキストが失われることがあります。
+
+Pythonの例では、 `agent.create_session()`を使ってセッションを作成し、2回のターンを実行して、
+でシリアル化し、 `session.to_dict()` で復元します。 `AgentSession.from_dict()`.
+保存したセッションを再開するには、もう一度実行します。.NET版では、
+`CreateSessionAsync()`を使ってセッションを作成し、 `SerializeSessionAsync()` でシリアル化して、
+`DeserializeSessionAsync()`.
+
+で復元します。例ではレッスンの無視対象 `.state` ディレクトリに状態を保存します。これは
+学習上の便宜を図るためのものであり、 <strong>複数ユーザー向けの永続化設計ではありません</strong>. 保護と暗号化を行い、
+本番環境のストレージに保持期間を設定し、会話を再開する前にユーザーの/テナントの所有権を確認してください。
+ローカルセッションがサーバー側の履歴を参照している場合があります。その参照を保存しても、
+サービスのデータを独立してバックアップしたことにはなりません。
+詳しくは、 [セッションストレージのガイダンス](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+
+### MCPとホステッドツール
+
+この [オプションのツール例](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) では、異なる2つの選択肢を紹介します。
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+<strong>コードインタープリター</strong> は、サービスが管理する環境でPythonを実行します。あなたの
+ノートPC上ではありません。統計の計算やグラフの作成ができ、ツール料金が別途発生します。
+この例では `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (（MCP）)** を使って、標準インターフェース経由でツールを公開します。
+`FoundryChatClient.get_mcp_tool()` により、FoundryにリモートMCPサーバーを呼び出すよう指示します。
+この例で許可するのは、Microsoft Learnの公開サーバー上の `microsoft_docs_search` のみ
+であり、読み取り専用の検索を自動実行することを明示的に許可しています。任意のツールや非公開データへのアクセスを
+許可するものではありません。リモートMCPサーバーは、引き続き誰かが運用する必要があります。ホステッド
+ツールの *実行は、* Foundryがあらゆる
+サードパーティのMCPサーバーをホストすることを意味しません。
+
+副作用のあるツールでは、実行前に承認を必須とし、承認の往復処理を実装してください。
+信頼できないMCPサーバーに対して、無条件の自動承認を決して使用しないでください。
+詳しくは、 [ホステッドMCPツール](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### マルチエージェントのワークフロー
+
+現在のPythonオーケストレーションビルダーは `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` と `GroupChatBuilder` です。 `agent_framework.orchestrations`.
+順次処理はパイプラインに沿ってコンテキストを渡し、並行処理は作業を分散し、
+ハンドオフは制御を移し、グループチャットは共有の議論を調整します。
+より複雑なパターンを追加する前に、 [順次ワークフローのチュートリアル](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+を参照してください。
+
+完全な [ビジネス会議の例](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) では、次の順序で進む
+ワークフローを使用します。教育担当リード、エンジニアリング担当リード、議長の順です。各参加者は
+それまでの議論を確認でき、議長はビジネス上の決定が承認されたかのように装うのではなく、未解決の質問を要約します。
+未解決の質問を要約します。
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### OpenTelemetry による可観測性
+
+Python エージェントとワークフローでは `configure_otel_providers()`を呼び出します。トレースを
+ローカルで調べるには、レッスンで `ENABLE_CONSOLE_EXPORTERS=true` を設定します `.env`。コレクターを使用する場合は、
+を構成し、 `OTEL_EXPORTER_OTLP_ENDPOINT` 適切なエクスポーター認証を設定してください。
+機密コンテンツのキャプチャは無効のままにしてください。プロンプト、学習者データ、ツールの結果には
+個人情報が含まれることがあります。
+
+Application Insights を Foundry プロジェクトに接続しても、 <strong>自動的に</strong> ローカル アプリケーションが計測されるわけではありません。アプリケーションのエクスポーターを構成して
+トレースを送信し、Foundry のトレース
+評価を使って、ツールの選択、失敗、レイテンシ、/コスト、回答の品質を調べます。
+Python および .NET の可観測性ガイド [に従ってください](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+は、エージェントの構築、デプロイ、運用のためのマネージド プラットフォームです。 **プロンプト
+エージェント** は、バージョン管理された定義（ (モデル、指示、ツール) ）を Foundry に保存します。
+一方、 **ホステッド エージェント** は、独自のコードをパッケージ化し、Foundry が管理するインフラストラクチャ上で実行します。
+また、 **エフェメラル エージェント**, は、Agent Framework の例のように、定義をアプリケーション内に保持し、
+Foundry プロジェクトの Responses API を呼び出します。
+
+モデル、指示、マネージド ツールで十分な場合は、マネージド プロンプト エージェントを選びます。
+カスタムのアプリケーション ロジック、ローカル ツール、またはホスティングの制御が必要な場合は、独自の Agent Framework プロセスを選びます。
+これらの方法では、モデルとサービス側のツールを共有できます。
+異なる SDK を競合させるものではありません。
+
+### プロジェクトでエージェントを作成する
+
+Foundry ポータルでプロジェクトを開き、 <strong>エージェント</strong> ページでプロンプト
+エージェントを作成し、デプロイを選択して指示を追加し、プレイグラウンドで試します。
+必要なツールと接続だけを追加してください。ポータルのラベルは変更されることがあります。最新の手順は
+[プロンプト エージェントのクイックスタート](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+を参照してください。
+
+SDK を使う場合の同等の手順は次のとおりです。
+
+```bash
+python python/managed_agent.py
+```
+
+この [完全な例](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) では `AIProjectClient`,
+`PromptAgentDefinition` と `project.agents.create_version()`を使用します。例では、
+一意の名前を持つ教育用エージェントを作成し、その Responses エンドポイントを新しいバージョンに明示的にルーティングして、2 ターン実行した後、会話、応答、一時エージェントを削除します。
+その後、会話、応答、一時エージェントを削除します。
+ローカルの関数ツールをデプロイするものではありません。
+ローカル コードは呼び出し元に残すか、別途ホストする必要があります。
+
+### メッセージと実行のライフサイクル
+
+新しい **エージェントでは、**, エージェントのバージョンを作成し、 <strong>会話</strong>, を作成して、
+入力を **Responses に送信します。**. 会話には、
+ツール呼び出し/や結果などのメッセージとその他の項目が保存されます。応答は実行とその出力を表します。後続の処理には同じ
+会話 ID を再利用します。ローカル ツールまたは承認を必要とする応答は、呼び出し元が要求された結果または承認を提供するまで
+完了しません。
+
+Foundry <strong>クラシック</strong> では引き続き *スレッド、メッセージ、実行 (という用語を見かけることがあります。)*:
+スレッドを作成し、ユーザー メッセージを追加して実行を作成し、必要なアクションを処理して、
+完了または失敗を確認/してからアシスタントのメッセージを読み取ります。これらの
+SDK オブジェクトやライフサイクル呼び出しを、現在の会話と/Responses の例と混在させないでください。
+ここでの新規開発では、
+[プロジェクト Responses API のクイックスタート](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### 組み込みツールと接続
+
+以下は、明示的にプレビューと記載されているものを除き、現行ドキュメントに記載された一般提供（GA）のツール利用方法です。
+各ツールの
+モデル要件、/リージョン要件、接続のアクセス許可を確認してください。サービスが GA であっても、関連するすべての機能が GA とは限りません。
+関連するすべての機能が GA とは限りません。
+
+| ツール | 目的と提供状況の境界 |
+| --- | --- |
+| [ファイル検索](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | アップロードしたファイルから情報を取得/ベクター ストア。アップロードのアクセス許可とストレージ コストを管理します。 |
+| [コード インタープリター](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | マネージド環境で Python を実行します。追加料金が適用されます。 |
+| [Bing Search によるグラウンディング](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | 公開 Web 情報に基づいて回答を作成し、引用を保持します。Bing Custom Search は **(プレビュー)** であり、ここでは使用しません。 |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | 接続された検索インデックスから情報を取得します。検索リソースとそのデータへのアクセス許可は、引き続きユーザーの責任です。 |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | サポートされている OpenAPI 仕様から操作を公開します。認証を構成し、操作を制限してください。 |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | 明示的な許可リストと承認ポリシーを設定して、リモート ツール サーバーに接続します。 |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | ドキュメントに記載されたキュー ベースのツールまたは MCP サーバーを介して、ホストされたビジネス ロジックに接続します。関数は別途デプロイしてセキュリティを確保してください。 |
+
+[A2A ツールの種類 `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+はプロトコル 1.0 をサポートしており、GA です。以前の `a2a_preview` 統合は引き続き
+**(プレビュー)**. 別のエージェントに接続すると、エンドポイントを介して作業を委任しますが、
+プロセス内の順次ワークフローと同じ実行セマンティクスが提供されるわけではありません。
+このレッスンのマルチエージェント演習は Agent Framework で行い、
+新しい SDK でクラシックな接続エージェントの例をそのまま使用しないでください。
+
+### ID、安全性、評価
+
+ワークロードには Entra ID、スコープを限定したロール、マネージド ID を使用してください。呼び出し元にエージェントの
+呼び出し権限があっても、下流のデータへのアクセスが自動的に許可されるわけではありません。
+ツール接続の ID とデータ アクセスを適切に構成してください。
+
+Foundry にはコンテンツ安全性の制御とトレース/評価機能が用意されています。
+流暢な応答だけでなく、タスクの成功、根拠の確かさ、不適切な情報開示、ツールの選択、
+失敗からの回復を評価してください。コンテンツ フィルターはツールの認可や人によるレビューの代わりにはなりません。
+人によるレビューの代わりにはなりません。
+
+Agent Framework は、このサービスと `FoundryChatClient` およびその
+マネージド エージェント統合を通じて連携します。独自のワークフローにマネージド エンドポイントが必要な場合は、
+次の [Foundry ホステッド エージェント ガイド](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+に従ってください。プロンプト エージェントの定義を作成しても、Python または .NET のコードがアップロードされるわけではありません。
+
+## 知っておくとよいその他のフレームワーク
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** は、
+ステートフルなグラフ、永続的な実行、人間参加型の制御を提供します。このレッスンで以前扱っていた旧式の LangChain Executor チュートリアルに代わる、グラフベースの選択肢です。
+グラフベースの選択肢です。
+適切なモデル統合を使用して Foundry Models を呼び出すことができます。
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** はエージェント、
+ツール、ハンドオフを提供します。互換性のある Foundry Models エンドポイントを使用できますが、
+選択したモデルの API サポートを確認し、トレースを別途構成する必要があります。すべての OpenAI ホスト機能が別のエンドポイントにも存在すると
+想定しないでください。
+
+## 責任ある AI：人間が制御を維持する
+
+- <strong>人間参加型の承認</strong>: では、メッセージの送信、レコードの変更、金銭の使用、助言の公開の前に明示的な承認が必要です。
+  承認はシステム プロンプトだけでなく、コードで実施してください。
+  コードで実施してください。
+- <strong>ツールのアクセス許可</strong>: は読み取り専用から始め、ツールと操作を許可リストに登録し、
+  引数を検証して最小権限を適用してください。プロンプトやツール出力にシークレットを含めないでください。
+- **プロンプト インジェクション**: によって持ち込まれるドキュメント、Web ページ、MCP の結果は信頼できないデータです。
+  シークレットの開示、ポリシーの変更、無関係な
+  ツールの呼び出しを指示する埋め込み命令は無視してください。こうした攻撃をテストし、モデルがだまされた場合でも影響を制限してください。
+- <strong>評価</strong>: では、現実的で敵対的なタスクを少数用意し、トレースを調べ、
+  成功した結果を測定して、時間、/ツール呼び出し、/コストの上限を設定します。
+  モデル、プロンプト、ツール、フレームワークのバージョンを変更した後は再評価してください。
 
 ## 課題
 
-AIエージェントの学習を続けるためMicrosoft Agent Frameworkで構築できます：
+教育系スタートアップの各部門によるビジネス会議をシミュレートするアプリケーションを作成します。
+まず [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) と Foundry モデルのデプロイを使用してください。
 
-- 教育系スタートアップの各部門とのビジネス会議をシミュレートするアプリケーション。
-- LLMが異なるペルソナや優先事項を理解するためのシステムメッセージを作成し、ユーザーが新商品のアイデアを提案できるようにする。
-- その後、LLMが各部門からのフォローアップ質問を生成し、提案や製品アイデアを改良・精緻化する。
+1. 製品のアイデアを提案します。教育、エンジニアリング、財務の担当者にそれぞれ異なる優先事項を設定してください。
+2. Agent Framework の順次オーケストレーションを使い、各部門が有益な
+   追加質問をするようにします。議長には意見の相違を保ち、未回答の質問を列挙させます。
+3. 架空のコース ポリシー検索など、読み取り専用の型付き関数ツールを追加します。
+   会話を保存して再開し、そのトレースを調べます。
+4. 非現実的な予算や、機密性の高い学習者データを含む依頼を含めて、少なくとも 3 つの提案を評価します。
+   意思決定は助言にとどめます。エージェントが支出を承認したり、学習者に連絡したりできないようにしてください。
+   学習者に連絡したりできないようにしてください。
 
-## 学びはここで終わりません、学習を続けましょう
+**発展課題:** 上記のホスティング ガイドを使って会議ワークフローを Foundry ホステッド エージェントとしてデプロイするか、
+会議を要約するマネージド プロンプト エージェントを作成します。
+どのコードがアプリケーションで実行され、どのコードが Foundry で実行されるかを記録してください。
+完了後は、テスト エージェント、保存された会話、使用していない課金対象リソースを削除してください。
 
-本レッスンを修了したら、[Generative AI Learning collection](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst)をチェックして生成AIの知識レベルをさらに高めましょう！
+## 主なポイント
+
+- エージェントとは、アプリケーションのアクセス許可によって制限された、状態とツールを備えたモデルです。
+- まずは Agent Framework のエージェントを 1 つと Entra ID から始め、必要になったときにのみワークフローを導入します。
+- Foundry Models はデプロイを提供し、Foundry Agent Service はマネージド エージェント機能を追加します。
+- 状態を意図的に永続化し、ツール呼び出しを監視して、品質と安全性の両方を評価してください。
+- 新しい Foundry エージェントには、現在の Conversations API と/Responses API を優先してください。
+
+## 学習を続ける
+
+- [初心者向け AI エージェント](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Agent Framework のドキュメント](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Foundry Agent Service のドキュメント](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Foundry Models のドキュメント](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

@@ -89,7 +89,7 @@ Aus mathematischer Sicht misst die Kosinusähnlichkeit den Kosinus des Winkels z
 
 Als Nächstes lernen wir, wie man eine Suchanwendung mit Embeddings erstellt. Die Suchanwendung ermöglicht es Studenten, ein Video durch Eingabe einer Frage zu suchen. Die Suchanwendung gibt eine Liste von Videos zurück, die für die Frage relevant sind. Außerdem liefert die Suchanwendung einen Link zur Stelle im Video, an der die Antwort auf die Frage zu finden ist.
 
-Diese Lösung wurde unter Windows 11, macOS und Ubuntu 22.04 mit Python 3.10 oder höher entwickelt und getestet. Python können Sie von [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) herunterladen.
+Verwenden Sie Python 3.12 oder höher für diese Lösung; für eine neue Umgebung wird Python 3.14.11 empfohlen. Befolgen Sie den [lokalen Einrichtungsleitfaden](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) unter Windows, macOS oder Linux und installieren Sie die Anforderungen dieser Lektion in einer separaten Umgebung.
 
 ## Aufgabe – Erstellen einer Suchanwendung für Studenten
 
@@ -141,9 +141,9 @@ Führen Sie in der Azure Cloud Shell den folgenden Befehl aus, um das OpenAI Emb
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

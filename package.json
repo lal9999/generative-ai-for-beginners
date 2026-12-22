@@ -4,7 +4,8 @@
 	"description": "Generative AI for Beginners - A Curriculum",
 	"main": "index.js",
 	"scripts": {
-		"convert": "node_modules/.bin/docsify-to-pdf"
+		"convert": "node scripts/convert-pdf.js",
+		"pdf:install": "playwright install chromium"
 	},
 	"repository": {
 		"type": "git",
@@ -22,12 +23,11 @@
 	},
 	"homepage": "https://github.com/microsoft/generative-ai-for-beginners#readme",
 	"devDependencies": {
-		"@types/node": "^26.6.5",
-		"docsify-to-pdf": "0.0.5"
+		"@types/node": "^26.6.12",
+		"markdown-it": "^15.0.3",
+		"playwright": "~1.66.0"
 	},
 	"dependencies": {
-		"@azure-rest/ai-inference": "^1.0.0-beta.2",
-		"@azure/core-auth": "^1.11.0",
-		"openai": "^7.39.0"
+		"openai": "^7.74.0"
 	}
 }

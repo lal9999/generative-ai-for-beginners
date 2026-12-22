@@ -1,130 +1,130 @@
-# Izgradnja aplikacija za pretraživanje
+# Izrada aplikacija za pretraživanje
 
-[![Uvod u generativnu AI i velike jezične modele](../../../translated_images/hr/08-lesson-banner.8fff48c566dad08a.webp)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
+[![Uvod u generativnu umjetnu inteligenciju i velike jezične modele](../../../translated_images/hr/08-lesson-banner.8fff48c566dad08a.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/W0-nzXjOjr0?si=GcsqiTTvd7RKbo7V)
 
-> > _Kliknite sliku iznad za prikaz videa ove lekcije_
+> > _Kliknite gornju sliku da biste pogledali videozapis ove lekcije_
 
-LLM modeli nisu samo za chatbotove i generiranje teksta. Također je moguće izgraditi aplikacije za pretraživanje koristeći embeddings. Embeddings su numeričke reprezentacije podataka, poznate i kao vektori, i mogu se koristiti za semantičko pretraživanje podataka.
+LLM-ovi nisu samo chatbotovi i generiranje teksta. Pomoću embeddinga moguće je izraditi i aplikacije za pretraživanje. Embeddingi su numerički prikazi podataka, poznati i kao vektori, a mogu se upotrebljavati za semantičko pretraživanje podataka.
 
-U ovoj lekciji izgradit ćete aplikaciju za pretraživanje za naš edukacijski startup. Naš startup je neprofitna organizacija koja pruža besplatno obrazovanje studentima u zemljama u razvoju. Naš startup ima velik broj YouTube videa koje studenti mogu koristiti za učenje o AI-u. Naš startup želi izgraditi aplikaciju za pretraživanje koja omogućuje studentima da traže YouTube video tako da upišu pitanje.
+U ovoj ćete lekciji izraditi aplikaciju za pretraživanje za našu obrazovnu startup organizaciju. Riječ je o neprofitnoj organizaciji koja učenicima u zemljama u razvoju pruža besplatno obrazovanje. Naša organizacija ima velik broj YouTube videozapisa koje učenici mogu upotrebljavati za učenje o umjetnoj inteligenciji. Želi izraditi aplikaciju koja učenicima omogućuje da pronađu YouTube videozapis upisivanjem pitanja.
 
-Na primjer, student može upisati 'Što su Jupyter bilježnice?' ili 'Što je Azure ML', a aplikacija za pretraživanje vratit će popis YouTube videa relevantnih za pitanje, a još bolje, aplikacija za pretraživanje vratit će poveznicu na mjesto u videu gdje se nalazi odgovor na pitanje.
+Primjerice, učenik može upisati „Što su Jupyter Notebooks?” ili „Što je Azure ML?”, a aplikacija za pretraživanje vratit će popis YouTube videozapisa relevantnih za pitanje. Još bolje, aplikacija će vratiti poveznicu na mjesto u videozapisu na kojem se nalazi odgovor.
 
 ## Uvod
 
-U ovoj lekciji pokrit ćemo:
+U ovoj ćemo lekciji obraditi sljedeće:
 
-- Semantičko vs pretraživanje po ključnim riječima.
-- Što su tekstualni embeddings.
-- Izrada indeksа tekstualnih embeddings.
-- Pretraživanje indeksa tekstualnih embeddings.
+- Semantičko pretraživanje i pretraživanje po ključnim riječima.
+- Što su tekstualni embeddingi.
+- Izrada indeksa tekstualnih embeddinga.
+- Pretraživanje indeksa tekstualnih embeddinga.
 
 ## Ciljevi učenja
 
 Nakon završetka ove lekcije moći ćete:
 
-- Razlikovati semantičko i pretraživanje po ključnim riječima.
-- Objasniti što su tekstualni embeddings.
-- Kreirati aplikaciju koja koristi embeddings za pretraživanje podataka.
+- Razlikovati semantičko pretraživanje od pretraživanja po ključnim riječima.
+- Objasniti što su tekstualni embeddingi.
+- Izraditi aplikaciju koja upotrebljava embeddinge za pretraživanje podataka.
 
-## Zašto izgraditi aplikaciju za pretraživanje?
+## Zašto izraditi aplikaciju za pretraživanje?
 
-Izrada aplikacije za pretraživanje pomoći će vam razumjeti kako se koriste embeddings za pretraživanje podataka. Također ćete naučiti kako izgraditi aplikaciju za pretraživanje koju studenti mogu koristiti kako bi brzo pronašli informacije.
+Izradom aplikacije za pretraživanje naučit ćete kako upotrebljavati embeddinge za pretraživanje podataka. Naučit ćete i kako izraditi aplikaciju koju učenici mogu upotrebljavati za brzo pronalaženje informacija.
 
-Lekcija uključuje indeks embeddingsa transkripata YouTubea za Microsoftov [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) YouTube kanal. AI Show je YouTube kanal koji vas uči o AI i strojnome učenju. Indeks embeddingsa sadrži embeddings za svaki YouTube transkript do listopada 2023. Koristit ćete indeks embeddingsa za izgradnju aplikacije za pretraživanje za naš startup. Aplikacija za pretraživanje vraća poveznicu na mjesto u videu gdje se nalazi odgovor na pitanje. Ovo je izvrstan način za studente da brzo pronađu potrebne informacije.
+Lekcija obuhvaća indeks embeddinga koji sadrži transkripte s YouTube kanala Microsoft [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) YouTube. AI Show YouTube je kanal na kojem možete učiti o umjetnoj inteligenciji i strojnom učenju. Indeks embeddinga sadrži embeddinge za svaki YouTube transkript do listopada 2023. Indeks embeddinga upotrijebit ćete za izradu aplikacije za pretraživanje za našu organizaciju. Aplikacija vraća poveznicu na mjesto u videozapisu na kojem se nalazi odgovor na pitanje. To je odličan način da učenici brzo pronađu potrebne informacije.
 
-Slijedi primjer semantičkog upita za pitanje 'možeš li koristiti rstudio s azure ml?'. Pogledajte YouTube url, vidjet ćete da url sadrži vremenski pečat koji vas vodi na mjesto u videu gdje se nalazi odgovor na pitanje.
+Slijedi primjer semantičkog upita za pitanje „Može li se koristiti RStudio s Azure ML-om?”. Pogledajte YouTube URL: vidjet ćete da sadrži vremensku oznaku koja vodi do mjesta u videozapisu na kojem se nalazi odgovor na pitanje.
 
-![Semantički upit za pitanje "možeš li koristiti rstudio s Azure ML"](../../../translated_images/hr/query-results.bb0480ebf025fac6.webp)
+![Semantički upit za pitanje „Može li se koristiti RStudio s Azure ML-om?”](../../../translated_images/hr/query-results.bb0480ebf025fac6.webp?WT.mc_id=academic-105485-koreyst)
 
 ## Što je semantičko pretraživanje?
 
-Možda se pitate, što je semantičko pretraživanje? Semantičko pretraživanje je tehnika pretraživanja koja koristi semantiku, odnosno značenje riječi u upitu, kako bi vratila relevantne rezultate.
+Možda se pitate što je semantičko pretraživanje. Semantičko pretraživanje tehnika je pretraživanja koja upotrebljava semantiku, odnosno značenje riječi u upitu, kako bi vratila relevantne rezultate.
 
-Evo primjera semantičkog pretraživanja. Recimo da tražite kupnju automobila, mogli biste pretražiti za 'moj automobilski san', semantičko pretraživanje razumije da ne `sanjate` o automobilu, već da tražite svoj `idealni` automobil. Semantičko pretraživanje razumije vašu namjeru i vraća relevantne rezultate. Alternativa je `pretraživanje po ključnim riječima` koje bi doslovno tražilo snove o automobilima i često vraća nerelevantne rezultate.
+Evo primjera semantičkog pretraživanja. Recimo da želite kupiti automobil. Možda biste pretraživali izraz „moj automobil iz snova”, a semantičko pretraživanje razumije da ne `dreaming` sanjate o automobilu, već želite kupiti svoj `ideal` automobil. Semantičko pretraživanje razumije vašu namjeru i vraća relevantne rezultate. Alternativa je `keyword search` koje bi doslovno pretraživalo snove o automobilima i često vraćalo nerelevantne rezultate.
 
-## Što su tekstualni embeddings?
+## Što su tekstualni embeddingi?
 
-[Tekstualni embeddings](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) su tehnika predstavljanja teksta koja se koristi u [obradi prirodnog jezika](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Tekstualni embeddings su semantičke numeričke reprezentacije teksta. Embeddings se koriste za predstavljanje podataka na način koji je lako razumljiv stroju. Postoji mnogo modela za izradu tekstualnih embeddingsa, u ovoj lekciji fokusirat ćemo se na generiranje embeddingsa korištenjem OpenAI Embedding modela.
+[Tekstualni embeddingi](https://en.wikipedia.org/wiki/Word_embedding?WT.mc_id=academic-105485-koreyst) tehnika su prikaza teksta koja se upotrebljava u području [obrade prirodnog jezika](https://en.wikipedia.org/wiki/Natural_language_processing?WT.mc_id=academic-105485-koreyst). Tekstualni embeddingi semantički su numerički prikazi teksta. Embeddingi služe za prikaz podataka na način koji stroj može lako razumjeti. Postoji mnogo modela za izradu tekstualnih embeddinga; u ovoj ćemo se lekciji usredotočiti na generiranje embeddinga pomoću embedding modela OpenAI.
 
-Evo primjera, zamislite da je sljedeći tekst u transkriptu jedne epizode na AI Show YouTube kanalu:
+Evo primjera: zamislite da se sljedeći tekst nalazi u transkriptu jedne od epizoda YouTube kanala AI Show:
 
 ```text
 Today we are going to learn about Azure Machine Learning.
 ```
 
-Tekst bismo poslali OpenAI Embedding API-ju i on bi vratio sljedeći embedding koji se sastoji od 1536 brojeva, odnosno vektora. Svaki broj u vektoru predstavlja različit aspekt teksta. Za sažetak, evo prvih 10 brojeva u vektoru.
+Tekst bismo proslijedili API-ju OpenAI Embedding, koji bi vratio sljedeći embedding sastavljen od 1536 brojeva, odnosno vektor. Svaki broj u vektoru predstavlja drukčiji aspekt teksta. Radi jednostavnosti, evo prvih 10 brojeva u vektoru.
 
 ```python
 [-0.006655829958617687, 0.0026128944009542465, 0.008792596869170666, -0.02446001023054123, -0.008540431968867779, 0.022071078419685364, -0.010703742504119873, 0.003311325330287218, -0.011632772162556648, -0.02187200076878071, ...]
 ```
 
-## Kako je napravljen indeks embeddingsa?
+## Kako se izrađuje indeks embeddinga?
 
-Indeks embeddingsa za ovu lekciju napravljen je nizom Python skripti. Skripte ćete pronaći zajedno s uputama u [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) u mapi 'scripts' za ovu lekciju. Ne morate pokretati ove skripte za dovršetak lekcije jer je indeks embeddingsa već dostupan.
+Indeks embeddinga za ovu lekciju izrađen je nizom Python skripti. Skripte i upute pronaći ćete u datoteci [README](./scripts/README.md?WT.mc_id=academic-105485-koreyst) u mapi 'scripts` za ovu lekciju. Ne morate pokretati te skripte da biste dovršili lekciju jer vam je indeks embeddinga već dostupan.
 
-Skripte izvršavaju sljedeće operacije:
+Skripte izvode sljedeće radnje:
 
-1. Transkript za svaki YouTube video u [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) playlisti se preuzima.
-2. Korištenjem [OpenAI funkcija](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst) pokušava se izdvojiti ime govornika iz prvih 3 minute YouTube transkripta. Ime govornika za svaki video pohranjuje se u indeks embeddingsa pod nazivom `embedding_index_3m.json`.
-3. Zatim se tekst transkripta dijeli u **3-minutne tekstualne segmente**. Segment uključuje oko 20 riječi koje se preklapaju iz sljedećeg segmenta kako bi se osiguralo da embedding segmenta nije odrezan i pruža bolji kontekst pretraživanja.
-4. Svaki tekstualni segment zatim se šalje OpenAI Chat API-ju koji sažima tekst u 60 riječi. Sažetak se također pohranjuje u indeks embeddingsa `embedding_index_3m.json`.
-5. Na kraju, tekst segmenta šalje se OpenAI Embedding API-ju. Embedding API vraća vektor od 1536 brojeva koji predstavljaju semantičko značenje segmenta. Segment zajedno s OpenAI embedding vektorom pohranjuje se u indeks embeddingsa `embedding_index_3m.json`.
+1. Preuzima se transkript svakog YouTube videozapisa s popisa za reprodukciju [AI Show](https://www.youtube.com/playlist?list=PLlrxD0HtieHi0mwteKBOfEeOYf0LJU4O1) .
+2. Pomoću [OpenAI Functions](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/function-calling?WT.mc_id=academic-105485-koreyst)pokušava se izdvojiti ime govornika iz prvih 3 minute YouTube transkripta. Ime govornika za svaki videozapis pohranjuje se u indeks embeddinga pod nazivom `embedding_index_3m.json`.
+3. Zatim se tekst transkripta dijeli na **tekstualne segmente od 3 minute**. Segment obuhvaća oko 20 riječi koje se preklapaju sa sljedećim segmentom kako bi se osiguralo da embedding segmenta nije odrezan te da se pruži bolji kontekst za pretraživanje.
+4. Svaki se tekstualni segment zatim prosljeđuje API-ju OpenAI Chat kako bi se tekst sažeo u 60 riječi. Sažetak se također pohranjuje u indeks embeddinga `embedding_index_3m.json`.
+5. Na kraju se tekst segmenta prosljeđuje API-ju OpenAI Embedding. API vraća vektor od 1536 brojeva koji predstavljaju semantičko značenje segmenta. Segment i OpenAI embedding vektor pohranjuju se u indeks embeddinga `embedding_index_3m.json`.
 
 ### Vektorske baze podataka
 
-Za jednostavnost ove lekcije, indeks embeddingsa pohranjen je u JSON datoteku nazvanu `embedding_index_3m.json` i učitan je u Pandas DataFrame. Međutim, u produkciji, indeks embeddingsa čuvao bi se u vektorskoj bazi podataka kao što su [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), da navedemo samo neke.
+Radi jednostavnosti lekcije, indeks embeddinga pohranjen je u JSON datoteci pod nazivom `embedding_index_3m.json` i učitava se u Pandas DataFrame. Međutim, u produkcijskom okruženju indeks embeddinga pohranjivao bi se u vektorskoj bazi podataka kao što su [Azure Cognitive Search](https://learn.microsoft.com/training/modules/improve-search-results-vector-search?WT.mc_id=academic-105485-koreyst), [Redis](https://cookbook.openai.com/examples/vector_databases/redis/readme?WT.mc_id=academic-105485-koreyst), [Pinecone](https://cookbook.openai.com/examples/vector_databases/pinecone/readme?WT.mc_id=academic-105485-koreyst), [Weaviate](https://cookbook.openai.com/examples/vector_databases/weaviate/readme?WT.mc_id=academic-105485-koreyst), da navedemo samo neke.
 
 ## Razumijevanje kosinusne sličnosti
 
-Naučili smo o tekstualnim embeddingsima, sljedeći je korak naučiti kako koristiti tekstualne embeddings za pretraživanje podataka i naročito kako pronaći najsličnije embeddingse zadanoj pretrazi koristeći kosinusnu sličnost.
+Naučili smo o tekstualnim embeddingima; sljedeći je korak naučiti kako ih upotrebljavati za pretraživanje podataka, a posebice kako pomoću kosinusne sličnosti pronaći embeddinge najsličnije zadanom upitu.
 
 ### Što je kosinusna sličnost?
 
-Kosinusna sličnost je mjera sličnosti između dva vektora, često se naziva i `pretraživanje najbližeg susjeda`. Za izvođenje pretraživanja kosinusne sličnosti potrebno je _vektorirati_ za _upit_ tekst koristeći OpenAI Embedding API. Zatim izračunati _kosinusnu sličnost_ između vektora upita i svakog vektora u indeksu embeddingsa. Zapamtite, indeks embeddingsa sadrži vektor za svaki tekstualni segment YouTube transkripta. Na kraju, sortirajte rezultate po kosinusnoj sličnosti, a tekstualni segmenti s najvišom kosinusnom sličnosti su najsličniji upitu.
+Kosinusna sličnost mjera je sličnosti između dvaju vektora; čut ćete i naziv `nearest neighbor search`. Da biste proveli pretraživanje prema kosinusnoj sličnosti, morate _vektorizirati_ tekst _upita_ pomoću API-ja OpenAI Embedding. Zatim izračunajte _kosinusnu sličnost_ između vektora upita i svakog vektora u indeksu embeddinga. Imajte na umu da indeks embeddinga sadrži vektor za svaki tekstualni segment YouTube transkripta. Na kraju sortirajte rezultate prema kosinusnoj sličnosti; tekstualni segmenti s najvećom kosinusnom sličnošću najsličniji su upitu.
 
-Iz matematičke perspektive, kosinusna sličnost mjeri kosinus kuta između dva vektora projicirana u višedimenzionalnom prostoru. Ovo mjerenje je korisno jer ako su dva dokumenta udaljena po Euklidskoj udaljenosti zbog veličine, oni i dalje mogu imati manji kut između sebe, pa samim time i veću kosinusnu sličnost. Za više informacija o jednadžbama kosinusne sličnosti, pogledajte [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
+S matematičkog gledišta, kosinusna sličnost mjeri kosinus kuta između dvaju vektora projiciranih u višedimenzionalnom prostoru. To je mjerenje korisno jer dva dokumenta mogu biti udaljena prema euklidskoj udaljenosti zbog svoje veličine, ali svejedno imati manji kut između sebe, a time i veću kosinusnu sličnost. Više informacija o jednadžbama kosinusne sličnosti potražite u članku [Kosinusna sličnost](https://en.wikipedia.org/wiki/Cosine_similarity?WT.mc_id=academic-105485-koreyst).
 
-## Izgradnja vaše prve aplikacije za pretraživanje
+## Izrada prve aplikacije za pretraživanje
 
-Sljedeće ćemo naučiti kako izgraditi aplikaciju za pretraživanje koristeći embeddings. Aplikacija za pretraživanje omogućit će studentima da pretražuju video tako da upišu pitanje. Aplikacija za pretraživanje vratit će popis videa relevantnih za pitanje. Aplikacija za pretraživanje vraćat će i poveznicu na mjesto u videu gdje se nalazi odgovor na pitanje.
+Zatim ćemo naučiti kako izraditi aplikaciju za pretraživanje pomoću embeddinga. Aplikacija će učenicima omogućiti da pronađu videozapis upisivanjem pitanja. Vratit će popis videozapisa relevantnih za pitanje, kao i poveznicu na mjesto u videozapisu na kojem se nalazi odgovor.
 
-Ovo rješenje je izgrađeno i testirano na Windows 11, macOS i Ubuntu 22.04 koristeći Python 3.10 ili noviji. Python možete preuzeti sa stranice [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Za ovo rješenje upotrijebite Python 3.12 ili noviju verziju; za novo okruženje preporučuje se Python 3.14.11. Slijedite [vodič za lokalno postavljanje](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) u sustavu Windows, macOS ili Linux te instalirajte preduvjete ove lekcije u zasebno okruženje.
 
-## Zadatak - izgradnja aplikacije za pretraživanje, za omogućavanje studentima
+## Zadatak – izrada aplikacije za pretraživanje kako bi se učenicima omogućilo
 
-Predstavili smo naš startup na početku ove lekcije. Sada je vrijeme da omogućite studentima da izgrade aplikaciju za pretraživanje za svoje zadatke.
+Na početku ove lekcije predstavili smo našu startup organizaciju. Sada je vrijeme da učenicima omogućimo izradu aplikacije za pretraživanje koju će upotrebljavati za svoje provjere znanja.
 
-U ovom zadatku stvorit ćete Azure OpenAI usluge koje će se koristiti za izgradnju aplikacije za pretraživanje. Stvorit ćete sljedeće Azure OpenAI usluge. Za dovršetak zadatka bit će vam potrebna Azure pretplata.
+U ovom ćete zadatku izraditi usluge Azure OpenAI koje će se upotrebljavati za izradu aplikacije za pretraživanje. Izradit ćete sljedeće usluge Azure OpenAI. Za dovršetak zadatka trebat će vam pretplata na Azure.
 
 ### Pokrenite Azure Cloud Shell
 
-1. Prijavite se na [Azure portal](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
-2. Odaberite ikonu Cloud Shell u gornjem desnom kutu Azure portala.
-3. Odaberite **Bash** kao tip okruženja.
+1. Prijavite se na [portal Azure](https://portal.azure.com/?WT.mc_id=academic-105485-koreyst).
+2. Odaberite ikonu Cloud Shell u gornjem desnom kutu portala Azure.
+3. Odaberite **Bash** kao vrstu okruženja.
 
-#### Kreirajte resursnu grupu
+#### Izradite grupu resursa
 
-> Za ove upute koristimo resursnu grupu pod imenom "semantic-video-search" u East US.
-> Možete promijeniti naziv resursne grupe, ali pri promjeni lokacije za resurse,
+> U ovim se uputama koristi grupa resursa pod nazivom „semantic-video-search” u regiji East US.
+> Možete promijeniti naziv grupe resursa, no ako mijenjate lokaciju resursa,
 > provjerite [tablicu dostupnosti modela](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```shell
 az group create --name semantic-video-search --location eastus
 ```
 
-#### Kreirajte resurs Azure OpenAI Service
+#### Izradite resurs usluge Azure OpenAI
 
-U Azure Cloud Shell-u pokrenite sljedeću naredbu da biste kreirali resurs Azure OpenAI Service.
+U usluzi Azure Cloud Shell pokrenite sljedeću naredbu da biste izradili resurs usluge Azure OpenAI.
 
 ```shell
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
     --location eastus --kind OpenAI --sku s0
 ```
 
-#### Dohvatite endpoint i ključeve za korištenje u ovoj aplikaciji
+#### Dohvatite krajnju točku i ključeve za upotrebu u ovoj aplikaciji
 
-U Azure Cloud Shell-u pokrenite sljedeće naredbe da biste dohvatili endpoint i ključeve za resurs Azure OpenAI Service.
+U usluzi Azure Cloud Shell pokrenite sljedeće naredbe da biste dohvatili krajnju točku i ključeve resursa usluge Azure OpenAI.
 
 ```shell
 az cognitiveservices account show --name semantic-video-openai \
@@ -133,34 +133,34 @@ az cognitiveservices account keys list --name semantic-video-openai \
    --resource-group semantic-video-search | jq -r .key1
 ```
 
-#### Implementirajte OpenAI Embedding model
+#### Implementirajte embedding model OpenAI
 
-U Azure Cloud Shell-u pokrenite sljedeću naredbu da biste implementirali OpenAI Embedding model.
+U usluzi Azure Cloud Shell pokrenite sljedeću naredbu da biste implementirali embedding model OpenAI.
 
 ```shell
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```
 
 ## Rješenje
 
-Otvorite [solution notebook](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) u GitHub Codespaces i slijedite upute u Jupyter Notebooku.
+Otvorite [bilježnicu s rješenjem](./python/aoai-solution.ipynb?WT.mc_id=academic-105485-koreyst) u GitHub Codespacesu i slijedite upute u Jupyter bilježnici.
 
-Kad pokrenete notebook, bit ćete upitani da unesete upit. Ulazni okvir će izgledati ovako:
+Kada pokrenete bilježnicu, od vas će se zatražiti da unesete upit. Okvir za unos izgledat će ovako:
 
-![Ulazni okvir za korisnika za unos upita](../../../translated_images/hr/notebook-search.1e320b9c7fcbb0bc.webp)
+![Okvir za unos u koji korisnik upisuje upit](../../../translated_images/hr/notebook-search.1e320b9c7fcbb0bc.webp?WT.mc_id=academic-105485-koreyst)
 
-## Sjajan posao! Nastavite svoje učenje
+## Odlično!! Nastavite učiti
 
-Nakon završetka ove lekcije, pogledajte našu [kolekciju za učenje o generativnoj AI](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili poboljšavati svoje znanje o generativnoj AI!
+Nakon što dovršite ovu lekciju, pogledajte našu [zbirku sadržaja za učenje o generativnoj umjetnoj inteligenciji](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) kako biste nastavili produbljivati svoje znanje o generativnoj umjetnoj inteligenciji!
 
-Krenite na Lekciju 9 gdje ćemo pogledati kako [izgraditi aplikacije za generiranje slika](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
+Prijeđite na lekciju 9, u kojoj ćemo pogledati kako [izraditi aplikacije za generiranje slika](../09-building-image-applications/README.md?WT.mc_id=academic-105485-koreyst)!
 
 ---
 

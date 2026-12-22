@@ -1,0 +1,5 @@
+{
+  "path": "06-text-generation-apps/python/aoai-app.py",
+  "language": "python",
+  "text": "# pylint: disable=all\nfrom openai import OpenAI\nimport os\nfrom dotenv import load_dotenv\n\n# load environment variables from .env file\nload_dotenv()\n\n# configure the OpenAI client against the Azure OpenAI (Microsoft Foundry) v1 endpoint\nclient = OpenAI(\n  api_key=os.environ['AZURE_OPENAI_API_KEY'],\n  base_url=f\"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/\",\n  )\n\ndeployment=os.environ['AZURE_OPENAI_DEPLOYMENT']\n\n# add your completion code\nprompt = \"Complete the following: Once upon a time there was a\"\n# make a request using the Responses API\nresponse = client.responses.create(model=deployment, input=prompt, store=False)\n\n# print response\nprint(response.output_text)\n\n#  very unhappy _____.\n\n# Once upon a time there was a very unhappy mermaid."
+}

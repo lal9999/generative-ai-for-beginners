@@ -2,73 +2,77 @@
 
 ## Přehled projektu
 
-Toto úložiště obsahuje rozsáhlý 21-lekcí učební plán učící základy generativní AI a vývoje aplikací. Kurz je navržen pro začátečníky a pokrývá vše od základních konceptů až po vytváření aplikací připravených pro produkci.
+Toto úložiště obsahuje komplexní osnovu 21 lekcí, která vyučuje základy generativní AI a vývoj aplikací. Kurz je určen začátečníkům a zahrnuje vše od základních konceptů až po tvorbu aplikací připravených pro produkční nasazení.
 
 **Klíčové technologie:**
-- Python 3.9+ s knihovnami: `openai`, `python-dotenv`, `tiktoken`, `azure-ai-inference`, `pandas`, `numpy`, `matplotlib`
-- TypeScript/JavaScript s Node.js a knihovnami: `openai` (Azure OpenAI přes v1 endpoint + Responses API), `@azure-rest/ai-inference` (Microsoft Foundry Models)
-- Azure OpenAI Service, OpenAI API a Microsoft Foundry Models (GitHub Models je na konci července 2026 ukončován)
-- Jupyter Notebooks pro interaktivní učení
-- Dev kontejnery pro konzistentní vývojové prostředí
+- Python 3.12+ (doporučená verze Pythonu 3.14.11) s knihovnami: `openai`, `python-dotenv`, `tiktoken`, `pandas`, `numpy`, `matplotlib`
+- TypeScript/JavaScript s Node.js a knihovnami: `openai` (Azure OpenAI a modely Microsoft Foundry, obojí prostřednictvím `/openai/v1/` koncového bodu)
+- Beta `azure-ai-inference` (Python) / `@azure-rest/ai-inference` (JS) SDK bylo ukončeno 26. 8. 2026; nepoužívejte ho – místo něj použijte `openai` SDK pro Foundry `/openai/v1/` koncový bod
+- Azure OpenAI Service, OpenAI API a modely Microsoft Foundry (GitHub Models bylo ukončeno na konci července 2026)
+- Notebooky Jupyter pro interaktivní výuku
+- Dev Containers pro jednotné vývojové prostředí
 
 **Struktura úložiště:**
-- 21 číslovaných složek lekcí (00-21) obsahujících README, příklady kódu a úkoly
-- Více implementací: Python, TypeScript a někdy .NET příklady
-- Složka překladů s více než 40 jazykovými verzemi
-- Centralizovaná konfigurace pomocí `.env` souboru (použijte `.env.copy` jako šablonu)
+- 21 očíslovaných adresářů lekcí (00-21) obsahujících soubory README, ukázky kódu a zadání
+- Více implementací: ukázky v Pythonu, TypeScriptu a někdy také .NET
+- Adresář překladů s více než 40 jazykovými verzemi
+- Centralizovaná konfigurace prostřednictvím souboru `.env` souboru (použijte `.env.copy` jako šablonu)
 
 ## Příkazy pro nastavení
 
-### Inicializace úložiště
+### Počáteční nastavení úložiště
 
 ```bash
-# Klonujte repozitář
+# Clone the repository
 git clone https://github.com/microsoft/generative-ai-for-beginners.git
 cd generative-ai-for-beginners
 
-# Zkopírujte šablonu prostředí
+# Copy environment template
 cp .env.copy .env
-# Upravte soubor .env s vašimi API klíči a koncovými body
+# Edit .env with your API keys and endpoints
 ```
 
-### Nastavení Python prostředí
+### Nastavení prostředí Python
+
+Pro nová prostředí použijte Python 3.14.11. Minimální podporovaná verze je Python 3.12.
+Pro lekce s vlastním souborem požadavků vytvořte samostatné prostředí.
 
 ```bash
-# Vytvořit virtuální prostředí
+# Create virtual environment
 python3 -m venv venv
 
-# Aktivovat virtuální prostředí
-# Na macOS/Linux:
+# Activate virtual environment
+# On macOS/Linux:
 source venv/bin/activate
-# Na Windows:
+# On Windows:
 venv\Scripts\activate
 
-# Nainstalovat závislosti
+# Install dependencies
 pip install -r requirements.txt
 ```
 
-### Nastavení Node.js/TypeScript
+### Node.js/Nastavení TypeScriptu
 
 ```bash
-# Nainstalujte závislosti na úrovni root (pro nástroje dokumentace)
+# Install root-level dependencies (for documentation tooling)
 npm install
 
-# Pro jednotlivé příklady TypeScriptu z lekcí přejděte ke konkrétní lekci:
+# For individual lesson TypeScript examples, navigate to the specific lesson:
 cd 06-text-generation-apps/typescript/recipe-app
 npm install
 ```
 
-### Nastavení Dev kontejneru (doporučeno)
+### Nastavení Dev Containeru (Doporučeno)
 
-Úložiště obsahuje konfiguraci `.devcontainer` pro GitHub Codespaces nebo VS Code Dev kontejnery:
+Úložiště obsahuje konfiguraci `.devcontainer` pro GitHub Codespaces nebo VS Code Dev Containers:
 
-1. Otevřete úložiště v GitHub Codespaces nebo VS Code s rozšířením Dev Containers
+1. Otevřete úložiště v GitHub Codespaces nebo ve VS Code s rozšířením Dev Containers
 2. Dev Container automaticky:
-   - Nainstaluje Python závislosti ze souboru `requirements.txt`
-   - Spustí post-create skript (`.devcontainer/post-create.sh`)
-   - Nastaví Jupyter kernel
+   - Nainstaluje závislosti Pythonu z `requirements.txt`
+   - Spustí skript po vytvoření kontejneru (`.devcontainer/post-create.sh`)
+   - Nastaví kernel Jupyter
 
-## Vývojový pracovní postup
+## Pracovní postup vývoje
 
 ### Proměnné prostředí
 
@@ -76,249 +80,257 @@ Všechny lekce vyžadující přístup k API používají proměnné prostředí
 
 - `OPENAI_API_KEY` - Pro OpenAI API
 - `AZURE_OPENAI_API_KEY` - Pro Azure OpenAI v Microsoft Foundry (Azure OpenAI Service je nyní součástí Microsoft Foundry: https://ai.azure.com)
-- `AZURE_OPENAI_ENDPOINT` - URL endpointu Azure OpenAI (endpoint Foundry resource)
-- `AZURE_OPENAI_DEPLOYMENT` - Název deploymentu modelu pro chat completion (výchozí pro kurz: `gpt-5-mini`)
-- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Název deploymentu embeddings modelu (výchozí pro kurz: `text-embedding-3-small`)
-- `AZURE_OPENAI_API_VERSION` - Verze API (výchozí: `2024-10-21`)
-- `HUGGING_FACE_API_KEY` - Pro Hugging Face modely
-- `AZURE_INFERENCE_ENDPOINT` - Endpoint Microsoft Foundry Models (katalog modelů s více poskytovateli)
-- `AZURE_INFERENCE_CREDENTIAL` - API klíč Microsoft Foundry Models (nahrazuje ukončovaný `GITHUB_TOKEN`)
-- `AZURE_INFERENCE_CHAT_MODEL` - Model bez reasoning (např. `Llama-3.3-70B-Instruct`) používaný v příkladech s `temperature`, protože reasoning modely nepodporují ovládací prvky vzorkování
+- `AZURE_OPENAI_ENDPOINT` - Adresa URL koncového bodu Azure OpenAI (Koncový bod prostředku Foundry)
+- `AZURE_OPENAI_DEPLOYMENT` - Název nasazení modelu pro dokončování chatu (výchozí hodnota kurzu: `gpt-5-mini`)
+- `AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT` - Název nasazení modelu pro vkládání (výchozí hodnota kurzu: `text-embedding-3-small`)
+- `AZURE_OPENAI_API_VERSION` - Verze API (výchozí hodnota: `2024-10-21`)
+- `HUGGING_FACE_API_KEY` - Pro modely Hugging Face
+- `AZURE_INFERENCE_ENDPOINT` - Základní adresa URL prostředku Microsoft Foundry (např. `https://<resource-name>.services.ai.azure.com`, bez přípony `/models` přípona) pro katalog modelů s více poskytovateli; ukázky přidávají `/openai/v1/` a používají `openai` SDK
+- `AZURE_INFERENCE_CREDENTIAL` - Klíč API Microsoft Foundry Models (nahrazuje ukončené `GITHUB_TOKEN`)
+- `AZURE_INFERENCE_CHAT_MODEL` - Model bez uvažování (např. `Llama-3.3-70B-Instruct`) používaný ukázkami `temperature` ukázek, protože modely s uvažováním nepodporují ovládací prvky vzorkování
 
-### Konvence modelů (důležité)
+### Konvence pro modely (důležité)
 
-- **Výchozí chat model je `gpt-5-mini`** - aktuální, nedeprecated **reasoning** model. Od roku 2026 starší mini modely s podporou temperature (`gpt-4o-mini`, `gpt-4.1-mini`) *bude ukončeny*, proto kurz standardizuje rodinu GPT-5.
-- **Reasoning modely odmítají `temperature` a `top_p`**, místo toho používají `max_output_tokens` (Responses API) / `max_completion_tokens` (chat completions) místo `max_tokens`. **Nepřidávejte** `temperature`/`top_p`/`max_tokens` do ukázek volajících `gpt-5-mini`.
-- **Pro demonstraci `temperature`** ukázky používají **Llama** model (`Llama-3.3-70B-Instruct`) přes endpoint Microsoft Foundry Models (`AZURE_INFERENCE_CHAT_MODEL`). Řiďte reasoning modely pomocí prompt engineering a reasoning ovládacích prvků místo sampling parametrů.
-- **Fine-tuning (lekce 18)** používá stále `gpt-4.1-mini`: GPT-5 podporuje pouze reinforcement fine-tuning (RFT), ne supervised fine-tuning (SFT) jako tam uvedeno.
-- Lekce 20 (Mistral) a 21 (Meta) používají `temperature`/`max_tokens`, protože cílují na Mistral/Llama modely, jež je podporují.
+- **Výchozí model chatu je `gpt-5-mini`** - aktuální, nezastaralý model **s uvažováním** . V roce 2026 jsou starší modely „mini“ podporující parametr temperature (`gpt-4o-mini`, `gpt-4.1-mini`) ve fázi *vyřazování*, proto osnova kurzu standardizuje rodinu GPT-5.
+- **Modely s uvažováním odmítají parametry `temperature` a `top_p`**, a používají `max_output_tokens` (Responses API) / `max_completion_tokens` (dokončování chatu) místo `max_tokens`. Nepřidávejte **parametr** do `temperature`/`top_p`/`max_tokens` ukázek volajících `gpt-5-mini`.
+- **Pro demonstraci `temperature`**, ukázky používají model **Llama** prostřednictvím koncového bodu Microsoft Foundry Models (`Llama-3.3-70B-Instruct`) model (`AZURE_INFERENCE_CHAT_MODEL`). Modely s uvažováním směrujte pomocí prompt engineeringu a ovládacích prvků uvažování, nikoli pomocí parametrů vzorkování.
+- **Jemné doladění (lekce 18)** zachovává `gpt-4.1-mini`: GPT-5 podporuje pouze jemné doladění pomocí posilovaného učení (RFT), nikoli jemné doladění s dohledem (SFT) předvedené v této lekci.
+- Lekce 20 (Mistral) a 21 (Meta) zachovávají `temperature`/`max_tokens` , protože se zaměřují na modely Mistral/a Llama, které je podporují.
 
-### Spouštění Python příkladů
+### Spouštění ukázek v Pythonu
 
 ```bash
-# Přejděte do složky s lekcí
+# Navigate to lesson directory
 cd 06-text-generation-apps/python
 
-# Spusťte Python skript
+# Run a Python script
 python aoai-app.py
 ```
 
-### Spouštění TypeScript příkladů
+### Spouštění ukázek v TypeScriptu
 
 ```bash
-# Přejděte do adresáře aplikace TypeScript
+# Navigate to TypeScript app directory
 cd 06-text-generation-apps/typescript/recipe-app
 
-# Sestavte kód TypeScript
+# Build the TypeScript code
 npm run build
 
-# Spusťte aplikaci
+# Run the application
 npm start
 ```
 
-### Spouštění Jupyter Notebooks
+### Spouštění notebooků Jupyter
 
 ```bash
-# Spusťte Jupyter v kořenovém adresáři repozitáře
+# Start Jupyter in the repository root
 jupyter notebook
 
-# Nebo použijte VS Code s rozšířením Jupyter
+# Or use VS Code with Jupyter extension
 ```
 
 ### Práce s různými typy lekcí
 
-- **"Learn" lekce**: Zaměřují se na dokumentaci README.md a koncepty
-- **"Build" lekce**: Obsahují fungující příklady kódu v Pythonu a TypeScriptu
-- Každá lekce má README.md s teorií, popisem kódu a odkazy na video obsah
+- **"Lekce „Learn“**: Zaměřují se na dokumentaci README.md a koncepty
+- **"Lekce „Build“**: Obsahují funkční ukázky kódu v Pythonu a TypeScriptu
+- Každá lekce obsahuje soubor README.md s teorií, průvodcem kódem a odkazy na videoobsah
 
-## Směrnice kódovacího stylu
+## Pokyny ke stylu kódu
 
 ### Python
 
 - Používejte `python-dotenv` pro správu proměnných prostředí
-- Importujte knihovnu `openai` pro interakce s API
-- Používejte `pylint` pro linting (některé příklady obsahují `# pylint: disable=all` pro jednoduchost)
-- Dodržujte pojmenovávací konvence PEP 8
-- Ukládejte API klíče do `.env` souboru, nikdy ne v kódu
+- Importujte knihovnu `openai` pro interakci s API
+- Používejte `pylint` pro kontrolu stylu kódu (některé ukázky pro zjednodušení obsahují `# pylint: disable=all` pro jednoduchost)
+- Dodržujte konvence pojmenování PEP 8
+- Ukládejte přihlašovací údaje k API do souboru `.env` , nikdy ne do kódu
 
 ### TypeScript
 
-- Používejte balíček `dotenv` pro proměnné prostředí
-- Konfigurace TypeScriptu v `tsconfig.json` pro každou aplikaci
-- Používejte balíček `openai` pro Azure OpenAI (klienta směřujte na `/openai/v1/` endpoint a volejte `client.responses.create`); používejte `@azure-rest/ai-inference` pro Microsoft Foundry Models
-- Používejte `nodemon` pro vývoj s automatickým reloadem
-- Kompilujte před spuštěním: `npm run build` a poté `npm start`
+- Používejte `dotenv` balíček pro proměnné prostředí
+- Konfiguraci TypeScriptu nastavte v souboru `tsconfig.json` pro každou aplikaci
+- Používejte balíček `openai` pro Azure OpenAI i Microsoft Foundry Models (nastavte klienta tak, aby používal koncový bod `/openai/v1/` endpoint). Použijte `client.responses.create` pro modely OpenAI, například `gpt-5-mini`; pro modely jiných poskytovatelů než OpenAI použijte `client.chat.completions.create` pro modely mimo OpenAI (např. Llama, Mistral) a pro ukázky `temperature` ukázky
+- Používejte `nodemon` pro vývoj s automatickým opětovným načítáním
+- Před spuštěním sestavte: `npm run build` poté `npm start`
 
 ### Obecné konvence
 
-- Držte příklady kódu jednoduché a vzdělávací
-- Zahrňte komentáře vysvětlující klíčové koncepty
+- Udržujte ukázky kódu jednoduché a vzdělávací
+- Doplňujte komentáře vysvětlující klíčové koncepty
 - Kód každé lekce by měl být samostatný a spustitelný
-- Používejte konzistentní pojmenování: prefix `aoai-` pro Azure OpenAI, `oai-` pro OpenAI API, `githubmodels-` pro Microsoft Foundry Models (legacy prefix z doby GitHub Models)
+- Používejte jednotné pojmenování: `aoai-` předpona pro Azure OpenAI, `oai-` pro OpenAI API, `githubmodels-` pro Microsoft Foundry Models (zachovaná starší předpona z doby GitHub Models)
 
-## Směrnice pro dokumentaci
+## Pokyny k dokumentaci
 
-### Markdown styl
+### Styl Markdownu
 
-- Všechny URL musí být zapsány ve formátu `[text](../../url)` bez mezer navíc
-- Relativní odkazy musí začínat `./` nebo `../`
-- Všechny odkazy na Microsoft domény musí obsahovat tracking ID: `?WT.mc_id=academic-105485-koreyst`
-- Nepoužívejte země-specifické locale v URL (vyhněte se `/en-us/`)
-- Obrázky ukládejte do složky `./images` s popisnými názvy
-- Používejte anglické znaky, čísla a pomlčky v názvech souborů
+- Používejte výstižné odkazy Markdown, s textem odkazu v hranatých závorkách a adresou URL v závorkách
+- Relativní odkazy musí začínat na `./` nebo `../`
+- Všechny odkazy na domény Microsoftu musí obsahovat ID sledování: `?WT.mc_id=academic-105485-koreyst`
+- Odkazy do vygenerovaného adresáře `translations/` ID sledování nepotřebují; cílové soubory ale musí existovat
+- V adresách URL nepoužívejte místní nastavení pro konkrétní zemi (vyhněte se `/en-us/`)
+- Obrázky ukládejte do složky `./images` s výstižnými názvy
+- V názvech souborů používejte anglické znaky, číslice a pomlčky
 
-### Podpora překladu
+### Podpora překladů
 
-- Úložiště podporuje 40+ jazyků pomocí automatizovaných GitHub Actions
-- Překlady jsou uloženy ve složce `translations/`
-- Neposílejte částečné překlady
-- Strojové překlady nejsou akceptovány
-- Přeložené obrázky uložené ve složce `translated_images/`
+- Úložiště podporuje více než 40 jazyků prostřednictvím automatizovaných akcí GitHub Actions
+- Překlady se ukládají do adresáře `translations/` adresář
+- Neodesílejte neúplné překlady
+- Strojové překlady nejsou přijímány
+- Přeložené obrázky se ukládají do adresáře `translated_images/` adresář
 
 ## Testování a ověřování
 
 ### Kontroly před odesláním
 
-Toto úložiště používá GitHub Actions pro validaci. Před odesláním PR:
+Toto úložiště používá k ověřování GitHub Actions. Před odesláním žádostí PR:
 
-1. **Zkontrolujte Markdown odkazy**:
+1. **Zkontrolujte odkazy v Markdownu**:
    ```bash
-   # Workflow validate-markdown.yml kontroluje:
-   # - Poškozené relativní cesty
-   # - Chybějící identifikátory sledování na cestách
-   # - Chybějící identifikátory sledování na URL
-   # - URL s národním lokalizačním nastavením
-   # - Poškozené externí URL
+   # The validate-markdown.yml workflow checks:
+   # - Broken relative paths
+   # - Missing tracking IDs on paths
+   # - Missing tracking IDs on URLs
+   # - URLs with country locale
+   # - Broken external URLs
    ```
 
-2. **Manuální testování**:
-   - Testujte Python příklady: Aktivujte venv a spusťte skripty
-   - Testujte TypeScript příklady: `npm install`, `npm run build`, `npm start`
-   - Ověřte, že proměnné prostředí jsou správně nastaveny
-   - Zkontrolujte, že API klíče fungují s příklady kódu
+2. **Ruční testování**:
+   - Otestujte ukázky v Pythonu: aktivujte venv a spusťte skripty
+   - Otestujte ukázky v TypeScriptu: `npm install`, `npm run build`, `npm start`
+   - Ověřte správné nastavení proměnných prostředí
+   - Zkontrolujte, zda klíče API fungují s ukázkami kódu
 
-3. **Příklady kódu**:
-   - Zajistěte, že vše běží bez chyb
-   - Testujte s Azure OpenAI i OpenAI API, pokud je to relevantní
-   - Ověřte, že příklady fungují s Microsoft Foundry Models tam, kde je podpora
+3. **Ukázky kódu**:
+   - Zajistěte, aby se veškerý kód spouštěl bez chyb
+   - Je-li to relevantní, otestujte s Azure OpenAI i OpenAI API
+   - Ověřte, zda ukázky fungují s Microsoft Foundry Models, pokud jsou podporovány
 
-### Bez automatizovaných testů
+### Automatizované testy
 
-Toto je vzdělávací úložiště zaměřené na tutoriály a příklady. Nejsou zde žádné jednotkové ani integrační testy. Validace probíhá především:
-- Manuálním testováním příkladů kódu
-- GitHub Actions pro validaci Markdownu
-- Revizí vzdělávacího obsahu komunitou
+Spusťte testy sdílených utilit a regresní kontroly vědeckých ukázek z kořenového adresáře úložiště:
 
-## Směrnice pro Pull Requesty
+```bash
+python -m pip install -r tests/requirements.txt
+python -m pip check
+python -m pytest tests/
+```
+
+Vědecké kontroly spouštějí kód notebooku se skutečnými numerickými knihovnami a syntetickými odpověďmi
+poskytovatelů. Neověřují dostupnost živých modelů, přihlašovací údaje ani chování
+služby. Kontroly živých poskytovatelů provádějte odděleně a nikdy neukládejte jejich tajné údaje do úložiště.
+
+## Pokyny pro žádosti PR
 
 ### Před odesláním
 
-1. Otestujte změny v kódu v Pythonu i TypeScriptu, pokud je vhodné
-2. Proveďte validaci Markdownu (automaticky při PR)
-3. Ověřte, že všechny Microsoft URL obsahují tracking ID
-4. Zkontrolujte správnost relativních odkazů
-5. Ověřte, že obrázky jsou správně odkazované
+1. Je-li to relevantní, otestujte změny kódu v Pythonu i TypeScriptu
+2. Spusťte kontrolu Markdownu (spouštěnou automaticky při žádosti PR)
+3. Zajistěte, aby všechny adresy URL Microsoftu obsahovaly ID sledování
+4. Zkontrolujte platnost relativních odkazů
+5. Ověřte správné odkazování na obrázky
 
-### Formát názvu PR
+### Formát názvu žádosti PR
 
-- Používejte výstižné názvy: `[Lesson 06] Oprava překlepu v Python příkladu` nebo `Update README pro lekci 08`
-- Pokud možno odkazujte na čísla issue: `Fixes #123`
+- Používejte výstižné názvy: `[Lesson 06] Fix Python example typo` nebo `Update README for lesson 08`
+- V příslušných případech uveďte čísla požadavků: `Fixes #123`
 
-### Popis PR
+### Popis žádosti PR
 
-- Vysvětlete, co bylo změněno a proč
-- Přidejte odkazy na související issue
-- U kódových změn uveďte, které příklady byly testovány
-- U příspěvků s překlady přiložte všechny soubory kompletního překladu
+- Vysvětlete, co se změnilo a proč
+- Odkazujte na související požadavky
+- U změn kódu uveďte, které ukázky byly otestovány
+- U žádostí PR s překlady zahrňte všechny soubory potřebné pro úplný překlad
 
 ### Požadavky na přispívání
 
-- Podepište Microsoft CLA (automaticky při prvním PR)
-- Nejprve forkujte úložiště do svého účtu před změnami
-- Jeden PR pro jednu logickou změnu (nesloučujte nesouvisející opravy)
-- Držte PR co nejvíce zaměřené a malé
+- Podepište smlouvu Microsoft CLA (automaticky při první žádosti PR)
+- Než začnete provádět změny, vytvořte si fork úložiště do svého účtu
+- Jedna žádost PR na jednu logickou změnu (Nekombinujte nesouvisející opravy)
+- Pokud možno udržujte žádosti PR zaměřené a malé
 
 ## Běžné pracovní postupy
 
-### Přidání nového příkladu kódu
+### Přidání nové ukázky kódu
 
-1. Přejděte do příslušné lekce
-2. Vytvořte příklad ve složce `python/` nebo `typescript/`
-3. Dodržujte pojmenovací konvenci: `{provider}-{název-příkladu}.{py|ts|js}`
-4. Testujte s aktuálními API klíči
-5. Zdokumentujte nové proměnné prostředí v README lekce
+1. Přejděte do příslušného adresáře lekce
+2. Vytvořte ukázku v podadresáři `python/` nebo `typescript/` podadresáři
+3. Dodržujte konvenci pojmenování: `{provider}-{example-name}.{py|ts|js}`
+4. Otestujte s platnými přihlašovacími údaji API
+5. V souboru README lekce zdokumentujte všechny nové proměnné prostředí
 
 ### Aktualizace dokumentace
 
-1. Upravte README.md v adresáři lekce
-2. Dodržujte Markdown guidelines (tracking ID, relativní odkazy)
-3. Překlady aktualizuje GitHub Actions (neupravujte ručně)
+1. Upravte soubor README.md v adresáři lekce
+2. Dodržujte pokyny pro Markdown (ID sledování, relativní odkazy)
+3. Aktualizaci překladů zajišťuje GitHub Actions (neupravujte je ručně)
 4. Ověřte platnost všech odkazů
 
-### Práce s Dev kontejnery
+### Práce s Dev Containers
 
 1. Úložiště obsahuje `.devcontainer/devcontainer.json`
-2. Post-create skript automaticky instaluje Python závislosti
-3. Rozšíření pro Python a Jupyter jsou přednastavené
-4. Prostředí je založeno na `mcr.microsoft.com/devcontainers/universal:2.11.2`
+2. Skript po vytvoření automaticky nainstaluje závislosti Pythonu
+3. Rozšíření pro Python a Jupyter jsou předem nakonfigurována
+4. Prostředí je založeno na `mcr.microsoft.com/devcontainers/universal:2.13`, přičemž funkce Pythonu vybírá Python 3.14.11
 
 ## Nasazení a publikování
 
-Toto je učební úložiště - neexistuje žádný nasazovací proces. Kurz je dostupný přes:
+Jde o vzdělávací úložiště – žádný proces nasazení neexistuje. Osnovu kurzu lze využít prostřednictvím:
 
-1. **GitHub Repository**: Přímý přístup ke kódu a dokumentaci
-2. **GitHub Codespaces**: Okamžité vývojové prostředí s přednastavením
-3. **Microsoft Learn**: Obsah může být syndikován do oficiální platformy pro výuku
-4. **docsify**: Dokumentační web generovaný z Markdownu (viz `docsifytopdf.js` a `package.json`)
+1. **Úložiště GitHub**: Přímý přístup ke kódu a dokumentaci
+2. **GitHub Codespaces**: Okamžité vývojové prostředí s přednastavenou konfigurací
+3. **Microsoft Learn**: Obsah může být zařazen na oficiální vzdělávací platformu
+4. **docsify**: Dokumentační web vytvořený z Markdownu (viz `docsifytopdf.js` a `package.json`)
 
 ### Vytvoření dokumentačního webu
 
 ```bash
-# Vygenerovat PDF z dokumentace (pokud je potřeba)
+# Generate PDF from documentation (if needed)
 npm run convert
 ```
 
 ## Řešení problémů
 
-### Běžné problémy
+### Časté problémy
 
-**Python Import chyby**:
-- Ujistěte se, že virtuální prostředí je aktivováno
+**Chyby při importu v Pythonu**:
+- Zkontrolujte, zda je aktivní virtuální prostředí
 - Spusťte `pip install -r requirements.txt`
-- Zkontrolujte, že verze Pythonu je 3.9+
+- Zkontrolujte, zda je verze Pythonu 3.12 nebo novější (doporučuje se 3.14.11)
 
-**Chyby kompilace TypeScriptu**:
-- Spusťte `npm install` ve složce dané aplikace
-- Ověřte kompatibilitu verze Node.js
-- Vymažte `node_modules` a znovu nainstalujte, pokud je potřeba
+**Chyby při sestavování TypeScriptu**:
+- Spusťte `npm install` v adresáři příslušné aplikace
+- Zkontrolujte kompatibilitu verze Node.js
+- Vymažte `node_modules` a v případě potřeby proveďte opětovnou instalaci
 
-**Chyby autentizace API**:
-- Zkontrolujte, že `.env` soubor existuje a má správné hodnoty
-- Zkontrolujte platnost a nevypršení API klíčů
-- Ujistěte se, že endpoint URL je správný pro váš region
+**Chyby ověřování API**:
+- Ověřte, že soubor `.env` existuje a obsahuje správné hodnoty
+- Zkontrolujte platnost klíčů API a ověřte, že jejich platnost nevypršela
+- Zkontrolujte správnost adres URL koncových bodů pro váš region
 
 **Chybějící proměnné prostředí**:
 - Zkopírujte `.env.copy` do `.env`
 - Vyplňte všechny požadované hodnoty pro lekci, na které pracujete
-- Restartujte aplikaci po aktualizaci `.env`
+- Po aktualizaci aplikaci restartujte `.env`
 
 ## Další zdroje
 
 - [Průvodce nastavením kurzu](./00-course-setup/README.md?WT.mc_id=academic-105485-koreyst)
-- [Směrnice pro přispívání](./CONTRIBUTING.md)
-- [Kodex chování](./CODE_OF_CONDUCT.md)
-- [Bezpečnostní politika](./SECURITY.md)
+- [Pokyny pro přispívání](./CONTRIBUTING.md?WT.mc_id=academic-105485-koreyst)
+- [Kodex chování](./CODE_OF_CONDUCT.md?WT.mc_id=academic-105485-koreyst)
+- [Zásady zabezpečení](./SECURITY.md?WT.mc_id=academic-105485-koreyst)
 - [Azure AI Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
-- [Sbírka pokročilých příkladů kódu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
+- [Sbírka pokročilých ukázek kódu](https://aka.ms/genai-beg-code?WT.mc_id=academic-105485-koreyst)
 
-## Poznámky specifické pro projekt
+## Poznámky ke konkrétnímu projektu
 
-- Toto je **vzdělávací úložiště** zaměřené na výuku, nikoliv produkční kód
-- Příklady jsou záměrně jednoduché a zaměřené na výuku konceptů
-- Kvalita kódu je vyvážená s jasností výuky
-- Každá lekce je samostatná a může být dokončena nezávisle
-- Úložiště podporuje více poskytovatelů API: Azure OpenAI, OpenAI, Microsoft Foundry Models a offline poskytovatele jako Foundry Local a Ollama
-- Obsah je vícejazyčný s automatizovanými překladovými workflow
+- Jde o **vzdělávací úložiště** zaměřené na výuku, nikoli na produkční kód
+- Ukázky jsou záměrně jednoduché a zaměřené na výuku konceptů
+- Kvalita kódu je vyvážena srozumitelností pro výuku
+- Každá lekce je samostatná a lze ji absolvovat nezávisle
+- Úložiště podporuje více poskytovatelů API: Azure OpenAI, OpenAI, Microsoft Foundry Models a poskytovatele pro offline použití, jako jsou Foundry Local a Ollama
+- Obsah je vícejazyčný díky automatizovaným překladovým procesům
 - Aktivní komunita na Discordu pro dotazy a podporu
 
 ---

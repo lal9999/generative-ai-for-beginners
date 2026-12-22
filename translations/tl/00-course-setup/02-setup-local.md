@@ -1,79 +1,101 @@
-# Lokal na Setup 🖥️
+# Pagse-setup nang Lokal 🖥️
 
-**Gamitin ang gabay na ito kung nais mong patakbuhin ang lahat sa sariling laptop mo.**  
-Mayroon kang dalawang paraan: **(A) native Python + virtual-env** o **(B) VS Code Dev Container gamit ang Docker**.  
-Piliin ang sa tingin mo ay mas madali—pareho ang patutunguhan ng mga ito sa mga aralin.
+**Gamitin ang gabay na ito kung mas gusto mong patakbuhin ang lahat sa sarili mong laptop.**   
+May dalawang opsyon ka: **(A) katutubong Python + virtual environment** o **(B) VS Code Dev Container gamit ang Docker**.  
+Piliin kung alin ang mas madali para sa iyo—pareho silang magdadala sa parehong mga aralin.
 
-## 1.  Mga Kinakailangan
+## 1. Mga Kinakailangan
 
-| Kasangkapan         | Bersyon / Tala                                                                       |
+| Tool               | Bersyon / Mga Tala                                                                      |
 |--------------------|--------------------------------------------------------------------------------------|
-| **Python**         | 3.10 + (kunin mula sa <https://python.org>)                                          |
-| **Git**            | Pinakabago (kasama sa Xcode / Git para sa Windows / Linux package manager)            |
-| **VS Code**        | Opsyonal pero inirerekomenda <https://code.visualstudio.com>                         |
-| **Docker Desktop** | *Para lamang sa Option B.* Libreng install: <https://docs.docker.com/desktop/>       |
+| **Python**         | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) inirerekomenda; minimum ang Python 3.12 |
+| **Node.js**        | [Node.js 22 LTS](https://nodejs.org/download/release/latest-v22.x/) para sa mga TypeScript sample sa mga aralin 6–9 at 11 |
+| **Git**            | Pinakabago (kasama sa Xcode / Git para sa Windows / manager ng package sa Linux)                   |
+| **VS Code**        | Opsyonal pero inirerekomenda <https://code.visualstudio.com>                             |
+| **Docker Desktop** | *Para lamang* sa Opsyon B. Libreng i-install: <https://docs.docker.com/desktop/>                |
 
-> 💡 **Tip** – Suriin ang mga kasangkapan sa terminal:  
+> 💡 **Tip** – Suriin ang mga tool sa isang terminal:  
 > `python --version`, `git --version`, `docker --version`, `code --version`  
 
-## 2.  Option A – Native Python (pinakamabilis)
+Para sa mga TypeScript sample, tingnan ang `node --version` bago mag-install ng mga dependency. Sa direktoryo ng bawat sample, patakbuhin ang `npm ci`, `npm run build`, at `npm start`. Panatilihin ang kasamang TypeScript 5 compiler: ginagamit ng mga sample ang `ts-node`, na nangangailangan ng compiler API na hindi ibinibigay ng TypeScript 7.
 
-### Hakbang 1  I-clone ang repo na ito
+Tumatanggap ang Python 3.14 ng mga pag-aayos ng bug at seguridad mula sa proyektong Python. Ang Python
+3.12 at 3.13 ay sinusuportahan pa rin para sa mga pag-aayos ng seguridad, pero hindi inirerekomenda bilang
+panimulang bersyon para sa bagong environment. Tingnan ang [status ng bersyon ng Python](https://devguide.python.org/versions/)
+kapag pumipili ng interpreter.
+
+Magsimula sa inirerekomendang bersyon sa halip na ipagpalagay na may mga package para sa bawat aralin ang mas bagong release ng Python.
+Lalo na, ang FAISS library na ginagamit sa Aralin 20
+ay nangangailangan ng build para sa bersyon ng Python at operating system mo.
+
+## 2. Opsyon A – Katutubong Python (pinakamabilis)
+
+### Hakbang 1 I-clone ang repo na ito
 
 ```bash
 git clone https://github.com/<your-github>/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-### Hakbang 2 Gumawa at i-activate ang virtual environment
+### Hakbang 2 Gumawa at mag-activate ng virtual environment
+
+Una, patakbuhin ang `python --version` para malaman kung aling interpreter ang ginagamit ng terminal mo.
+Kung mag-a-upgrade ka ng kasalukuyang environment, gumawa ng bago gamit ang mas bagong
+pag-install ng Python sa halip na kopyahin ang lumang environment. Inihihiwalay ng virtual environment
+ang mga package ng kursong ito sa iba pang proyekto.
 
 ```bash
-python -m venv .venv          # gumawa ng isa
+python -m venv .venv          # make one
 source .venv/bin/activate     # macOS / Linux
 .\.venv\Scripts\activate      # Windows PowerShell
 ```
 
-✅ Dapat magsimula ang prompt ngayon sa (.venv)—iyon ay nasa loob ka na ng env.
+✅ Dapat magsimula na ngayon ang prompt sa (.venv)—ibig sabihin, nasa loob ka ng environment.
 
-### Hakbang 3 Mag-install ng dependencies
+### Hakbang 3 I-install ang mga dependency
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Tumungo sa Seksyon 3 para sa [API keys](#3-idagdag-ang-iyong-mga-api-key)
+Kung may sarili nitong `requirements.txt`ang isang aralin, gumawa ng hiwalay na virtual environment
+para sa araling iyon at i-install sa halip ang file na iyon. Pinananatili nitong magkakasama ang mga bersyon ng SDK nito;
+halimbawa, gumagamit ang Aralin 17 ng hiwalay at naka-pin na Agent Framework stack.
 
-## 2. Option B – VS Code Dev Container (Docker)
+Lumaktaw sa Seksyon 3 tungkol sa [mga API key](#3-add-your-api-keys)
 
-Inayos namin ang repository na ito at kurso gamit ang isang [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) na may Universal runtime na sumusuporta sa Python3, .NET, Node.js at Java development. Ang kaukulang configuration ay nasa `devcontainer.json` file na matatagpuan sa `.devcontainer/` folder sa root ng repository na ito.
+## 2. Opsyon B – VS Code Dev Container (Docker)
 
->**Bakit ito ang piliin?**
->Kaparehong environment ng Codespaces; walang dependency drift.
+Inihanda namin ang repository at kursong ito gamit ang isang [development container](https://containers.dev?WT.mc_id=academic-105485-koreyst) na nagpapanatili ng mga .NET, Node.js, at Java tool ng Universal image at pumipili ng Python 3.14.11. Nasa `.devcontainer/devcontainer.json`ang configuration. Kapag nagbukas ng notebook, piliin ang **Python (GenAI course)** kernel.
 
-### Hakbang 0 I-install ang mga dagdag na kailangan
+>**Bakit ito ang pipiliin?**
+>Kaparehong environment ng Codespaces; walang paglihis ng mga dependency.
 
-Docker Desktop – tiyaking gumagana ang ```docker --version```.
+### Hakbang 0 I-install ang mga karagdagang kailangan
+
+Docker Desktop – tiyaking ```docker --version``` gumagana ito.
 VS Code Remote – Containers extension (ID: ms-vscode-remote.remote-containers).
 
 ### Hakbang 1 Buksan ang repo sa VS Code
 
-File ▸ Open Folder…  → generative-ai-for-beginners
+File ▸ Open Folder… → generative-ai-for-beginners
 
-Awtomatikong madedetect ng VS Code ang .devcontainer/ at magpapakita ng prompt.
+Matutukoy ng VS Code ang .devcontainer/ at magpapakita ng prompt.
 
-### Hakbang 2 I-reopen sa container
+### Hakbang 2 Muling buksan sa container
 
-I-click ang “Reopen in Container”. Ito ay magtatayo ng Docker image (≈ 3 min sa unang pagkakataon).
-Kapag lumabas ang terminal prompt, nasa loob ka na ng container.
+I-click ang “Reopen in Container”. Maaaring tumagal nang ilang minuto ang unang build habang ini-install ang Python at mga package ng kurso.
+Kapag lumitaw ang terminal prompt, nasa loob ka na ng container.
 
-## 2.  Option C – Miniconda
+## 2. Opsyon C – Miniconda
 
-Ang [Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) ay isang magaan na installer para sa pag-install ng [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, at ilang mga packages.
-Ang Conda mismo ay isang package manager, na nagpapadali sa pag-setup at pagpapalit-palit ng mga Python [**virtual environments**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) at mga packages. Kapaki-pakinabang din ito sa pag-install ng mga packages na hindi available sa pamamagitan ng `pip`.
+[Ang Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) ay isang magaan na installer para mag-install ng [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python, pati na rin ng ilang package.
+Ang Conda mismo ay isang manager ng package na nagpapadali sa pag-set up at paglipat-lipat sa iba't ibang [**virtual environment**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) at package ng Python. Kapaki-pakinabang din ito sa pag-install ng mga package na hindi makukuha sa pamamagitan ng `pip`.
 
-### Hakbang 0  I-install ang Miniconda
+### Hakbang 0 I-install ang Miniconda
 
-Sundan ang [MiniConda installation guide](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) para ma-setup ito.
+Sundin ang [gabay sa pag-install ng MiniConda](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) para i-set up ito.
 
 ```bash
 conda --version
@@ -81,46 +103,44 @@ conda --version
 
 ### Hakbang 1 Gumawa ng virtual environment
 
-Gumawa ng bagong environment file (*environment.yml*). Kung sumusunod ka gamit ang Codespaces, gawin ito sa loob ng `.devcontainer` directory, o kaya `.devcontainer/environment.yml`.
+Gamitin ang ibinigay na `.devcontainer/environment.yml` file mula sa root ng repository.
 
-### Hakbang 2  Lagyan ng laman ang environment file mo
+### Hakbang 2 Punan ang environment file
 
-Idagdag ang sumusunod na snippet sa iyong `environment.yml`
+Pinipili ng file ang pinakabagong patch ng Python 3.14 na makukuha sa Conda `defaults`
+channel. Maaaring mas huling dumating ang mga Conda package kaysa sa release sa Python.org; gamitin ang Opsyon A
+kung kailangan mo agad ang eksaktong Python 3.14.11 interpreter.
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
  - defaults
- - microsoft
 dependencies:
-- python=<python-version>
-- openai
-- python-dotenv
+- python=3.14
 - pip
-- pip:
-    - azure-ai-ml
-
 ```
 
-### Hakbang 3 Gumawa ng Conda environment mo
+### Hakbang 3 Gumawa ng Conda environment
 
-Patakbuhin ang mga sumusunod na command sa command line/terminal mo
+Patakbuhin ang mga command sa ibaba sa iyong/terminal ng command line
 
 ```bash 
-conda env create --name ai4beg --file .devcontainer/environment.yml # Ang sub path ng .devcontainer ay naaangkop lamang sa mga setup ng Codespace
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Tumingin sa [Conda environments guide](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) kung may problema ka.
+Sumangguni sa [gabay sa mga Conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) kung magkaroon ka ng anumang problema.
 
-## 2  Option D – Classic Jupyter / Jupyter Lab (sa browser mo)
+## 2 Opsyon D – Klasikong Jupyter / Jupyter Lab (sa iyong browser)
 
 > **Para kanino ito?**  
-> Para sa mga gustong gamitin ang klasikong Jupyter interface o gustong magpatakbo ng notebooks nang hindi gumagamit ng VS Code.  
+> Para sa sinumang mahilig sa klasikong interface ng Jupyter o gustong magpatakbo ng mga notebook nang walang VS Code.  
 
-### Hakbang 1  Siguraduhing naka-install ang Jupyter
+### Hakbang 1 Tiyaking naka-install ang Jupyter
 
-Para simulan ang Jupyter lokal, pumunta sa terminal/command line, mag-navigate sa course directory, at i-execute ang:
+Para simulan ang Jupyter nang lokal, pumunta sa/terminal ng command line, magpunta sa direktoryo ng kurso, at patakbuhin ang:
 
 ```bash
 jupyter notebook
@@ -132,92 +152,92 @@ o
 jupyterhub
 ```
 
-Magsisimula ito ng Jupyter instance at ipapakita ang URL para ma-access ito sa loob ng command line window.
+Sisimulan nito ang isang Jupyter instance at ipapakita sa window ng command line ang URL na gagamitin para ma-access ito.
 
-Kapag na-access mo na ang URL, makikita mo ang outline ng kurso at maaari kang mag-navigate sa anumang `*.ipynb` file. Halimbawa, `08-building-search-applications/python/oai-solution.ipynb`.
+Kapag binuksan mo ang URL, makikita mo ang balangkas ng kurso at makakapunta ka sa alinmang `*.ipynb` file. Halimbawa, `08-building-search-applications/python/oai-solution.ipynb`.
 
-## 3. Idagdag ang Iyong Mga API Key
+## 3. Idagdag ang Iyong mga API Key
 
-Mahalaga ang pag-ingat sa kaligtasan ng iyong mga API key kapag gumagawa ng anumang uri ng aplikasyon. Inirerekomenda naming huwag iimbak nang direkta ang mga API key sa iyong code. Ang pag-commit ng mga detalye sa pampublikong repository ay maaaring magdulot ng mga isyu sa seguridad at kahit hindi inaasahang gastos kapag ginamit ng mga masasamang-loob.
-Narito ang hakbang-hakbang na gabay kung paano gumawa ng `.env` file para sa Python at idagdag ang iyong Microsoft Foundry Models credentials:
+Mahalagang panatilihing ligtas at secure ang iyong mga API key kapag gumagawa ng anumang uri ng application. Inirerekomenda naming huwag mag-imbak ng anumang API key nang direkta sa iyong code. Maaaring magdulot ng mga isyu sa seguridad at maging ng mga hindi inaasahang gastos ang pag-commit ng mga detalyeng iyon sa isang pampublikong repository kung gagamitin ito ng masamang-loob.
+Narito ang sunod-sunod na gabay kung paano gumawa ng `.env` file para sa Python at idagdag ang mga kredensyal mo sa Microsoft Foundry Models:
 
-> **Tandaan:** Ang GitHub Models (at ang `GITHUB_TOKEN` variable nito) ay magre-retire sa katapusan ng Hulyo 2026. Ang gabay na ito ay gumagamit ng [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) bilang kapalit. Mas gusto mo bang gumawa nang ganap sa offline? Tingnan ang [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
+> **Tandaan:** Ginagamit ng gabay na ito ang [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst). [Ginagamit ng Aralin 17](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) ang parehong minimum na bersyon ng Python at Microsoft Entra ID authentication sa halip na mga model API key; sundin ang setup para sa araling iyon. Mas gusto mong magtrabaho nang ganap na offline? Tingnan ang [Foundry Local](https://foundrylocal.ai?WT.mc_id=academic-105485-koreyst).
 
-1. **Pumunta sa Project Directory Mo**: Buksan ang terminal o command prompt at mag-navigate sa root directory ng iyong proyekto kung saan mo gustong gumawa ng `.env` file.
+1. **Pumunta sa Direktoryo ng Iyong Proyekto**: Buksan ang iyong terminal o command prompt at pumunta sa root directory ng proyekto kung saan mo gustong gawin ang `.env` file.
 
    ```bash
    cd path/to/your/project
    ```
 
-2. **Gumawa ng `.env` File**: Gamitin ang paborito mong text editor para gumawa ng bagong file na may pangalang `.env`. Kung nasa command line ka, maaari mong gamitin ang `touch` (sa mga Unix-based system) o `echo` (sa Windows):
+2. **Gumawa ng `.env` File**: Gamitin ang paborito mong text editor para gumawa ng bagong file na pinangalanang `.env`. Kung gumagamit ka ng command line, maaari mong gamitin ang `touch` (sa mga system na Unix-based) o `echo` (sa Windows):
 
-   Sa mga Unix-based system:
+   Mga system na Unix-based:
 
    ```bash
    touch .env
    ```
 
-   Sa Windows:
+   Windows:
 
    ```cmd
    echo . > .env
    ```
 
-3. **I-edit ang `.env` File**: Buksan ang `.env` file sa isang text editor (hal., VS Code, Notepad++, o anumang iba pang editor). Idagdag ang mga sumusunod na linya sa file, palitan ang mga placeholder ng iyong tunay na Microsoft Foundry project endpoint at API key:
+3. **I-edit ang `.env` File**: Buksan ang `.env` file sa isang text editor (hal., VS Code, Notepad++, o anumang iba pang editor). Idagdag ang mga sumusunod na linya sa file, at palitan ang mga placeholder ng aktuwal na endpoint ng proyekto mo sa Microsoft Foundry at API key:
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
 4. **I-save ang File**: I-save ang mga pagbabago at isara ang text editor.
 
-5. **I-install ang `python-dotenv`**: Kung hindi mo pa ito na-install, kailangan mong i-install ang `python-dotenv` package para ma-load ang mga environment variable mula sa `.env` file papunta sa iyong Python application. Maaari mo itong i-install gamit ang `pip`:
+5. **I-install `python-dotenv`**: Kung hindi mo pa ito nagagawa, kakailanganin mong i-install ang `python-dotenv` package para i-load ang mga environment variable mula sa `.env` file papunta sa iyong Python application. Maaari mo itong i-install gamit ang `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **I-load ang Mga Environment Variables sa Iyong Python Script**: Sa iyong Python script, gamitin ang `python-dotenv` package para i-load ang environment variables mula sa `.env` file:
+6. **I-load ang mga Environment Variable sa Iyong Python Script**: Sa iyong Python script, gamitin ang `python-dotenv` package para i-load ang mga environment variable mula sa `.env` file:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # I-load ang mga environment variables mula sa .env file
+   # Load environment variables from .env file
    load_dotenv()
 
-   # I-access ang mga variable ng Microsoft Foundry Models
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Ayun na! Matagumpay mong nagawa ang `.env` file, naidagdag ang iyong Microsoft Foundry Models credentials, at naiload mo na ito sa iyong Python application.
+Iyon lang! Matagumpay kang nakagawa ng `.env` file, naidagdag ang mga kredensyal mo sa Microsoft Foundry Models, at na-load ang mga ito sa iyong Python application.
 
-🔐 Huwag kailanman i-commit ang .env—nasa .gitignore na ito.
-Buong tagubilin mula sa provider ay makikita sa [`providers.md`](03-providers.md).
+🔐 Huwag kailanman i-commit ang .env—kasama na ito sa .gitignore.
+Nasa [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst).
 
 ## 4. Ano ang susunod?
 
-| Gusto kong…          | Pumunta sa…                                                              |
+| Gusto kong…          | Pumunta sa…                                                                  |
 |---------------------|-------------------------------------------------------------------------|
-| Simulan ang Lesson 1 | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)     |
-| Mag-setup ng LLM Provider | [`providers.md`](03-providers.md)                                   |
-| Makilala ang ibang mga nag-aaral | [Sumali sa aming Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
+| Simulan ang Aralin 1      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Mag-set up ng LLM Provider | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                       |
+| Makilala ang ibang mag-aaral | [Sumali sa aming Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## 5. Pag-ayos ng Problema
+## 5. Pag-troubleshoot
 
-| Sintomas                                   | Ayusin                                                             |
+| Sintomas                                   | Solusyon                                                             |
 |-------------------------------------------|-----------------------------------------------------------------|
-| `python not found`                        | Idagdag ang Python sa PATH o muling buksan ang terminal pagkatapos ng install |
-| `pip` hindi makapag-build wheels (Windows) | Patakbuhin ang `pip install --upgrade pip setuptools wheel` tapos ulitin. |
-| `ModuleNotFoundError: dotenv`             | Patakbuhin ang `pip install -r requirements.txt` (hindi na-install ang env). |
-| Docker build nabibigo *No space left*     | Docker Desktop ▸ *Settings* ▸ *Resources* → dagdagan ang laki ng disk. |
-| Patuloy na hinihikayat ng VS Code na mag-reopen | Maaaring parehong aktibo ang mga Options; pumili ng isa (venv **o** container)|
-| OpenAI 401 / 429 errors                   | Suriin ang halaga ng `OPENAI_API_KEY` / request rate limits.             |
-| Mga error gamit ang Conda                  | I-install ang Microsoft AI libraries gamit ang `conda install -c microsoft azure-ai-ml`|
+| `python not found`                        | Idagdag ang Python sa PATH o muling buksan ang terminal pagkatapos mag-install            |
+| `pip` hindi mabuo ang wheels (Windows)       | `pip install --upgrade pip setuptools wheel` pagkatapos ay subukang muli.        |
+| `ModuleNotFoundError: dotenv`             | Patakbuhin ang `pip install -r requirements.txt` (hindi na-install ang env).   |
+| Nabibigo ang Docker build *Wala nang natitirang espasyo*        | Docker Desktop ▸ *Settings* ▸ *Resources* → dagdagan ang laki ng disk. |
+| Paulit-ulit na hinihiling ng VS Code na muling buksan         | Maaaring aktibo ang dalawang opsyon; pumili ng isa (venv **o** container)|
+| Mga error na OpenAI 401 / 429                   | Suriin ang `OPENAI_API_KEY` halaga / at mga limitasyon sa rate ng kahilingan.             |
+| Hindi mahanap ng Conda ang hiniling na bersyon ng Python    | Suriin ang mga available na bersyon sa napiling channel, o gamitin ang Opsyon A para sa release mula sa Python.org. |
 
 ---
 

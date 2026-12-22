@@ -1,131 +1,146 @@
 # Menyumbang
 
 Projek ini mengalu-alukan sumbangan dan cadangan. Kebanyakan sumbangan memerlukan anda
-bersetuju dengan Perjanjian Lesen Penyumbang (CLA) yang menyatakan bahawa anda mempunyai hak untuk,
-dan benar-benar memberikan kami hak untuk menggunakan sumbangan anda. Untuk maklumat lanjut, lawati
+bersetuju dengan Perjanjian Lesen Penyumbang (CLA) yang mengisytiharkan bahawa anda berhak untuk,
+dan benar-benar memberikan kepada kami hak untuk menggunakan sumbangan anda. Untuk butiran, lawati
 <https://cla.microsoft.com>.
 
-> Penting: apabila menterjemah teks dalam repo ini, sila pastikan anda tidak menggunakan terjemahan mesin. Kami akan mengesahkan terjemahan melalui komuniti, jadi sila hanya sukarela untuk terjemahan dalam bahasa yang anda mahir.
+> Penting: semasa menterjemah teks dalam repositori ini, sila pastikan anda tidak menggunakan terjemahan mesin. Kami akan mengesahkan terjemahan melalui komuniti, jadi sila hanya menawarkan diri untuk menterjemah ke dalam bahasa yang anda kuasai.
 
-Apabila anda menghantar permintaan tarik, CLA-bot akan secara automatik menentukan sama ada anda perlu
-menyediakan CLA dan menghias PR dengan sewajarnya (contohnya, label, komen). Ikuti sahaja
-arahan yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali sahaja untuk semua repositori yang menggunakan CLA kami.
+Apabila anda menghantar permintaan tarik, bot CLA akan menentukan secara automatik sama ada anda perlu
+menyediakan CLA dan menghias PR sewajarnya (cth., label, komen). Ikuti sahaja
+arahan yang diberikan oleh bot. Anda hanya perlu melakukannya sekali sahaja untuk semua repositori yang menggunakan CLA kami.
 
-## Kod Etika
+## Tata Kelakuan
 
-Projek ini telah mengamalkan [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Untuk maklumat lanjut, baca [Soalan Lazim Kod Etika](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) untuk sebarang soalan atau komen tambahan.
+Projek ini telah menerima pakai [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Untuk maklumat lanjut, baca [Soalan Lazim Tata Kelakuan](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada sebarang soalan atau komen tambahan.
 
 ## Soalan atau Masalah?
 
-Sila jangan buka isu GitHub untuk soalan sokongan umum kerana senarai GitHub sepatutnya digunakan untuk permintaan ciri dan laporan pepijat. Dengan cara ini, kami dapat mengesan isu atau pepijat sebenar dari kod dengan lebih mudah dan memisahkan perbincangan umum daripada kod sebenar.
+Jangan buka isu GitHub untuk soalan sokongan umum kerana senarai GitHub sepatutnya digunakan untuk permintaan ciri dan laporan pepijat. Dengan cara ini, kita dapat menjejak isu atau pepijat sebenar daripada kod dengan lebih mudah dan mengasingkan perbincangan umum daripada kod itu sendiri.
 
-## Kesalahan Ejaan, Isu, Pepijat dan sumbangan
+## Kesilapan ejaan, Isu, Pepijat dan Sumbangan
 
-Setiap kali anda menghantar sebarang perubahan ke repositori Generative AI for Beginners, sila ikut cadangan berikut.
+Setiap kali anda menghantar sebarang perubahan kepada repositori Generative AI for Beginners, sila ikuti saranan ini.
 
 * Sentiasa buat fork repositori ke akaun anda sendiri sebelum membuat pengubahsuaian
-* Jangan gabungkan pelbagai perubahan dalam satu permintaan tarik. Contohnya, hantar pembetulan pepijat dan kemas kini dokumentasi menggunakan PR yang berasingan
-* Jika permintaan tarik anda menunjukkan konflik penggabungan, pastikan anda mengemas kini main tempatan anda supaya menjadi cermin kepada apa yang ada dalam repositori utama sebelum membuat pengubahsuaian
-* Jika anda menghantar terjemahan, sila buat satu PR untuk semua fail yang diterjemah kerana kami tidak menerima terjemahan separa untuk kandungan
-* Jika anda menghantar pembetulan ejaan atau dokumentasi, anda boleh gabungkan pengubahsuaian ke dalam satu PR jika sesuai
+* Jangan gabungkan berbilang perubahan dalam satu permintaan tarik. Contohnya, hantar sebarang pembetulan pepijat dan kemas kini dokumentasi menggunakan PR yang berasingan
+* Jika permintaan tarik anda menunjukkan konflik cantuman, pastikan anda mengemas kini main tempatan agar sepadan dengan main dalam repositori utama sebelum membuat pengubahsuaian
+* Jika anda menghantar terjemahan, sila buat satu PR untuk semua fail yang diterjemahkan kerana kami tidak menerima terjemahan kandungan yang tidak lengkap
+* Jika anda menghantar pembetulan kesilapan ejaan atau dokumentasi, anda boleh menggabungkan pengubahsuaian dalam satu PR jika sesuai
 
-## Panduan Am untuk penulisan
+## Skop editorial dan produk pihak ketiga
 
-- Pastikan semua URL anda dibungkus dalam kurungan siku diikuti dengan kurungan bulat tanpa ruang tambahan di sekeliling atau di dalamnya `[](../..)`.
-- Pastikan sebarang pautan relatif (iaitu pautan ke fail dan folder lain dalam repositori) bermula dengan `./` merujuk kepada fail atau folder yang terletak dalam direktori kerja semasa atau `../` merujuk kepada fail atau folder yang terletak dalam direktori kerja induk.
-- Pastikan sebarang pautan relatif (iaitu pautan ke fail dan folder lain dalam repositori) mempunyai ID penjejakan (iaitu `?` atau `&` kemudian `wt.mc_id=` atau `WT.mc_id=`) di hujungnya.
-- Pastikan sebarang URL dari domain berikut _github.com, microsoft.com, visualstudio.com, aka.ms, dan azure.com_ mempunyai ID penjejakan (iaitu `?` atau `&` kemudian `wt.mc_id=` atau `WT.mc_id=`) di hujungnya.
-- Pastikan pautan anda tidak mempunyai lokal khusus negara (iaitu `/en-us/` atau `/en/`).
-- Pastikan semua imej disimpan dalam folder `./images`.
-- Pastikan imej mempunyai nama yang deskriptif menggunakan aksara Inggeris, nombor, dan tanda sempang dalam nama imej anda.
+Kurikulum ini menumpukan pada teknologi Microsoft dan piawaian terbuka yang neutral terhadap vendor. Sumbangan harus mempunyai tujuan pendidikan yang jelas dan tidak boleh bertujuan terutamanya untuk memperkenalkan atau mempromosikan produk komersial pihak ketiga, perkhidmatan hos, penghala model, SDK, pelayan MCP atau tawaran khusus vendor yang lain.
+
+Perisian sumber terbuka dan kebergantungan pihak ketiga boleh dirujuk apabila diperlukan untuk menerangkan piawaian terbuka atau senario saling kendali, dibentangkan secara neutral dan tidak tertumpu pada produk atau titik akhir hos vendor. Jika sumbangan yang dicadangkan merangkumi produk atau perkhidmatan khusus vendor, buka isu dan dapatkan kelulusan penyelenggara sebelum menghantar permintaan tarik.
+
+Penyumbang mesti mendedahkan sebarang pekerjaan, pemilikan, tajaan atau hubungan lain yang berkaitan dengan produk atau perkhidmatan yang dirujuk dalam sumbangan mereka. Jangan sertakan dakwaan tentang harga, prestasi, keselamatan, privasi atau perbandingan yang tidak disokong. Contoh yang boleh dijalankan tidak boleh menghantar data pelajar atau melakukan tindakan awam melalui perkhidmatan pihak ketiga luaran secara lalai.
+
+## Panduan Umum untuk Penulisan
+
+- Pastikan semua URL anda diapit oleh kurungan siku diikuti kurungan biasa tanpa ruang tambahan di sekeliling atau di dalamnya `[]()`.
+- Pastikan sebarang pautan relatif (iaitu pautan ke fail dan folder lain dalam repositori) bermula dengan `./` yang merujuk kepada fail atau folder dalam direktori kerja semasa atau `../` yang merujuk kepada fail atau folder dalam direktori kerja induk.
+- Pastikan sebarang pautan relatif (iaitu pautan ke fail dan folder lain dalam repositori) mempunyai ID penjejakan (iaitu `?` atau `&` kemudian `wt.mc_id=` atau `WT.mc_id=`) pada penghujungnya. Pautan ke direktori `translations/` dikecualikan daripada ID penjejakan, tetapi tetap mesti menuju ke fail yang wujud.
+- Pastikan sebarang URL daripada domain berikut _github.com, microsoft.com, visualstudio.com, aka.ms, dan azure.com_ mempunyai ID penjejakan (iaitu `?` atau `&` kemudian `wt.mc_id=` atau `WT.mc_id=`) pada penghujungnya.
+- Pastikan pautan anda tidak mengandungi setempat khusus negara (iaitu `/en-us/` atau `/en/`).
+- Pastikan semua imej disimpan dalam folder `./images` tersebut.
+- Pastikan nama imej bersifat deskriptif dan menggunakan aksara bahasa Inggeris, nombor dan tanda sempang.
 
 ## Aliran Kerja GitHub
 
-Apabila anda menghantar permintaan tarik, empat aliran kerja berbeza akan dicetuskan untuk mengesahkan peraturan sebelum ini.
+Untuk persediaan eksport PDF dan penyelenggaraan kebergantungan TypeScript, lihat
+[Alat repositori](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
+
+Apabila anda menghantar permintaan tarik, empat aliran kerja berbeza akan dicetuskan untuk mengesahkan peraturan di atas.
 Ikuti sahaja arahan yang disenaraikan di sini untuk lulus pemeriksaan aliran kerja.
 
-- [Semak Laluan Relatif Rosak](../..)
-- [Semak Laluan Ada Penjejakan](../..)
-- [Semak URL Ada Penjejakan](../..)
-- [Semak URL Tiada Lokal](../..)
+- [Semak Laluan Relatif yang Rosak](#check-broken-relative-paths)
+- [Semak Laluan Mempunyai Penjejakan](#check-paths-have-tracking)
+- [Semak URL Mempunyai Penjejakan](#check-urls-have-tracking)
+- [Semak URL Tidak Mengandungi Setempat](#check-urls-dont-have-locale)
 
-### Semak Laluan Relatif Rosak
+### Semak Laluan Relatif yang Rosak
 
-Aliran kerja ini memastikan bahawa sebarang laluan relatif dalam fail anda berfungsi.
-Repositori ini dideploy ke GitHub pages jadi anda perlu sangat berhati-hati apabila menaip pautan yang menghubungkan semuanya supaya tidak mengarahkan sesiapa ke tempat yang salah.
+Aliran kerja ini memastikan setiap laluan relatif dalam fail anda berfungsi.
+Repositori ini diterbitkan ke GitHub Pages, jadi anda perlu berhati-hati semasa menaip pautan yang menghubungkan semuanya supaya tidak mengarahkan sesiapa ke tempat yang salah.
 
-Untuk memastikan pautan anda berfungsi dengan betul, gunakan VS code untuk memeriksa.
+Untuk memastikan pautan anda berfungsi dengan betul, gunakan VS Code untuk menyemaknya.
 
-Contohnya, apabila anda mengarahkan kursor ke atas mana-mana pautan dalam fail anda, anda akan diberi pilihan untuk mengikuti pautan dengan menekan **ctrl + klik**
+Contohnya, apabila anda mengarahkan kursor ke mana-mana pautan dalam fail anda, anda akan digesa untuk mengikuti pautan itu dengan menekan **ctrl + klik**
 
-![Tangkapan skrin VS code ikut pautan](../../translated_images/ms/vscode-follow-link.85520ab6a1237adc.webp)
+![Tangkapan skrin pautan ikut VS Code](../../translated_images/ms/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Jika anda klik pada pautan dan ia tidak berfungsi secara tempatan, sudah tentu ia akan mencetuskan aliran kerja dan tidak akan berfungsi di GitHub.
+Jika anda mengklik pautan dan pautan itu tidak berfungsi secara setempat, sudah tentu aliran kerja akan dicetuskan dan pautan itu tidak akan berfungsi di GitHub.
 
-Untuk membetulkan isu ini, cuba taip pautan dengan bantuan VS code.
+Untuk membetulkan isu ini, cuba taip pautan dengan bantuan VS Code.
 
-Apabila anda menaip `./` atau `../` VS code akan memberi pilihan untuk memilih dari pilihan yang tersedia mengikut apa yang anda taip.
+Apabila anda menaip `./` atau `../` VS Code akan meminta anda memilih daripada pilihan yang tersedia berdasarkan perkara yang anda taip.
 
-![Tangkapan skrin VS code pilih laluan relatif](../../translated_images/ms/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+![Tangkapan skrin pemilihan laluan relatif dalam VS Code](../../translated_images/ms/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Ikuti laluan dengan mengklik pada fail atau folder yang dikehendaki dan anda akan pasti bahawa laluan anda tidak rosak.
+Ikuti laluan itu dengan mengklik fail atau folder yang dikehendaki dan anda boleh memastikan laluan itu tidak rosak.
 
-Setelah anda menambah laluan relatif yang betul, simpan, dan tolak perubahan anda, aliran kerja akan dicetuskan semula untuk mengesahkan perubahan anda.
-Jika anda lulus pemeriksaan, anda boleh teruskan.
+Selepas menambah laluan relatif yang betul, simpan dan hantar perubahan anda. Aliran kerja akan dicetuskan sekali lagi untuk mengesahkan perubahan anda.
+Jika anda lulus pemeriksaan, semuanya sudah sedia.
 
-### Semak Laluan Ada Penjejakan
+### Semak Laluan Mempunyai Penjejakan
 
-Aliran kerja ini memastikan bahawa sebarang laluan relatif mempunyai penjejakan di dalamnya.
-Repositori ini dideploy ke GitHub pages jadi kami perlu menjejaki pergerakan antara fail dan folder yang berbeza.
+Aliran kerja ini memastikan laluan relatif mempunyai ID penjejakan, kecuali pautan ke direktori `translations/` . Pemeriksaan laluan rosak masih mengesahkan sasaran terjemahan tersebut.
+Repositori ini diterbitkan ke GitHub Pages, jadi kita perlu menjejak pergerakan antara fail dan folder yang berbeza.
 
-Untuk memastikan laluan relatif anda mempunyai penjejakan, periksa teks berikut `?wt.mc_id=` di hujung laluan.
-Jika ia ditambah pada laluan relatif anda, anda akan lulus pemeriksaan ini.
-
-Jika tidak, anda mungkin mendapat ralat berikut.
-
-![Tangkapan skrin komen GitHub semak laluan tiada penjejakan](../../translated_images/ms/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
-
-Untuk membetulkan isu ini, cuba buka laluan fail yang diserlahkan oleh aliran kerja dan tambah ID penjejakan di hujung laluan relatif.
-
-Setelah anda menambah ID penjejakan, simpan, dan tolak perubahan anda, aliran kerja akan dicetuskan semula untuk mengesahkan perubahan anda.
-Jika anda lulus pemeriksaan, anda boleh teruskan.
-
-### Semak URL Ada Penjejakan
-
-Aliran kerja ini memastikan bahawa sebarang URL web mempunyai penjejakan di dalamnya.
-Repositori ini boleh diakses oleh semua orang jadi anda perlu memastikan untuk menjejaki akses bagi mengetahui dari mana trafik datang.
-
-Untuk memastikan URL anda mempunyai penjejakan, periksa teks berikut `?wt.mc_id=` di hujung URL.
-Jika ia ditambah pada URL anda, anda akan lulus pemeriksaan ini.
+Untuk memastikan laluan relatif anda mempunyai penjejakan, semak teks berikut `?wt.mc_id=` pada penghujung laluan.
+Jika teks itu ditambahkan pada laluan relatif anda, anda akan lulus pemeriksaan ini.
 
 Jika tidak, anda mungkin mendapat ralat berikut.
 
-![Tangkapan skrin komen GitHub semak URL tiada penjejakan](../../translated_images/ms/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+![Tangkapan skrin komen GitHub tentang laluan yang tiada penjejakan](../../translated_images/ms/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Untuk membetulkan isu ini, cuba buka laluan fail yang diserlahkan oleh aliran kerja dan tambah ID penjejakan di hujung URL.
+Untuk membetulkan isu ini, cuba buka laluan fail yang ditandakan oleh aliran kerja dan tambahkan ID penjejakan pada penghujung laluan relatif.
 
-Setelah anda menambah ID penjejakan, simpan, dan tolak perubahan anda, aliran kerja akan dicetuskan semula untuk mengesahkan perubahan anda.
-Jika anda lulus pemeriksaan, anda boleh teruskan.
+Selepas menambah ID penjejakan, simpan dan hantar perubahan anda. Aliran kerja akan dicetuskan sekali lagi untuk mengesahkan perubahan anda.
+Jika anda lulus pemeriksaan, semuanya sudah sedia.
 
-### Semak URL Tiada Lokal
+### Semak URL Mempunyai Penjejakan
 
-Aliran kerja ini memastikan bahawa sebarang URL web tidak mempunyai lokal khusus negara di dalamnya.
-Repositori ini boleh diakses oleh semua orang di seluruh dunia jadi anda perlu pastikan tidak memasukkan lokal negara anda dalam URL.
+Aliran kerja ini memastikan setiap URL web mempunyai penjejakan.
+Repositori ini tersedia kepada semua orang, jadi anda perlu memastikan akses dijejak agar anda mengetahui dari mana trafik datang.
 
-Untuk memastikan URL anda tidak mempunyai lokal negara, periksa teks berikut `/en-us/` atau `/en/` atau mana-mana lokal bahasa lain di mana-mana dalam URL.
-Jika ia tidak ada dalam URL anda, anda akan lulus pemeriksaan ini.
+Untuk memastikan URL anda mempunyai penjejakan, semak teks berikut `?wt.mc_id=` pada penghujung URL.
+Jika teks itu ditambahkan pada URL anda, anda akan lulus pemeriksaan ini.
 
 Jika tidak, anda mungkin mendapat ralat berikut.
 
-![Tangkapan skrin komen GitHub semak lokal negara](../../translated_images/ms/github-check-country-locale-comment.2f4fe93228161dee.webp)
+![Tangkapan skrin komen GitHub tentang URL yang tiada penjejakan](../../translated_images/ms/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Untuk membetulkan isu ini, cuba buka laluan fail yang diserlahkan oleh aliran kerja dan keluarkan lokal negara dari URL.
+Untuk membetulkan isu ini, cuba buka laluan fail yang ditandakan oleh aliran kerja dan tambahkan ID penjejakan pada penghujung URL.
 
-Setelah anda keluarkan lokal negara, simpan, dan tolak perubahan anda, aliran kerja akan dicetuskan semula untuk mengesahkan perubahan anda.
-Jika anda lulus pemeriksaan, anda boleh teruskan.
+Selepas menambah ID penjejakan, simpan dan hantar perubahan anda. Aliran kerja akan dicetuskan sekali lagi untuk mengesahkan perubahan anda.
+Jika anda lulus pemeriksaan, semuanya sudah sedia.
 
-Tahniah! Kami akan menghubungi anda secepat mungkin dengan maklum balas mengenai sumbangan anda.
+### Semak URL Tidak Mengandungi Setempat
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+Aliran kerja ini memastikan URL web tidak mengandungi setempat khusus negara.
+Repositori ini tersedia kepada semua orang di seluruh dunia, jadi anda perlu memastikan setempat negara anda tidak disertakan dalam URL.
+
+Untuk memastikan URL anda tidak mengandungi setempat negara, semak teks berikut `/en-us/` atau `/en/` atau setempat bahasa lain di mana-mana dalam URL.
+Jika teks itu tiada dalam URL anda, anda akan lulus pemeriksaan ini.
+
+Jika tidak, anda mungkin mendapat ralat berikut.
+
+![Tangkapan skrin komen GitHub tentang setempat negara](../../translated_images/ms/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
+
+Untuk membetulkan isu ini, cuba buka laluan fail yang ditandakan oleh aliran kerja dan buang setempat negara daripada URL.
+
+Selepas membuang setempat negara, simpan dan hantar perubahan anda. Aliran kerja akan dicetuskan sekali lagi untuk mengesahkan perubahan anda.
+Jika anda lulus pemeriksaan, semuanya sudah sedia.
+
+Tahniah! Kami akan menghubungi anda secepat mungkin dengan maklum balas tentang sumbangan anda.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

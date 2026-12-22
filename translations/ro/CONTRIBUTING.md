@@ -1,131 +1,146 @@
 # Contribuții
 
-Acest proiect primește cu plăcere contribuții și sugestii. Majoritatea contribuțiilor necesită să
-fii de acord cu un Acord de Licență pentru Contribuitori (CLA) prin care declari că ai dreptul,
-și chiar acorzi, drepturile de a folosi contribuția ta. Pentru detalii, vizitează
+Acest proiect încurajează contribuțiile și sugestiile. Pentru majoritatea contribuțiilor este necesar să
+fiți de acord cu un Acord de licență pentru contribuabili (CLA) declarând că aveți dreptul să
+ne acordați efectiv drepturile de a vă folosi contribuția. Pentru detalii, vizitați
 <https://cla.microsoft.com>.
 
-> Important: când traduci text în acest depozit, te rugăm să te asiguri că nu folosești traducere automată. Vom verifica traducerile prin comunitate, așa că te rugăm să te oferi voluntar doar pentru traduceri în limbile în care ești fluent.
+> Important: când traduceți texte în acest depozit, nu folosiți traducerea automată. Vom verifica traducerile cu ajutorul comunității, așadar oferiți-vă voluntari doar pentru limbile pe care le stăpâniți.
 
-Când trimiți o cerere de pull, un bot CLA va determina automat dacă trebuie
-să furnizezi un CLA și va marca PR-ul corespunzător (de exemplu, etichetă, comentariu). Urmează pur și simplu
-instrucțiunile oferite de bot. Va trebui să faci acest lucru o singură dată pentru toate depozitele care folosesc CLA-ul nostru.
+Când trimiteți o solicitare de tragere, un CLA-bot va determina automat dacă trebuie
+să furnizați un CLA și va eticheta solicitarea de tragere în mod corespunzător (de exemplu, etichetă, comentariu). Trebuie doar să urmați
+instrucțiunile furnizate de bot. Va trebui să faceți acest lucru o singură dată pentru toate depozitele noastre care folosesc CLA.
 
 ## Codul de conduită
 
-Acest proiect a adoptat [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
-Pentru mai multe informații, citește [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) sau contactează [opencode@microsoft.com](mailto:opencode@microsoft.com) pentru întrebări sau comentarii suplimentare.
+Acest proiect a adoptat [Codul de conduită Open Source Microsoft](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst).
+Pentru mai multe informații, citiți [Întrebări frecvente despre Codul de conduită](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-105485-koreyst) sau contactați [opencode@microsoft.com](mailto:opencode@microsoft.com) dacă aveți întrebări sau comentarii suplimentare.
 
-## Întrebări sau probleme?
+## Întrebare sau problemă?
 
-Te rugăm să nu deschizi probleme pe GitHub pentru întrebări generale de suport, deoarece lista GitHub ar trebui folosită pentru cereri de funcționalități și raportări de erori. Astfel putem urmări mai ușor problemele reale sau bug-urile din cod și păstrăm discuțiile generale separate de codul propriu-zis.
+Vă rugăm să nu deschideți probleme GitHub pentru întrebări generale de asistență, deoarece lista GitHub trebuie folosită pentru solicitări de funcționalități și rapoarte de erori. Astfel, putem urmări mai ușor problemele sau erorile reale din cod și putem păstra discuțiile generale separate de codul propriu-zis.
 
-## Greșeli de scriere, probleme, bug-uri și contribuții
+## Greșeli de tipar, probleme, erori și contribuții
 
-Ori de câte ori trimiți modificări în depozitul Generative AI for Beginners, te rugăm să urmezi aceste recomandări.
+Ori de câte ori trimiteți modificări la depozitul Generative AI for Beginners, urmați aceste recomandări.
 
-* Întotdeauna fă fork la depozit în contul tău înainte de a face modificările
-* Nu combina mai multe modificări într-o singură cerere de pull. De exemplu, trimite corecturi de bug-uri și actualizări de documentație în PR-uri separate
-* Dacă cererea ta de pull arată conflicte de îmbinare, asigură-te că actualizezi ramura locală main pentru a reflecta conținutul ramurii main din depozitul principal înainte de a face modificările
-* Dacă trimiți o traducere, te rugăm să creezi o singură cerere de pull pentru toate fișierele traduse, deoarece nu acceptăm traduceri parțiale pentru conținut
-* Dacă trimiți o corectură de greșeli de scriere sau documentație, poți combina modificările într-un singur PR, acolo unde este potrivit
+* Creați întotdeauna o bifurcare a depozitului în propriul cont înainte de a face modificări
+* Nu combinați mai multe modificări într-o singură solicitare de tragere. De exemplu, trimiteți separat, prin solicitări de tragere distincte, corectările de erori și actualizările documentației
+* Dacă solicitarea de tragere indică conflicte de îmbinare, asigurați-vă că actualizați ramura main locală astfel încât să reflecte conținutul ramurii main din depozitul principal, înainte de a face modificări
+* Dacă trimiteți o traducere, creați o singură solicitare de tragere pentru toate fișierele traduse, deoarece nu acceptăm traduceri parțiale ale conținutului
+* Dacă trimiteți o corectare a unei greșeli de tipar sau a documentației, puteți combina modificările într-o singură solicitare de tragere, dacă este potrivit
 
-## Ghid general pentru scriere
+## Domeniul editorial și produsele terților
 
-- Asigură-te că toate URL-urile tale sunt încadrate în paranteze drepte urmate de paranteze rotunde, fără spații suplimentare în jur sau în interior `[](../..)`.
-- Asigură-te că orice link relativ (adică linkuri către alte fișiere și foldere din depozit) începe cu `./` referindu-se la un fișier sau folder din directorul curent de lucru sau cu `../` referindu-se la un fișier sau folder dintr-un director părinte.
-- Asigură-te că orice link relativ are un ID de urmărire (adică `?` sau `&` urmat de `wt.mc_id=` sau `WT.mc_id=`) la final.
-- Asigură-te că orice URL din următoarele domenii _github.com, microsoft.com, visualstudio.com, aka.ms, și azure.com_ are un ID de urmărire (adică `?` sau `&` urmat de `wt.mc_id=` sau `WT.mc_id=`) la final.
-- Asigură-te că linkurile tale nu conțin locale specifice unei țări (de exemplu `/en-us/` sau `/en/`).
-- Asigură-te că toate imaginile sunt stocate în folderul `./images`.
-- Asigură-te că imaginile au nume descriptive folosind caractere englezești, cifre și cratime în numele imaginii.
+Această programă se concentrează pe tehnologiile Microsoft și pe standardele deschise neutre față de furnizori. Contribuțiile trebuie să aibă un scop educațional clar și nu trebuie să urmărească în principal introducerea sau promovarea unui produs comercial, serviciu găzduit, router de modele, SDK, server MCP sau a unei alte oferte specifice unui furnizor.
+
+Software-ul cu sursă deschisă și dependențele terților pot fi menționate atunci când sunt necesare pentru a explica un standard deschis sau un scenariu de interoperabilitate, sunt prezentate într-un mod neutru și nu se concentrează pe produsul sau punctul final găzduit al unui furnizor. Dacă propunerea de contribuție include un produs sau serviciu specific unui furnizor, deschideți o problemă și obțineți aprobarea responsabililor de întreținere înainte de a trimite o solicitare de tragere.
+
+Contribuitorii trebuie să declare orice relație relevantă de angajare, proprietate, sponsorizare sau altă afiliere cu un produs sau serviciu menționat în contribuția lor. Nu includeți afirmații nejustificate despre prețuri, performanță, securitate, confidențialitate sau comparații. Exemplele care pot fi executate nu trebuie să transmită datele cursanților și nici să efectueze implicit acțiuni publice prin intermediul unui serviciu extern al unui terț.
+
+## Recomandări generale pentru redactare
+
+- Asigurați-vă că toate URL-urile sunt încadrate între paranteze drepte, urmate de paranteze rotunde, fără spații suplimentare în jurul lor sau în interiorul lor `[]()`.
+- Asigurați-vă că orice link relativ (adică linkuri către alte fișiere și foldere din depozit) începe cu `./` care se referă la un fișier sau un folder din directorul de lucru curent sau cu `../` care se referă la un fișier sau un folder dintr-un director de lucru părinte.
+- Asigurați-vă că orice link relativ (adică linkuri către alte fișiere și foldere din depozit) are un ID de urmărire (adică `?` sau `&` apoi `wt.mc_id=` sau `WT.mc_id=`) la sfârșitul lui. Linkurile către directorul generat `translations/` sunt exceptate de la cerința privind ID-urile de urmărire, dar trebuie totuși să indice către fișiere existente.
+- Asigurați-vă că orice URL din următoarele domenii _github.com, microsoft.com, visualstudio.com, aka.ms și azure.com_ are un ID de urmărire (adică `?` sau `&` apoi `wt.mc_id=` sau `WT.mc_id=`) la sfârșitul lui.
+- Asigurați-vă că linkurile nu conțin setări regionale specifice unei țări (adică `/en-us/` sau `/en/`).
+- Asigurați-vă că toate imaginile sunt stocate în folderul `./images` .
+- Asigurați-vă că imaginile au nume descriptive, alcătuite din caractere englezești, cifre și cratime.
 
 ## Fluxuri de lucru GitHub
 
-Când trimiți o cerere de pull, patru fluxuri de lucru diferite vor fi declanșate pentru a valida regulile de mai sus.
-Urmează pur și simplu instrucțiunile listate aici pentru a trece verificările fluxului de lucru.
+Pentru configurarea exportului PDF și întreținerea dependențelor TypeScript, consultați
+[Instrumentele depozitului](./docs/tooling.md?WT.mc_id=academic-105485-koreyst).
 
-- [Verifică căile relative rupte](../..)
-- [Verifică căile au urmărire](../..)
-- [Verifică URL-urile au urmărire](../..)
-- [Verifică URL-urile nu au locale](../..)
+Când trimiteți o solicitare de tragere, vor fi declanșate patru fluxuri de lucru diferite pentru a verifica respectarea regulilor de mai sus.
+Urmați instrucțiunile de aici pentru a trece verificările fluxurilor de lucru.
 
-### Verifică căile relative rupte
+- [Verificarea linkurilor relative invalide](#check-broken-relative-paths)
+- [Verificarea existenței ID-urilor de urmărire în căi](#check-paths-have-tracking)
+- [Verificarea existenței ID-urilor de urmărire în URL-uri](#check-urls-have-tracking)
+- [Verificarea absenței setărilor regionale în URL-uri](#check-urls-dont-have-locale)
 
-Acest flux de lucru se asigură că orice cale relativă din fișierele tale funcționează.
-Acest depozit este publicat pe GitHub pages, așa că trebuie să fii foarte atent când tastezi linkurile care leagă totul pentru a nu direcționa pe nimeni în locul greșit.
+### Verificarea linkurilor relative invalide
 
-Pentru a te asigura că linkurile tale funcționează corect, folosește VS Code pentru a verifica.
+Acest flux de lucru verifică dacă toate căile relative din fișierele dvs. funcționează.
+Acest depozit este publicat pe GitHub Pages, așa că trebuie să fiți foarte atenți când introduceți linkuri care conectează diferite elemente, pentru a nu trimite pe nimeni în locul greșit.
 
-De exemplu, când treci cursorul peste orice link din fișierele tale, vei primi opțiunea de a urma linkul apăsând **ctrl + click**
+Pentru a vă asigura că linkurile funcționează corect, folosiți VS Code pentru a le verifica.
 
-![VS code follow links screenshot](../../translated_images/ro/vscode-follow-link.85520ab6a1237adc.webp)
+De exemplu, când treceți cursorul peste orice link din fișierele dvs., vi se va solicita să deschideți linkul apăsând **ctrl + clic**
 
-Dacă dai click pe un link și nu funcționează local, cu siguranță va declanșa fluxul de lucru și nu va funcționa pe GitHub.
+![Captură de ecran cu deschiderea linkurilor în VS Code](../../translated_images/ro/vscode-follow-link.85520ab6a1237adc.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to follow a link when you hover over a link.")
 
-Pentru a rezolva această problemă, încearcă să tastezi linkul cu ajutorul VS Code.
+Dacă faceți clic pe un link și acesta nu funcționează local, cu siguranță va declanșa fluxul de lucru și nu va funcționa nici pe GitHub.
 
-Când tastezi `./` sau `../`, VS Code îți va sugera opțiuni disponibile în funcție de ce ai tastat.
+Pentru a remedia această problemă, încercați să introduceți linkul cu ajutorul VS Code.
 
-![VS code select relative path screenshot](../../translated_images/ro/vscode-select-relative-path.3804eb73c3a9e5f2.webp)
+Când introduceți `./` sau `../` VS Code vă va solicita să alegeți dintre opțiunile disponibile, în funcție de textul introdus.
 
-Urmează calea făcând click pe fișierul sau folderul dorit și vei fi sigur că calea ta nu este ruptă.
+![Captură de ecran cu selectarea unei căi relative în VS Code](../../translated_images/ro/vscode-select-relative-path.3804eb73c3a9e5f2.webp?WT.mc_id=academic-105485-koreyst "Screenshot from vs code prompt to select relative path from a pop up list.")
 
-Odată ce adaugi calea relativă corectă, salvează și împinge modificările, fluxul de lucru va fi declanșat din nou pentru a verifica modificările.
-Dacă treci verificarea, ești gata să continui.
+Accesați calea făcând clic pe fișierul sau folderul dorit și veți ști că aceasta nu este invalidă.
 
-### Verifică căile au urmărire
+După ce adăugați calea relativă corectă, salvați și încărcați modificările; fluxul de lucru va fi declanșat din nou pentru a le verifica.
+Dacă treceți verificarea, totul este în regulă.
 
-Acest flux de lucru se asigură că orice cale relativă are urmărire în ea.
-Acest depozit este publicat pe GitHub pages, așa că trebuie să urmărim mișcarea între diferitele fișiere și foldere.
+### Verificarea existenței ID-urilor de urmărire în căi
 
-Pentru a te asigura că căile tale relative au urmărire, verifică dacă la finalul căii apare textul `?wt.mc_id=`.
-Dacă este adăugat la căile tale relative, vei trece această verificare.
+Acest flux de lucru verifică dacă există ID-uri de urmărire în căile relative, cu excepția linkurilor către directorul generat `translations/` . Verificarea căilor invalide validează în continuare aceste destinații de traducere.
+Acest depozit este publicat pe GitHub Pages, așa că trebuie să urmărim navigarea între diferitele fișiere și foldere.
 
-Dacă nu, poți primi următoarea eroare.
+Pentru a vă asigura că există ID-uri de urmărire în căile relative, verificați dacă la sfârșitul căii apare următorul text `?wt.mc_id=` la sfârșitul căii.
+Dacă este adăugat la căile relative, veți trece această verificare.
 
-![GitHub check paths missing tracking comment screenshot](../../translated_images/ro/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp)
+În caz contrar, este posibil să primiți următoarea eroare.
 
-Pentru a rezolva această problemă, deschide calea fișierului evidențiată de fluxul de lucru și adaugă ID-ul de urmărire la finalul căilor relative.
+![Captură de ecran a comentariului GitHub privind lipsa ID-urilor de urmărire în căi](../../translated_images/ro/github-check-paths-missing-tracking-comment.880d4afe03e898ff.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from relative paths")
 
-Odată ce adaugi ID-ul de urmărire, salvează și împinge modificările, fluxul de lucru va fi declanșat din nou pentru a verifica modificările.
-Dacă treci verificarea, ești gata să continui.
+Pentru a remedia această problemă, încercați să deschideți calea fișierului indicată de fluxul de lucru și să adăugați ID-ul de urmărire la sfârșitul căilor relative.
 
-### Verifică URL-urile au urmărire
+După ce adăugați ID-ul de urmărire, salvați și încărcați modificările; fluxul de lucru va fi declanșat din nou pentru a le verifica.
+Dacă treceți verificarea, totul este în regulă.
 
-Acest flux de lucru se asigură că orice URL web are urmărire în el.
-Acest depozit este disponibil pentru toată lumea, așa că trebuie să te asiguri că urmărim accesul pentru a ști de unde vine traficul.
+### Verificarea existenței ID-urilor de urmărire în URL-uri
 
-Pentru a te asigura că URL-urile tale au urmărire, verifică dacă la finalul URL-ului apare textul `?wt.mc_id=`.
-Dacă este adăugat la URL-urile tale, vei trece această verificare.
+Acest flux de lucru verifică dacă toate URL-urile web conțin un ID de urmărire.
+Acest depozit este disponibil pentru toată lumea, așa că trebuie să urmăriți accesările pentru a afla de unde provine traficul.
 
-Dacă nu, poți primi următoarea eroare.
+Pentru a vă asigura că URL-urile conțin ID-uri de urmărire, verificați dacă la sfârșitul URL-ului apare următorul text `?wt.mc_id=` la sfârșitul URL-ului.
+Dacă este adăugat la URL-uri, veți trece această verificare.
 
-![GitHub check urls missing tracking comment screenshot](../../translated_images/ro/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp)
+În caz contrar, este posibil să primiți următoarea eroare.
 
-Pentru a rezolva această problemă, deschide calea fișierului evidențiată de fluxul de lucru și adaugă ID-ul de urmărire la finalul URL-urilor.
+![Captură de ecran a comentariului GitHub privind lipsa ID-urilor de urmărire în URL-uri](../../translated_images/ro/github-check-urls-missing-tracking-comment.1bd00d20b24a1e2e.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows missing tracking from urls")
 
-Odată ce adaugi ID-ul de urmărire, salvează și împinge modificările, fluxul de lucru va fi declanșat din nou pentru a verifica modificările.
-Dacă treci verificarea, ești gata să continui.
+Pentru a remedia această problemă, încercați să deschideți calea fișierului indicată de fluxul de lucru și să adăugați ID-ul de urmărire la sfârșitul URL-urilor.
 
-### Verifică URL-urile nu au locale
+După ce adăugați ID-ul de urmărire, salvați și încărcați modificările; fluxul de lucru va fi declanșat din nou pentru a le verifica.
+Dacă treceți verificarea, totul este în regulă.
 
-Acest flux de lucru se asigură că orice URL web nu conține locale specifice unei țări.
-Acest depozit este disponibil pentru toată lumea din întreaga lume, așa că trebuie să te asiguri să nu incluzi localele țării tale în URL-uri.
+### Verificarea absenței setărilor regionale în URL-uri
 
-Pentru a te asigura că URL-urile tale nu conțin locale de țară, verifică dacă în URL apare textul `/en-us/` sau `/en/` sau orice altă localizare de limbă.
-Dacă nu este prezent în URL-urile tale, vei trece această verificare.
+Acest flux de lucru verifică dacă URL-urile web nu conțin setări regionale specifice unei țări.
+Acest depozit este disponibil în întreaga lume, așa că asigurați-vă că nu includeți în URL-uri setarea regională a țării dvs.
 
-Dacă nu, poți primi următoarea eroare.
+Pentru a vă asigura că URL-urile nu conțin setări regionale specifice unei țări, verificați dacă includ următorul text `/en-us/` sau `/en/` sau orice altă setare regională lingvistică oriunde în URL.
+Dacă textul nu este prezent în URL-uri, veți trece această verificare.
 
-![GitHub check country locale comment screenshot](../../translated_images/ro/github-check-country-locale-comment.2f4fe93228161dee.webp)
+În caz contrar, este posibil să primiți următoarea eroare.
 
-Pentru a rezolva această problemă, deschide calea fișierului evidențiată de fluxul de lucru și elimină localizarea țării din URL-uri.
+![Captură de ecran a comentariului GitHub privind setarea regională a țării în URL-uri](../../translated_images/ro/github-check-country-locale-comment.2f4fe93228161dee.webp?WT.mc_id=academic-105485-koreyst "Screenshot from github comment that shows added country locale to urls")
 
-Odată ce elimini localizarea țării, salvează și împinge modificările, fluxul de lucru va fi declanșat din nou pentru a verifica modificările.
-Dacă treci verificarea, ești gata să continui.
+Pentru a remedia această problemă, încercați să deschideți calea fișierului indicată de fluxul de lucru și să eliminați setarea regională a țării din URL-uri.
 
-Felicitări! Îți vom răspunde cât mai curând posibil cu feedback despre contribuția ta.
+După ce eliminați setarea regională a țării, salvați și încărcați modificările; fluxul de lucru va fi declanșat din nou pentru a le verifica.
+Dacă treceți verificarea, totul este în regulă.
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm răspunderea pentru eventualele neînțelegeri sau interpretări greșite rezultate din utilizarea acestei traduceri.
+Felicitări! Vă vom răspunde cât mai curând posibil cu feedback despre contribuția dvs.
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

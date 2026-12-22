@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 Στη συνέχεια, θα μάθουμε πώς να δημιουργήσουμε μια εφαρμογή αναζήτησης χρησιμοποιώντας τις Ενσωματώσεις. Η εφαρμογή αναζήτησης θα επιτρέπει στους μαθητές να αναζητούν ένα βίντεο πληκτρολογώντας μια ερώτηση. Η εφαρμογή αναζήτησης θα επιστρέφει μια λίστα με βίντεο που είναι σχετικά με την ερώτηση. Επιπλέον, η εφαρμογή αναζήτησης θα επιστρέφει έναν σύνδεσμο στο σημείο του βίντεο όπου βρίσκεται η απάντηση στην ερώτηση.
 
-Αυτή η λύση δημιουργήθηκε και δοκιμάστηκε σε Windows 11, macOS και Ubuntu 22.04 χρησιμοποιώντας Python 3.10 ή νεότερη έκδοση. Μπορείτε να κατεβάσετε την Python από το [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Χρησιμοποιήστε Python 3.12 ή νεότερη έκδοση για αυτήν τη λύση· για ένα νέο περιβάλλον συνιστάται η Python 3.14.11. Ακολουθήστε τον [οδηγό τοπικής εγκατάστασης](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) σε Windows, macOS ή Linux και εγκαταστήστε τις απαιτήσεις αυτού του μαθήματος σε ξεχωριστό περιβάλλον.
 
 ## Άσκηση - δημιουργία εφαρμογής αναζήτησης για να βοηθήσουμε τους μαθητές
 
@@ -141,9 +141,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

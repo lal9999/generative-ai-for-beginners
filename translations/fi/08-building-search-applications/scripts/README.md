@@ -1,21 +1,21 @@
-# Puheen muokkausdatan valmistelu
+# Transkriptiotietojen valmistelu
 
-Puheen muokkausdatan valmisteluskriptit lataavat YouTube-videoiden tekstitykset ja valmistavat ne käytettäväksi Semanttisen haun OpenAI Embeddings ja Functions -esimerkin kanssa.
+Transkriptiotietojen valmisteluskriptit lataavat YouTube-videoiden transkriptiot ja valmistelevat ne käytettäviksi Semantic Search with OpenAI Embeddings and Functions -esimerkissä.
 
-Puheen muokkausdatan valmisteluskriptit on testattu uusimmilla Windows 11, macOS Venturan ja Ubuntu 22.04 (ja uudemmat) versioilla.
+Transkriptiotietojen valmisteluskriptejä on testattu uusimmissa Windows 11-, macOS Ventura- ja Ubuntu 22.04 -julkaisuissa (ja niitä uudemmissa).
 
-## Luo vaaditut Azure OpenAI Service -resurssit
+## Vaadittujen Azure OpenAI Service -resurssien luominen
 
 > [!IMPORTANT]
-> Suosittelemme päivittämään Azure CLI:n uusimpaan versioon yhteensopivuuden varmistamiseksi OpenAI:n kanssa.
-> Katso [Dokumentaatio](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
+> Suosittelemme päivittämään Azure CLI:n uusimpaan versioon OpenAI-yhteensopivuuden varmistamiseksi.
+> Katso [dokumentaatio](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
 1. Luo resurssiryhmä
 
 > [!NOTE]
-> Näissä ohjeissa käytämme "semantic-video-search" nimistä resurssiryhmää East US -alueella.
-> Voit vaihtaa resurssiryhmän nimen, mutta muuttaessasi resurssien sijaintia,
-> tarkista [mallin saatavuustaulukko](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Näissä ohjeissa käytämme East US -alueella sijaitsevaa resurssiryhmää nimeltä "semantic-video-search".
+> Voit vaihtaa resurssiryhmän nimen, mutta jos vaihdat resurssien sijaintia, 
+> tarkista [mallien saatavuustaulukko](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
@@ -28,7 +28,7 @@ az cognitiveservices account create --name semantic-video-openai --resource-grou
     --location eastus --kind OpenAI --sku s0
 ```
 
-1. Hae tämän sovelluksen käyttöön päätepiste ja avaimet
+1. Hae tässä sovelluksessa käytettävä päätepiste ja avaimet
 
 ```console
 az cognitiveservices account show --name semantic-video-openai \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Ota käyttöön seuraavat mallit:
-   - `text-embedding-ada-002` versio `2` tai uudempi, nimeltään `text-embedding-ada-002`
-   - `gpt-5-mini` nimeltään `gpt-5-mini`
+   - `text-embedding-3-small` versio `1`, nimeltä `text-embedding-3-small`
+   - `gpt-5-mini` nimeltä `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -60,116 +60,78 @@ az cognitiveservices account deployment create \
     --sku-name "Standard"
 ```
 
-## Vaadittava ohjelmisto
+## Vaadittavat ohjelmistot
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) tai uudempi
+- [Python 3.12 tai uudempi](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); uuteen ympäristöön suositellaan Python 3.14.11:tä.
 
 ## Ympäristömuuttujat
 
-Seuraavat ympäristömuuttujat ovat pakollisia YouTube-tekstitysdatan valmisteluskriptien suorittamiseen.
+YouTube-transkriptiotietojen valmisteluskriptien suorittamiseen tarvitaan seuraavat ympäristömuuttujat.
 
 ### Windowsissa
 
-Suositellaan lisäämään muuttujat käyttäjän ympäristömuuttujiin.
-`Windowsin Käynnistä` > `Muokkaa järjestelmän ympäristömuuttujia` > `Ympäristömuuttujat` > `Käyttäjämuuttujat` kohdalla [USER] > `Uusi`.
+Suosittelemme lisäämään muuttujat tiedostoon `user` ympäristömuuttujat.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` käyttöön [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
 
-<!-- Voit lisätä ympäristömuuttujat PowerShell-profiiliisi.
+### Linuxissa ja macOS:ssä
 
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<sinun Azure OpenAI Service API-avain>"
-$env:AZURE_OPENAI_ENDPOINT = "<sinun Azure OpenAI Service päätepiste>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<sinun Azure OpenAI Service mallin käyttöönoton nimi>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<sinun Google kehittäjän API-avain>"
-``` -->
-
-### Linuxissa ja macOS:ssa
-
-Suositellaan lisäämään seuraavat export-komennot `~/.bashrc` tai `~/.zshrc` tiedostoon.
+Suosittelemme lisäämään seuraavat vientikomennot tiedostoon `~/.bashrc` tai `~/.zshrc` tiedostoon.
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Asenna vaadittavat Python-kirjastot
+## Vaadittujen Python-kirjastojen asentaminen
 
-1. Asenna [git-asiakas](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst), jos se ei ole jo asennettuna.
-1. Kopioi esimerkkikoodi haluamaasi reposi kansioon `Terminal`-ikkunasta.
+Tietojen valmisteluskriptit sisältyvät tähän repositorioon, joten erillistä esimerkkirepositoriota ei tarvitse kloonata. Siirry repositorion juuresta scripts-kansioon ja luo virtuaaliympäristö.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Windowsissa:
 
-1. Siirry `data_prep`-kansioon.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+macOS:ssä ja Linuxissa:
 
-1. Luo Python-virtuaaliympäristö.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Windowsissa:
+## YouTube-transkriptiotietojen valmisteluskriptien suorittaminen
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    macOS:ssa ja Linuxissa:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Aktivoi Python-virtuaaliympäristö.
-
-   Windowsissa:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   macOS:ssa ja Linuxissa:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Asenna vaaditut kirjastot.
-
-   Windowsissa:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   macOS:ssa ja Linuxissa:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Suorita YouTube-tekstitysdatan valmisteluskriptit
+Suorita käyttöjärjestelmällesi sopiva komento `08-building-search-applications/scripts` -kansiosta. Skriptit kutsuvat YouTube Data API:a ja Azure OpenAI:ta, mistä voi aiheutua kuluja.
 
 ### Windowsissa
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
-### macOS:ssa ja Linuxissa
+### macOS:ssä ja Linuxissa
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Kolmen minuutin hakuhakemisto kirjoitetaan kohteeseen `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 

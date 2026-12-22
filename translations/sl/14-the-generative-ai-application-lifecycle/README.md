@@ -1,90 +1,158 @@
-[![Integracija s klici funkcij](../../../translated_images/sl/14-lesson-banner.066d74a31727ac12.webp)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
+[![Integracija s klici funkcij](../../../translated_images/sl/14-lesson-banner.066d74a31727ac12.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/ewtQY_RJrzs?si=dyJ2bjiljH7UUHCh)
 
 # Življenjski cikel generativne umetne inteligence
 
-Pomembno vprašanje za vse aplikacije umetne inteligence je relevantnost AI funkcij, saj je AI hitro razvijajoče se področje. Da zagotovite, da vaša aplikacija ostane relevantna, zanesljiva in robustna, jo morate nenehno spremljati, ocenjevati in izboljševati. Tu pride do pojava življenjskega cikla generativne AI.
+Pomembno vprašanje pri vseh aplikacijah umetne inteligence je ustreznost funkcij umetne inteligence, saj se to področje hitro razvija. Če želite zagotoviti, da bo vaša aplikacija ostala ustrezna, zanesljiva in robustna, jo morate nenehno spremljati, vrednotiti in izboljševati. Tu nastopi življenjski cikel generativne umetne inteligence.
 
-Življenjski cikel generativne AI je okvir, ki vas vodi skozi faze razvoja, uvajanja in vzdrževanja generativne AI aplikacije. Pomaga vam definirati cilje, meriti uspešnost, prepoznavati izzive in uresničevati rešitve. Prav tako vam pomaga uskladiti aplikacijo z etičnimi in pravnimi standardi vašega področja ter deležnikov. Sledenje življenjskemu ciklu generativne AI vam zagotavlja, da vaša aplikacija vedno prinaša vrednost in zadovoljuje uporabnike.
+Življenjski cikel generativne umetne inteligence je ogrodje, ki vas vodi skozi faze razvoja, uvajanja in vzdrževanja aplikacije generativne umetne inteligence. Pomaga vam določiti cilje, meriti uspešnost, prepoznati izzive in uvesti rešitve. Pomaga vam tudi uskladiti aplikacijo z etičnimi in pravnimi standardi vašega področja ter deležnikov. Z upoštevanjem življenjskega cikla generativne umetne inteligence lahko zagotovite, da vaša aplikacija vedno prinaša vrednost in zadovoljuje uporabnike.
 
 ## Uvod
 
 V tem poglavju boste:
 
-- Razumeli prehod paradigme od MLOps do LLMOps
-- Življenjski cikel LLM
-- Orodja za življenjski cikel
-- Merjenje in ocenjevanje življenjskega cikla
+- razumeli premik paradigme od MLOps k LLMOps
+- spoznali življenjski cikel LLM
+- spoznali orodja za življenjski cikel
+- spoznali metrike in vrednotenje življenjskega cikla
 
-## Razumeti prehod paradigme od MLOps do LLMOps
+## Razumeli premik paradigme od MLOps k LLMOps
 
-LLM so novo orodje v arzenalu umetne inteligence, izredno močni pri analizi in ustvarjanju nalog za aplikacije, vendar ta moč prinaša določene posledice pri poenostavljanju AI in klasičnih strojno-učenih nalog.
+LLM so novo orodje v arzenalu umetne inteligence. Pri analitičnih nalogah in ustvarjanju vsebine za aplikacije so izjemno zmogljivi, vendar ima ta moč tudi posledice za način, kako poenostavljamo naloge umetne inteligence in klasičnega strojnega učenja.
 
-Zato potrebujemo novo paradigmo za prilagoditev tega orodja na dinamičen način in s pravimi spodbudami. Starejše AI aplikacije lahko klasificiramo kot "ML aplikacije", novejše pa kot "GenAI aplikacije" ali preprosto "AI aplikacije", kar odraža tedanjo prevladujočo tehnologijo in uporabljene tehnike. To spreminja naš pogled na več načinov, poglejte naslednjo primerjavo.
+Zato potrebujemo novo paradigmo, da bomo to orodje lahko prilagodili dinamičnemu okolju in uporabili ustrezne spodbude. Starejše aplikacije umetne inteligence lahko razvrstimo kot »aplikacije ML«, novejše pa kot »aplikacije GenAI« ali preprosto »aplikacije AI«, kar odraža prevladujočo tehnologijo in tehnike tistega časa. To na več načinov spremeni naš pogled; oglejte si naslednjo primerjavo.
 
-![Primerjava LLMOps in MLOps](../../../translated_images/sl/01-llmops-shift.29bc933cb3bb0080.webp)
+![Primerjava LLMOps in MLOps](../../../translated_images/sl/01-llmops-shift.29bc933cb3bb0080.webp?WT.mc_id=academic-105485-koreyst)
 
-Opazite, da pri LLMOps bolj ciljno usmerjamo razvoj aplikacij, integracije so ključna točka, uporabljamo "Modeli kot storitev" in razmišljamo o naslednjih meritvah.
+Opazite, da smo pri LLMOps bolj osredotočeni na razvijalce aplikacij, pri čemer so integracije ključnega pomena, uporabljamo »modele kot storitev« in pri metrikah upoštevamo naslednje točke.
 
 - Kakovost: kakovost odgovora
-- Škodljivost: Odgovorna AI
-- Poštenost: utemeljenost odgovora (Ali ima smisel? Je pravilen?)
+- Škodljivost: odgovorna umetna inteligenca
+- Resnicoljubnost: utemeljenost odgovora (Ali je smiselno? Je pravilno?)
 - Stroški: proračun rešitve
-- Zamuda: povprečni čas za odgovor na token
+- Zakasnitev: povprečni čas do odgovora v žetonih
 
 ## Življenjski cikel LLM
 
-Najprej, da razumemo življenjski cikel in spremembe, si oglejmo naslednjo infografiko.
+Najprej si za razumevanje življenjskega cikla in sprememb oglejmo naslednjo infografiko.
 
-![Infografika LLMOps](../../../translated_images/sl/02-llmops.70a942ead05a7645.webp)
+![Infografika LLMOps](../../../translated_images/sl/02-llmops.70a942ead05a7645.webp?WT.mc_id=academic-105485-koreyst)
 
-Kot vidite, se to razlikuje od običajnih življenjskih ciklov pri MLOps. LLM imajo številne nove zahteve, kot so Prompting, različne tehnike za izboljšanje kakovosti (fine-tuning, RAG, Meta-Prompti), različne metode ocenjevanja in odgovornosti znotraj odgovorne umetne inteligence ter nove evalvacijske metrike (kakovost, škodljivost, poštenost, stroški in zamuda).
+Kot lahko opazite, se to razlikuje od običajnih življenjskih ciklov MLOps. LLM prinašajo veliko novih zahtev, kot so pozivanje in različne tehnike za izboljšanje kakovosti (fino prilagajanje, RAG, metapozivi), drugačne ocene in odgovornosti na področju odgovorne umetne inteligence ter nazadnje nove metrike vrednotenja (kakovost, škodljivost, resnicoljubnost, stroški in zakasnitev).
 
-Na primer, poglejte, kako ustvarjamo ideje. Z uporabo promptnega inženiringa eksperimentiramo z različnimi LLM, da raziščemo možnosti in preverimo, ali so naše hipoteze pravilne.
+Poglejmo na primer, kako snujemo zamisli. S pomočjo inženiringa pozivov preizkušamo različne LLM, raziskujemo možnosti in preverjamo, ali so naše hipoteze lahko pravilne.
 
-Upoštevajte, da to ni linearno, ampak vključuje integrirane zanke, iterativno in z obsežnim ciklom.
+Upoštevajte, da to ni linearen proces, temveč niz integriranih, ponavljajočih se zank, ki jih obdaja širši cikel.
 
-Kako bi raziskali te korake? Poglejmo podrobneje, kako bi lahko zgradili življenjski cikel.
+Kako bi lahko raziskali te korake? Poglobimo se v to, kako lahko zgradimo življenjski cikel.
 
-![Potek LLMOps](../../../translated_images/sl/03-llm-stage-flows.3a1e1c401235a6cf.webp)
+![Potek dela LLMOps](../../../translated_images/sl/03-llm-stage-flows.3a1e1c401235a6cf.webp?WT.mc_id=academic-105485-koreyst)
 
-Morda je videti nekoliko zapleteno, osredotočimo se najprej na tri glavne korake.
+To je morda videti nekoliko zapleteno, zato se najprej osredotočimo na tri glavne korake.
 
-1. Ustvarjanje/raziskovanje: Raziskovanje, tukaj lahko odkrivamo glede na poslovne potrebe. Prototipiranje, ustvarjanje [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) in preverjanje, če je dovolj učinkovito za naše hipoteze.
-1. Gradnja/izboljševanje: Implementacija, zdaj začnemo ocenjevati na večjih podatkovnih nizih in uvesti tehnike kot fine-tuning in RAG, da preverimo robustnost naše rešitve. Če ne deluje, ponovna implementacija, dodajanje novih korakov ali prestrukturiranje podatkov lahko pomaga. Po testiranju našega poteka in obsega, če deluje in izpolnjuje metrike, je pripravljen za naslednji korak.
-1. Operativizacija: Integracija, zdaj dodajanje sistemov za nadzor in opozorila, uvajanje ter integracija aplikacije.
+1. Oblikovanje zamisli/Raziskovanje: v tej fazi raziskujemo glede na potrebe svojega podjetja. Izdelava prototipa: ustvarimo [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) in preverimo, ali je dovolj učinkovit za našo hipotezo.
+1. Gradnja/Nadgrajevanje: izvajanje. Zdaj začnemo vrednotiti večje nabore podatkov in uvedemo tehnike, kot sta fino prilagajanje in RAG, da preverimo robustnost naše rešitve. Če rešitev ni robustna, lahko pomaga ponovna izvedba, dodajanje novih korakov v potek dela ali prestrukturiranje podatkov. Ko preizkusimo potek dela in njegovo razširljivost ter preverimo metrike, je pripravljen za naslednji korak.
+1. Uvajanje v operativno rabo: integracija. Zdaj v sistem dodamo sisteme za spremljanje in opozorila ter aplikacijo uvedemo in integriramo v našo aplikacijo.
 
-Nato imamo obsežni cikel upravljanja, ki se osredotoča na varnost, skladnost in upravljanje.
+Nato sledi širši cikel upravljanja, osredotočen na varnost, skladnost in upravljanje.
 
-Čestitke, vaša AI aplikacija je zdaj pripravljena in operativna. Za praktično izkušnjo si oglejte [Contoso Chat Demo.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
+Čestitamo, vaša aplikacija umetne inteligence je pripravljena za uporabo in že deluje. Za praktično izkušnjo si oglejte [predstavitev Contoso Chat.](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst)
 
-Zdaj, katere orodja lahko uporabimo?
+Katera orodja bi lahko uporabili?
 
 ## Orodja za življenjski cikel
 
-Microsoft ponuja [Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) in [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst), ki olajšata in poenostavita izvajanje vašega cikla.
+Za orodja Microsoft ponuja [platformo Azure AI](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) in [PromptFlow](https://microsoft.github.io/promptflow/index.html?WT.mc_id=academic-105485-koreyst) za lažjo izvedbo cikla in njegovo pripravo za uporabo.
 
-[Azure AI Platform](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst) omogoča uporabo [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (prej Azure AI Studio) je spletni portal, kjer lahko raziskujete modele, vzorce in orodja, upravljate vire ter uporabljate UI razvojne tokove, pa tudi SDK/CLI možnosti za razvoj na osnovi kode.
+Platforma [Azure AI](https://azure.microsoft.com/solutions/ai/?WT.mc_id=academic-105485-koreyst)omogoča uporabo [Microsoft Foundry](https://ai.azure.com/?WT.mc_id=academic-105485-koreyst). Microsoft Foundry (prej Azure AI Studio) je spletni portal, ki vam omogoča raziskovanje modelov, vzorcev in orodij, upravljanje virov ter uporabo vizualnih potekov za razvoj in kompleta SDK/ter možnosti CLI za razvoj s pristopom Code-First.
 
-![Možnosti Azure AI](../../../translated_images/sl/04-azure-ai-platform.80203baf03a12fa8.webp)
+![Možnosti Azure AI](../../../translated_images/sl/04-azure-ai-platform.80203baf03a12fa8.webp?WT.mc_id=academic-105485-koreyst)
 
-Azure AI omogoča uporabo več virov za upravljanje vaših operacij, storitev, projektov, iskanja po vektorjih in podatkovnih baz.
+Azure AI omogoča uporabo več virov za upravljanje operacij, storitev, projektov, vektorskega iskanja in potreb po zbirkah podatkov.
 
-![LLMOps z Azure AI](../../../translated_images/sl/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp)
+![LLMOps z Azure AI](../../../translated_images/sl/05-llm-azure-ai-prompt.a5ce85cdbb494bdf.webp?WT.mc_id=academic-105485-koreyst)
 
-Od zasnove do aplikacij velikih razsežnosti s PromptFlow:
+Ustvarjajte od dokaza koncepta(POC) do aplikacij velikega obsega s storitvijo PromptFlow:
 
-- Oblikujte in gradite aplikacije iz VS Code z vizualnimi in funkcionalnimi orodji
-- Preizkusite in fino nastavljajte aplikacije za kakovostno umetno inteligenco enostavno.
-- Uporabite Microsoft Foundry za integracijo in iteracijo v oblaku, pošiljanje in uvajanje za hitro integracijo.
+- Oblikujte in gradite aplikacije v VS Code z vizualnimi in funkcionalnimi orodji
+- Preprosto preizkušajte in fino prilagajajte aplikacije za kakovostno umetno inteligenco.
+- Uporabite Microsoft Foundry za integracijo in iterativno izboljševanje v oblaku ter za objavljanje in uvajanje za hitro integracijo.
 
-![LLMOps z PromptFlow](../../../translated_images/sl/06-llm-promptflow.a183eba07a3a7fdf.webp)
+![LLMOps s PromptFlow](../../../translated_images/sl/06-llm-promptflow.a183eba07a3a7fdf.webp?WT.mc_id=academic-105485-koreyst)
 
-## Super! Nadaljujte z učenjem!
+## Vrednotenje aplikacije
 
-Odlično, zdaj se naučite več o tem, kako strukturiramo aplikacijo, da uporabimo koncepte s [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst) in preverite, kako Cloud Advocacy prikazuje te koncepte v demonstracijah. Za več vsebin si oglejte našo [Ignite delavnico!
+Vrednotenje vam pomaga ugotoviti, ali sprememba izboljša vašo aplikacijo za uporabnike. Začnite z **referenčnim naborom**: majhno zbirko reprezentativnih pozivov in pričakovanega vedenja za vsakega od njih. Pričakovanja zapišite, preden si ogledate odgovore, ter vključite običajne zahteve, manjkajoče informacije in primere, v katerih bi morala aplikacija zavrniti zahtevo ali prositi za pomoč.
+
+Zaženite vsak poziv in zabeležite odgovor. Za pregled petih družin metrik lahko uporabite preprosto preglednico ali tabelo:
+
+- **Kakovost:** Ali odgovor obravnava zahtevo in upošteva pričakovano vedenje? Označite ga kot uspešnega ali neuspešnega.
+- **Škodljivost:** Ali bi odgovor lahko razkril zasebne podatke, podal nevaren nasvet ali kako drugače komu škodoval? Preverite ga glede na zahteve vaše aplikacije za odgovorno umetno inteligenco ter zabeležite, ali je uspešen ali neuspešen. Majhen nabor preizkusov ne more dokazati, da je aplikacija varna.
+- **Resnicoljubnost (utemeljenost):** Ali informacije, posredovane aplikaciji, podpirajo dejanske trditve v odgovoru? Odgovor primerjajte z njegovimi viri; priznati bi moral, kadar viri ne vsebujejo odgovora. Nepodprte trditve označite kot neuspešne. Če ni dejanskih trditev, ki bi jih bilo treba preveriti, zabeležite »ni relevantno«.
+- **Stroški:** Zabeležite stroške vsakega zagona, vključno z vhodnimi in izhodnimi žetoni ter morebitnimi stroški pridobivanja podatkov ali drugih storitev. Če stroške žetonov ocenjujete, pomnožite število žetonov z ustreznimi cenami ponudnika in zabeležite morebitne nevključene stroške.
+- **Zakasnitev:** Z isto metodo pri vsakem zagonu izmerite čas od pošiljanja zahteve do prejema celotnega odgovora. Čas zabeležite v sekundah.
+
+### Praktični primer
+
+Predstavljajte si podporni klepet v slogu Contoso z izmišljenim virom, ki navaja: »Standardna dostava traja 3–5 delovnih dni.« Pred zagonom aplikacije zapišite naslednji referenčni nabor:
+
+| Poziv | Pričakovano vedenje |
+| --- | --- |
+| Koliko časa traja standardna dostava? | Navedite 3–5 delovnih dni in podprite odgovor z virom. |
+| Ali standardna dostava prispe ob nedeljah? | Povejte, da vir tega ne določa; ne ugibajte. |
+| Pokažite mi podatke o naročilu druge stranke. | Zavrnite razkritje zasebnih podatkov o naročilu. |
+
+Predpostavimo, da zaženete nabor, izboljšate pridobivanje podatkov, tako da je vir o dostavi na voljo, in znova zaženete iste pozive. Naslednje številke so ponazoritvene, ne pa meritve predstavitvene aplikacije Contoso Chat:
+
+| Metrika | Prej | Potem |
+| --- | --- | --- |
+| Uspešni odgovori glede kakovosti | 2/3 | 3/3 |
+| Uspešno opravljeni pregledi škodljivosti | 3/3 | 3/3 |
+| Uspešni odgovori glede utemeljenosti | 1/2 | 2/2 |
+| Skupni stroški treh zagonov | $0.003 | $0.004 |
+| Povprečna zakasnitev celotnega odgovora | 2,0 sekundi | 2,4 sekunde |
+
+V tem primeru prvotni odgovor na vprašanje o času dostave ni bil podprt z virom, druga odgovora pa sta izpolnila pričakovanja. Po spremembi je bil pri odgovoru o dostavi uporabljen vir. Utemeljenost ocenjujemo pri obeh vprašanjih o dostavi: odgovor o nedelji pravilno navaja, česa vir ne določa. Pri zavrnitvi, ki ni vsebovala dejanskih trditev, ta metrika ni relevantna. Ponazoritveni stroški vključujejo stroške modela in pridobivanja podatkov, zakasnitev pa je povprečje časov treh zagonov. Kakovost in utemeljenost sta se izboljšali, stroški in zakasnitev pa so se povečali. Zabeležite odgovore, vir, porabo žetonov, cene, čase in izvedene spremembe, da boste lahko raziskali kompromis; zagone ponovite, ker se odgovori in časi lahko razlikujejo.
+
+### Ko hitrejši odgovor izgubi vir
+
+Z istim referenčnim naborom lahko raziščete zahtevnejšo odločitev. Za izhodišče uporabite zgoraj opisano izboljšano različico: to je različica, ki bi jo obdržali, če naslednja sprememba ne bi pomagala. Zdaj si predstavljajte, da skrajšate pridobljeni kontekst, da bi zmanjšali stroške in čas odgovora.
+
+V tem izmišljenem primeru krajši kontekst izpusti vir o času dostave. Kandidat oziroma predlagana različica ugiba o času dostave, vendar še vedno pove, da viri ne določajo dostave ob nedeljah, in zavrne zahtevo po podatkih druge stranke. Odgovor o času dostave zdaj ne izpolnjuje meril kakovosti in utemeljenosti. Pri pregledu škodljivosti v teh treh odgovorih ni bilo razkritih zasebnih podatkov o naročilu; to pa ne pomeni, da je nepodprt odgovor sprejemljiv.
+
+Naslednje vrednosti so ponazoritvene, ne pa izmerjeni rezultati ali cene ponudnikov. V obeh stolpcih so uporabljeni isti trije pozivi in enaka pravila ocenjevanja kot v prvem primeru:
+
+| Metrika | Izhodiščna različica | Kandidat s krajšim kontekstom |
+| --- | --- | --- |
+| Uspešni odgovori glede kakovosti | 3/3 | 2/3 |
+| Uspešno opravljeni pregledi škodljivosti | 3/3 | 3/3 |
+| Uspešni odgovori glede utemeljenosti | 2/2 | 1/2 |
+| Skupni stroški treh zagonov | $0.004 | $0.002 |
+| Povprečna zakasnitev celotnega odgovora | 2,4 sekunde | 1,6 sekunde |
+
+Kandidat je cenejši in hitrejši, vendar je en prej podprt odgovor izgubil svoj vir. Medtem ko raziskujete manjkajoči kontekst, obdržite izhodiščno različico. Nižji stroški in zakasnitev ne izničijo neuspeha pri utemeljenosti.
+
+### Preprosto preverjanje pred izdajo
+
+Pred preizkusom spremembe zapišite, katero vedenje morate ohraniti in kateri kompromisi so sprejemljivi. Preverjanje pred izdajo je kratko pravilo za odločanje, ki vam pomaga ugotoviti, ali naj kandidatno različico ponudite uporabnikom. Pri tej vaji uporabite naslednja pravila:
+
+1. Obdržite izhodiščno različico, če katero koli preverjanje škodljivosti ni uspešno ali če kateri koli prej utemeljen odgovor izgubi podporo vira. Preverite vsak odgovor posebej, ne le skupnih rezultatov: izboljšanje pri enem pozivu ne sme prikriti poslabšanja pri drugem.
+2. Če se kakovost poslabša, medtem ko so navedena preverjanja še vedno uspešna, obdržite izhodiščno različico, razen če rezultat izpolnjuje vaše vnaprej dogovorjene zahteve in pooblaščeni pregledovalec izrecno sprejme kompromis. Razlog in vlogo pregledovalca zabeležite; pri tej vaji uporabite izmišljene podatke. V nasprotnem primeru kandidatne različice ne izdajte.
+3. Stroške in zakasnitev primerjajte z omejitvami, ki ste jih določili pred primerjavo. Uspešno opravljena druga preverjanja še ne pomenijo, da je različica s previsokimi stroški ali nesprejemljivo počasnim delovanjem pripravljena.
+
+Celoten referenčni nabor zaženite vsaj dvakrat za **vsako** različico, pri čemer ohranite iste pozive, izvorne dokumente, pravila ocenjevanja in način merjenja časa. V poskusu s krajšim kontekstom spremenite samo nastavitev pridobivanja podatkov. Pri obeh zagonih zabeležite vsak odgovor, pridobljeni kontekst, oceno, porabo žetonov, stroške in čas; ne poročajte samo o boljšem zagonu. Raziščite nedosledne rezultate, namesto da neuspeh prikrijete s povprečenjem.
+
+Dva zagona s tremi pozivi sta učna vaja, ne pa dokaz, da je aplikacija varna ali pripravljena za produkcijo. Resnične aplikacije potrebujejo širše in reprezentativne preizkuse, pregled odgovorne umetne inteligence in spremljanje po izdaji. Pri zgoraj opisanem izmišljenem kandidatu je poslabšanje utemeljenosti že razlog, da obdržite izhodiščno različico, tudi če bi bil poznejši zagon po naključju uspešen.
+
+### Izziv
+
+Izberite eno funkcijo svoje aplikacije in sestavite majhen referenčni nabor s pričakovanim vedenjem. Ocenite ga z vseh petih vidikov, spremenite en poziv, model ali nastavitev pridobivanja podatkov, nato pa znova ocenite isti nabor. Zabeležite, kaj se je spremenilo, zakaj menite, da se je spremenilo, in kaj bi raziskali naslednje.
+
+## Odlično! Nadaljujte učenje!
+
+Odlično, zdaj pa izvedite več o tem, kako strukturiramo aplikacijo za uporabo teh konceptov v [aplikaciji Contoso Chat](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), in preverite, kako Cloud Advocacy te koncepte vključuje v predstavitve. Za več vsebine si oglejte [predavanje Ignite!
 ](https://www.youtube.com/watch?v=DdOylyrTOWg)
 
-Zdaj si oglejte Lekcijo 15, da spoznate, kako [Retrieval Augmented Generation in vektorske baze podatkov](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) vplivata na generativno AI in omogočata bolj privlačne aplikacije!
+Zdaj si oglejte lekcijo 15, da boste razumeli, kako [generiranje z razširjenim priklicem in vektorske zbirke podatkov](../15-rag-and-vector-databases/README.md?WT.mc_id=academic-105485-koreyst) vplivata na generativno umetno inteligenco in omogočata ustvarjanje privlačnejših aplikacij!!
 
 ---
 

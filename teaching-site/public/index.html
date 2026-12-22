@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>课程门户</title>
+    <meta name="description" content="中文课程门户。第一门课是生成式 AI 入门，页面上可以直接向课程助教提问。" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" data-link>课程门户</a>
+      <nav>
+        <a href="/" data-link>全部课程</a>
+        <a href="/courses/genai" data-link>生成式 AI 入门</a>
+      </nav>
+    </header>
+    <main id="app" class="page"></main>
+    <footer class="site-footer">
+      <p>课程内容改编自 Microsoft《Generative AI for Beginners》，遵循 MIT 许可，并保留原版权声明。</p>
+      <p>中文课文来自机器翻译，重要表述以英文原文为准。本站现场 AI 调用统一使用 DeepSeek Flash。</p>
+    </footer>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

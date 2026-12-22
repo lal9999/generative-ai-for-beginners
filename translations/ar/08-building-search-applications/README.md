@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 بعد ذلك، سنتعلم كيفية بناء تطبيق بحث باستخدام التضمينات. سيسمح تطبيق البحث للطلاب بالبحث عن فيديو بكتابة سؤال. سيرجع تطبيق البحث قائمة بالفيديوهات ذات الصلة بالسؤال. كما سيرجع تطبيق البحث رابطًا للمكان في الفيديو حيث يقع جواب السؤال.
 
-تم بناء هذا الحل واختباره على Windows 11 وmacOS وUbuntu 22.04 باستخدام Python 3.10 أو أحدث. يمكنك تنزيل Python من [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+استخدم Python 3.12 أو إصدارًا أحدث لهذا الحل؛ ويوصى باستخدام Python 3.14.11 في بيئة جديدة. اتبع [دليل الإعداد المحلي](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) على Windows أو macOS أو Linux، وثبّت متطلبات هذا الدرس في بيئة منفصلة.
 
 ## المهمة - بناء تطبيق بحث لتمكين الطلاب
 
@@ -141,9 +141,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

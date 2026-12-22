@@ -1,246 +1,438 @@
-[![Açık Kaynak Modeller](../../../translated_images/tr/17-lesson-banner.a5b918fb0920e4e6.webp)](https://youtu.be/yAXVW-lUINc?si=bOtW9nL6jc3XJgOM)
+[![AI agentleri dersi videosu (Aralık 2026 güncellemesinden önce kaydedildi)](../../../translated_images/tr/17-lesson-banner.a5b918fb0920e4e6.webp?WT.mc_id=academic-105485-koreyst)](https://youtu.be/yAXVW-lUINc)
+
+# Yapay zekâ ajanları oluşturma
 
 ## Giriş
 
-Yapay Zeka Ajanları, Üretken Yapay Zeka alanındaki heyecan verici bir gelişmeyi temsil eder ve Büyük Dil Modellerinin (LLM'ler) asistanlardan eylem alabilen ajanlara dönüşmesini sağlar. Yapay Zeka Ajan çerçeveleri, geliştiricilerin LLM'lere araçlara ve durum yönetimine erişim sağlayan uygulamalar oluşturmalarına olanak tanır. Bu çerçeveler ayrıca görünürlüğü artırır; böylece kullanıcılar ve geliştiriciler LLM'lerin planladığı eylemleri izleyebilir, bu da deneyim yönetimini geliştirir.
+Yapay zekâ ajanları, bir dil modelini araçlar ve konuşma durumuyla birleştirir. Bir ajan yalnızca
+ne yapılacağını önermek yerine, kullanılabilir bir aracı seçebilir, sonucunu inceleyebilir ve
+sonra ne yapacağına karar verebilir. Geliştirici olarak hangi eylemleri gerçekleştirebileceğine siz karar verirsiniz.
 
-Ders aşağıdaki alanları kapsayacaktır:
+Bu ders, Microsoft platformundaki birbirini tamamlayan üç yapı taşını ele alıyor:
 
-- Yapay Zeka Ajanının ne olduğunu anlama - Yapay Zeka Ajanı tam olarak nedir?
-- Beş farklı Yapay Zeka Ajan Çerçevesini keşfetme - Onları benzersiz kılan nedir?
-- Bu Yapay Zeka Ajanlarını farklı kullanım durumlarına uygulama - Yapay Zeka Ajanları ne zaman kullanılmalıdır?
+- **Microsoft Agent Framework**: Python veya .NET'te ajanlar yazıp düzenleyin.
+- **Foundry Agent Service**: ajan tanımları, konuşmalar ve araçlar için yönetilen bir hizmet kullanın.
+- **Microsoft Foundry Models**: ajanlarınızın çağırdığı modelleri keşfedin ve dağıtın.
+
+Özgün video, önceki çerçeveleri tanıtıyor. Güncel uygulama için aşağıdaki örnekleri izleyin.
+Ürün ve paket bilgileri şu tarihte kontrol edildi: **4 Aralık 2026**.
 
 ## Öğrenme hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Yapay Zeka Ajanlarının ne olduğunu ve nasıl kullanılabileceğini açıklayabilmek.
-- Popüler Yapay Zeka Ajan Çerçeveleri arasındaki farkları ve nasıl farklı olduklarını anlamak.
-- Uygulama geliştirmek için Yapay Zeka Ajanlarının nasıl çalıştığını kavramak.
+- Bir ajanın **LLM + durum + araçlar** tanımını açıklamak.
+- Türlenmiş işlev aracı ve Microsoft Entra ID kimlik doğrulamasıyla bir Agent Framework ajanı oluşturmak.
+- Konuşma durumunu korumak ve birkaç ajanı koordine etmek.
+- Kendi ajan uygulamanızı çalıştırmak ile Foundry Agent Service kullanmak arasında seçim yapmak.
+- Ajan davranışını değerlendirmek ve araçları izinler ile insan onayıyla korumak.
 
-## Yapay Zeka Ajanları Nedir?
+## Yapay zekâ ajanları nedir?
 
-Yapay Zeka Ajanları, Üretken Yapay Zeka dünyasında çok heyecan verici bir alandır. Bu heyecan bazen terimlerin ve uygulamalarının karışıklığına yol açabilir. Konuları olabildiğince basit tutmak ve Yapay Zeka Ajanlarına atıfta bulunan çoğu aracı kapsamak için şu tanımı kullanacağız:
+**Yapay zekâ ajanları, büyük dil modellerinin (LLM'lerin) erişim vererek görevleri yerine getirmesini sağlar
+durum ve araçlara.**
 
-Yapay Zeka Ajanları, Büyük Dil Modellerinin (LLM'ler) **duruma** ve **araçlara** erişim vererek görevler gerçekleştirmelerine olanak tanır.
+![Bir ajan, kullanıcının isteği doğrultusunda eyleme geçmek için bir dil modelini, konuşma durumunu ve araçları birleştirir.](../../../translated_images/tr/what-agent.21f2893bdfd01e6a.webp?WT.mc_id=academic-105485-koreyst)
 
-![Ajan Modeli](../../../translated_images/tr/what-agent.21f2893bdfd01e6a.webp)
+**Büyük dil modeli** - Model, isteği yorumlar ve sonraki eylemi önerir.
+Foundry kataloğundaki örnekler arasında `gpt-5-mini` (sürüm `2025-08-07`),
+`gpt-5.4-mini` (sürüm `2026-03-17`) ve `Llama-3.3-70B-Instruct`bulunur. Bunlar, kontrol edilen
+genel kullanıma açık (GA) durumundadır
+[model yaşam döngüsü tablosunda](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule?WT.mc_id=academic-105485-koreyst).
+GA olması, her bölgede kullanılabileceği veya her araçla uyumlu olduğu anlamına gelmez. Bu derste
+kursun varsayılan modeli `gpt-5-mini`kullanılır ve seçtiğiniz bir adla dağıtılır.
 
-Bu terimleri tanımlayalım:
+**Durum** - Konuşma geçmişi, araç sonuçları ve uygulama verileri sonraki tur için bağlam sağlar.
+Durum, model eğitimiyle aynı şey değildir ve
+bir işlem yeniden başlatıldığında otomatik olarak korunmaz.
 
-**Büyük Dil Modelleri** - Bu derste değindiğimiz GPT-5, GPT-4o ve Llama 3.3 gibi modellerdir.
+**Araçlar** - İşlevler, arama hizmetleri, API'ler veya diğer ajanlar belirli görevleri yerine getirir.
+Model bir araç çağrısı ister; uygulamanız veya hizmet çağrıyı yürütür.
+Bir modele araç vermek, uygulamanızın erişim denetimlerini atlama izni vermez.
 
-**Durum** - Bu, LLM'nin çalıştığı bağlama atıfta bulunur. LLM, önceki eylemlerinin bağlamını ve mevcut durumu kullanarak sonraki eylemlerine rehberlik eder. Yapay Zeka Ajan Çerçeveleri, geliştiricilerin bu bağlamı daha kolay yönetmelerini sağlar.
+## Ajanları ne zaman kullanmalı?
 
-**Araçlar** - Kullanıcının istediği ve LLM'nin planladığı görevleri tamamlamak için araçlara erişim gereklidir. Araçlara örnek olarak veri tabanı, API, harici bir uygulama veya başka bir LLM verilebilir!
+Bir görevin sonraki adımı, görev sırasında keşfedilen bilgilere bağlı olduğunda ajanlar yararlıdır.
+Bir eğitim asistanı ders yönergelerini getirebilir, ders ön koşullarını kontrol edebilir ve
+öğrenciye açıklayıcı bir soru sorabilir. Bir destek ajanı sorunu teşhis edip bir kişinin
+onaylaması için destek kaydı taslağı hazırlayabilir.
 
-Bu tanımlar, uygulamalarına baktığımızda ileriye yönelik sağlam bir temel oluşturmanıza yardımcı olacaktır. Şimdi birkaç farklı Yapay Zeka Ajan çerçevesini keşfedelim:
+Sabit bir hesaplama veya öngörülebilir bir sıra için sıradan kod kullanın. Yalnızca belgelere dayalı
+bir yanıt gerekiyorsa bilgi getirme ve tek bir model çağrısı kullanın. Birden çok ajan
+gecikme, maliyet ve hata olasılıklarını artırır: tek ajanla başlayın, yalnızca açık bir gerekçe varsa çoğaltın.
 
-## LangChain Ajanları
+| İhtiyacınız | Uygun bir başlangıç noktası | İşlettiğiniz bileşenler |
+| --- | --- | --- |
+| Özel Python/.NET mantığı, açık iş akışları ve yerel araçlar | Microsoft Agent Framework | Uygulamanız, barındırma, durum depolama ve telemetri |
+| Yönetilen ajan tanımları, hizmet tarafındaki araçlar ve konuşmalar | Foundry Agent Service | Ajan yapılandırması, erişim, değerlendirmeler ve bağlı kaynaklar; Foundry ajan hizmetini işletir |
+| Mevcut grafik tabanlı bir uygulama veya başka bir ekosistem | LangGraph gibi diğer çerçeveler | Uygulamanız ve çerçeve tümleştirmeleri; Foundry yine de model sağlayabilir |
 
-[LangChain Ajanları](https://python.langchain.com/docs/how_to/#agents?WT.mc_id=academic-105485-koreyst) yukarıda verdiğimiz tanımların bir uygulamasıdır.
+Bunlar birbirini dışlamaz. Agent Framework, Foundry Agent Service'i çağırabilir;
+Agent Framework kodu da Foundry'de barındırılan bir ajan olarak paketlenebilir.
 
-**Durumu** yönetmek için `AgentExecutor` adlı yerleşik bir fonksiyon kullanır. Bu fonksiyon tanımlanmış `ajanın` ve ona erişilebilir `araçların` kabulünü sağlar.
+## Microsoft Foundry Models
 
-`AgentExecutor` ayrıca sohbet geçmişini saklayarak sohbet bağlamını sağlar.
+[Microsoft Foundry Models](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+Microsoft, OpenAI ve diğer sağlayıcılardan modeller içeren bir katalog sunar. Bir
+modelin lisansı, yaşam döngüsü, desteklenen API'leri, araç çağırma desteği, bölgeleri ve fiyatlandırması için kartını inceleyin.
+Model adını değiştirmenin ajan davranışını koruyacağını varsaymayın.
 
-![Langchain Ajanları](../../../translated_images/tr/langchain-agents.edcc55b5d5c43716.webp)
+### Model dağıtma ve kimlik doğrulama
 
-LangChain, LLM'nin erişebileceği araçları uygulamanıza ithal edebileceğiniz bir [araç kataloğu](https://integrations.langchain.com/tools?WT.mc_id=academic-105485-koreyst) sunar. Bu araçlar topluluk ve LangChain ekibi tarafından yapılmıştır.
+1. İzleyin: [kurs sağlayıcısı kurulumu](../00-course-setup/03-providers.md?WT.mc_id=academic-105485-koreyst)
+   ve [Foundry kaynağı hızlı başlangıç kılavuzu](https://learn.microsoft.com/azure/foundry/tutorials/quickstart-create-foundry-resources?WT.mc_id=academic-105485-koreyst)
+   Azure aboneliğinizde bir Foundry kaynağı ve projesi oluşturmak için.
+2. Şuradaki [Foundry kataloğunda](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst),
+   öğesini seçin `gpt-5-mini` ve mevcut bir **Global Standard** dağıtımını kullanarak dağıtın.
+   Şunu kaydedin: **dağıtım adı**, yalnızca katalog model kimliğini değil.
+3. Şunu kopyalayın: **proje uç noktası** projenizin karşılama/genel bakış sayfasından. Şuna benzer:
+   `https://<resource>.services.ai.azure.com/api/projects/<project>`.
+4. Yöneticinizden şu rolü isteyin: **Foundry User** rolünü (önceden **Azure AI User**) uygun Foundry kapsamı için
+   modelleri ve ajanları çağırmak üzere. Kaynak veya dağıtım oluşturmak için ek
+   izinler gerekir; bkz. [hızlı başlangıç ön koşulları](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst).
+5. Şunu yükleyin: [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?WT.mc_id=academic-105485-koreyst),
+   çalıştırın `az login`ve amaçlanan aboneliği şununla seçin: `az account set --subscription <subscription-id>`.
+   Örnekler, yerel olarak `AzureCliCredential` kullanır. Azure'da geliştiricinin CLI oturumu yerine bilinçli olarak
+   yapılandırılmış yönetilen kimlik kullanın.
 
-Bu araçları tanımlayabilir ve `AgentExecutor`'a geçirebilirsiniz.
+> [!IMPORTANT]
+> Foundry, modelleri keşfetmeyi kolaylaştırır; ancak **çıkarımın ücretsiz olacağı garantisini vermez**.
+> Örnekleri çalıştırmadan önce deneme uygunluğunu, abonelik faturalandırmasını, model ve araç ücretlerini ve kotaları kontrol edin.
+> Bütçe belirleyin ve artık ihtiyaç duymadığınız kaynakları kaldırın.
 
-Görünürlük, Yapay Zeka Ajanları konuşulduğunda önemli bir diğer konudur. Uygulama geliştiricilerinin LLM'nin hangi aracı neden kullandığını anlamaları önemlidir. Bunun için LangChain ekibi LangSmith'i geliştirmiştir.
+### Dağıtım seçeneklerini anlama
 
-## AutoGen
+**Sunucusuz API** çıkarım altyapısının Microsoft tarafından işletildiği anlamına gelir. Bu
+seçenekte **Standard** dağıtımlarda belirteç başına ücret alınırken, **Provisioned** dağıtımlarda
+aktarımı işleme konumunu Global, Data Zone ve coğrafyaya dayalı seçenekler belirler.
+Bu alıştırma için genellikle Provisioned kapasite gerekmez.
+Yönetilen işlem, özel işlem gücü gerektiren modeller için ayrı bir seçenektir.
+Bkz. [dağıtım türü karşılaştırması](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/deployment-types?WT.mc_id=academic-105485-koreyst).
 
-Bir sonraki tartışacağımız Yapay Zeka Ajan çerçevesi [AutoGen](https://microsoft.github.io/autogen/?WT.mc_id=academic-105485-koreyst). AutoGen'in ana odağı sohbetlerdir. Ajanlar hem **konuşabilir** hem de **özelleştirilebilir**.
+**Model router'ın**, sürümü `2025-11-18`GA'dır ve desteklenen temel
+modeller arasından seçim yapar. Araç uyumluluğunu kontrol etmenin veya sonuçları değerlendirmenin yerini tutmaz.
+Karşılaştırmaları daha kolay yorumlamak için bu derste belirli bir dağıtım kullanın.
 
-**Konuşabilir -** LLM'ler, bir görevi tamamlamak için başka bir LLM ile sohbet başlatabilir ve sürdürebilir. Bu, `AssistantAgents` yaratılarak ve onlara belirli bir sistem mesajı verilerek yapılır.
+> [!NOTE]
+> **Daha önce GitHub Models mı kullanıyordunuz? Geçiş yapma yöntemi burada.** Hizmet,
+> **30 Temmuz 2026'da**, çıkarım API'si de dahil olmak üzere kullanımdan kaldırıldı. Bir Foundry projesi oluşturun, bir
+> model dağıtın, uç noktayı değiştirin ve eski model erişim belirtecini Entra ID
+> kimlik doğrulamasıyla değiştirin. Eski model erişim gizli anahtarını ortamınızdan kaldırın.
+> Bkz. [resmî geçiş kılavuzu](https://learn.microsoft.com/azure/foundry/foundry-models/how-to/quickstart-github-models?WT.mc_id=academic-105485-koreyst).
 
-```python
+Aşağıdaki, geçiş karşılaştırmasıdır; **çalıştırılabilir eski bir örnek değildir**:
 
-autogen.AssistantAgent( name="Coder", llm_config=llm_config, ) pm = autogen.AssistantAgent( name="Product_manager", system_message="Creative in software product ideas.", llm_config=llm_config, )
-
+```diff
+- client = OpenAI(base_url=legacy_endpoint, api_key=legacy_model_access_token)
++ credential = AzureCliCredential()
++ project = AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential)
++ client = project.get_openai_client()
 ```
 
-**Özelleştirilebilir** - Ajanlar yalnızca LLM olarak değil, kullanıcı ya da araç olarak da tanımlanabilir. Geliştirici olarak, bir görevin tamamlanması için kullanıcıdan geri bildirim alması sorumlu `UserProxyAgent` tanımlayabilirsiniz. Bu geri bildirim, görevin yürütülmesini sürdürebilir veya durdurabilir.
+Eksiksiz [model erişimi örneği](../../../17-ai-agents/python/models.py?WT.mc_id=academic-105485-koreyst) şunları yükler: `.env`kimlik doğrulaması yapar,
+dağıtılan modeli çağırır ve istemcilerini kapatır. Proje uç noktaları ile kaynak
+uç noktaları farklıdır: tahmin yürüterek bir proje yolunu kaynak uç noktasına eklemeyin.
 
-```python
-user_proxy = UserProxyAgent(name="user_proxy")
-```
-
-### Durum ve Araçlar
-
-Durumu değiştirmek ve yönetmek için bir asistan ajan, görevi tamamlamak üzere Python kodu üretir.
-
-Süreç şu şekilde örneklenebilir:
-
-![AutoGen](../../../translated_images/tr/autogen.dee9a25a45fde584.webp)
-
-#### Sistem Mesajı ile Tanımlı LLM
-
-```python
-system_message="For weather related tasks, only use the functions you have been provided with. Reply TERMINATE when the task is done."
-```
-
-Bu sistem mesajı, bu özel LLM'nin görevine uygun olan fonksiyonları yönlendirir. AutoGen ile farklı sistem mesajlarına sahip birden fazla AssistantAgent tanımlayabileceğinizi unutmayın.
-
-#### Sohbet Kullanıcı Tarafından Başlatıldı
-
-```python
-user_proxy.initiate_chat( chatbot, message="I am planning a trip to NYC next week, can you help me pick out what to wear? ", )
-
-```
-
-Bu kullanıcı_proxy (İnsan) mesajı, Ajanın hangi fonksiyonları yürütmesi gerektiğini keşfetme sürecini başlatacaktır.
-
-#### Fonksiyon Yürütülür
-
-```bash
-chatbot (to user_proxy):
-
-***** Suggested tool Call: get_weather ***** Arguments: {"location":"New York City, NY","time_periond:"7","temperature_unit":"Celsius"} ******************************************************** --------------------------------------------------------------------------------
-
->>>>>>>> EXECUTING FUNCTION get_weather... user_proxy (to chatbot): ***** Response from calling function "get_weather" ***** 112.22727272727272 EUR ****************************************************************
-
-```
-
-Başlangıç sohbeti işlendikten sonra Ajan çağrılması önerilen aracı gönderir. Burada `get_weather` adlı bir fonksiyon vardır. Konfigürasyonunuza bağlı olarak, bu fonksiyon otomatik olarak çalıştırılabilir ve okunabilir ya da kullanıcı girdisine bağlı olarak çalıştırılabilir.
-
-Başlamak için nasıl bir yol izleneceğini daha fazla keşfetmek amacıyla bazı [AutoGen kod örneklerine](https://microsoft.github.io/autogen/docs/Examples/?WT.mc_id=academic-105485-koreyst) bakabilirsiniz.
+**API anahtarı alternatifi:** bir kaynağın `/openai/v1/`
+uç noktasını kullanan mevcut kurs örnekleri, OpenAI istemcisine `AZURE_INFERENCE_CREDENTIAL` bir anahtar iletebilir.
+Burada varsayılan yöntem bu değildir. Anahtarı Entra kimlik bilgisi olarak iletmeyin veya
+kaynak anahtarının proje ajanı yönetimi API'lerine erişim sağladığını varsaymayın.
 
 ## Microsoft Agent Framework
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst), Microsoft'un hem **Python** hem de **.NET** için Yapay Zeka Ajanları ve çok ajanlı sistemler oluşturmak için açık kaynak SDK'sıdır. Bu, Microsoft'un önceki iki projesinin — **Semantic Kernel**'in kurumsal özellikleri ve **AutoGen**'in çok-ajan orkestrasyonu — güçlü yönlerini tek, desteklenen bir çerçevede birleştirir. Bugün yeni bir ajan projesine başlıyorsanız, AutoGen'in önerilen halefidir.
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/overview/?WT.mc_id=academic-105485-koreyst)
+Python ve .NET'te ajanlar ve çok ajanlı iş akışları için Microsoft'un açık kaynaklı
+çerçevesidir. Bu ders için önerilen, Microsoft'un kod öncelikli başlangıç noktasıdır.
+Çerçeve uygulamanızda çalışır; onu seçmek, kodunuzu otomatik olarak barındırmaz veya
+durumunuzu kalıcı olarak saklamaz.
 
-Bu çerçeve, tek bir **sohbet ajanından** karmaşık **çok-ajan iş akışlarına** kadar ölçeklenir ve Microsoft Foundry, Azure OpenAI ve OpenAI ile doğrudan entegre olur. Ayrıca, ajanlarınızın tam olarak ne yaptığını izleyebilmeniz için OpenTelemetry aracılığıyla yerleşik gözlemlenebilirlik sunar.
+### Bu dersi kurma
 
-### Durum ve Araçlar
+Yeni bir ortam için **Python 3.14.11** kullanın; **Python 3.12** kursun asgari sürümüdür.
+Bu dersin sabitlenmiş Agent Framework paketlerini ayrı bir sanal
+ortamda tutun; kök kurs bağımlılıklarıyla karıştırmayın.
 
-**Durum** - Çerçeve, sizin için sohbet bağlamını **thread'ler** aracılığıyla yönetir. Bir ajan mesaj geçmişini (kullanıcı istekleri, araç çağrıları ve sonuçları) takip eder, böylece her tur öncekinin üzerine kurulur. Thread'ler ayrıca korunabilir, böylece bir sohbet duraklatılıp sonra devam ettirilebilir.
-
-**Araçlar** - Bir ajana araçları, düz Python fonksiyonları olarak verirsiniz. Tip açıklamalı parametreler otomatik olarak bir şemaya dönüştürülür, böylece model onları nasıl ve ne zaman çağıracağını bilir (fonksiyon çağrımı). Çerçeve ayrıca Model Context Protocol (MCP) sunucularını ve kod yorumlayıcı gibi barındırılan araçları destekler.
-
-İşte özel bir araçla tek bir ajan örneği:
-
-```python
-import asyncio
-from typing import Annotated
-
-from pydantic import Field
-from agent_framework import Agent
-from agent_framework.openai import OpenAIChatClient
-
-
-def get_weather(
-    location: Annotated[str, Field(description="The location to get the weather for.")],
-) -> str:
-    """Get the weather for a given location."""
-    return f"The weather in {location} is sunny with a high of 22°C."
-
-
-async def main():
-    agent = Agent(
-        client=OpenAIChatClient(),
-        instructions="You are a helpful assistant that can answer weather questions.",
-        tools=[get_weather],
-    )
-
-    response = await agent.run("What's the weather in Amsterdam?")
-    print(response)
-
-
-asyncio.run(main())
-```
-
-Microsoft Foundry'de Azure OpenAI'ye bağlanmak için, uç noktanızı ve kimlik bilgilerinizi istemciye verin:
-
-```python
-from azure.identity.aio import AzureCliCredential
-from agent_framework.openai import OpenAIChatClient
-
-client = OpenAIChatClient(
-    model="my-gpt-5-mini-deployment",
-    azure_endpoint="https://my-resource.openai.azure.com",
-    credential=AzureCliCredential(),
-)
-```
-
-### Çok-ajan iş akışları
-
-Çerçevenin gerçekten öne çıktığı alan, birden fazla ajanı birlikte orkestre etmesidir. Örneğin, ajanları sırayla çalıştırabilir (her biri bağlamını diğerine aktarır) veya birkaç ajanı paralel olarak çalıştırıp sonuçlarını birleştebilirsiniz:
-
-```python
-from agent_framework.orchestrations import SequentialBuilder, ConcurrentBuilder
-
-# Ajanları sırayla çalıştırın, konuşma bağlamını zincir boyunca geçirin
-sequential = SequentialBuilder(participants=[researcher, writer, editor]).build()
-
-# Ajanlara paralel olarak yayılın, ardından yanıtlarını toplayın
-concurrent = ConcurrentBuilder(participants=[analyst_a, analyst_b, analyst_c]).build()
-```
-
-Çerçeveyi kurmak ve başlamak için:
+Şuradan `17-ai-agents`bir sanal ortam oluşturup etkinleştirin;
+[yerel kurulum yönergelerini](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst)izleyin ve ardından şunu çalıştırın:
 
 ```bash
-pip install agent-framework-core
-# İsteğe bağlı entegrasyonlar
-pip install agent-framework-openai       # OpenAI ve Azure OpenAI
-pip install agent-framework-foundry      # Microsoft Foundry
+python -m pip install -r python/requirements.txt
 ```
 
-Daha fazla keşfetmek için [Microsoft Agent Framework deposunu](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst) ve [resmi dokümantasyonu](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst) inceleyebilirsiniz.
+Şunu kopyalayın: [`.env.example`](../../../17-ai-agents/.env.example?WT.mc_id=academic-105485-koreyst) şuraya `.env` **bu dersin dizinindeki**, ardından
+`FOUNDRY_PROJECT_ENDPOINT` ve `FOUNDRY_MODEL` değerlerini proje uç noktanız ve dağıtım
+adınızla ayarlayın. Model API anahtarı gerekmez. Python betikleri bu dosyayı,
+mevcut ortam değişkenlerinin üzerine yazmadan yükler.
 
-## Taskweaver
+Örnekler şu sürümleri sabitler: `agent-framework-core==1.26.0`,
+`agent-framework-foundry==1.16.2`, `agent-framework-orchestrations==1.4.2`,
+`azure-ai-projects==2.11.0`, `azure-identity==1.27.1`, `openai==3.60.0` ve
+`python-dotenv==1.2.4`. Yükseltmeden önce
+[PyPI paketini](https://pypi.org/project/agent-framework-foundry/1.16.2/)
+ve [yukarı akış deposunu](https://github.com/microsoft/agent-framework?WT.mc_id=academic-105485-koreyst)
+kontrol edin: paket sürümleri tüm bileşenlerde aynı değildir.
 
-Bir sonraki keşfedeceğimiz ajan çerçevesi [Taskweaver](https://microsoft.github.io/TaskWeaver/?WT.mc_id=academic-105485-koreyst). Bu, katı string yerine Python'da Veri Çerçeveleri (DataFrame) ile çalışabildiği için "kod-öncelikli" bir ajan olarak bilinir. Bu, veri analizi ve üretimi görevleri için son derece faydalıdır. Örneğin grafik/chart oluşturma veya rastgele sayı üretme gibi.
+### Türlenmiş işlev aracıyla tek bir ajan
 
-### Durum ve Araçlar
+Eksiksiz [Python örneğini](../../../17-ai-agents/python/agent.py?WT.mc_id=academic-105485-koreyst):
 
-Konuşma durumunu yönetmek için TaskWeaver, `Planner` kavramını kullanır. `Planner` kullanıcı isteklerini alan ve yerine getirilmesi gereken görevlerin haritasını çıkaran bir LLM'dir.
-
-Görevleri tamamlamak için `Planner`, `Plugins` adı verilen araç koleksiyonuna maruz bırakılır. Bu, Python sınıfları veya genel bir kod yorumlayıcı olabilir. Bu eklentiler, LLM'nin doğru eklentiyi daha iyi arayabilmesi için gömme (embedding) olarak saklanır.
-
-![Taskweaver](../../../translated_images/tr/taskweaver.da8559999267715a.webp)
-
-İşte anormallik tespiti için bir eklenti örneği:
-
-```python
-class AnomalyDetectionPlugin(Plugin): def __call__(self, df: pd.DataFrame, time_col_name: str, value_col_name: str):
+```bash
+python python/agent.py
 ```
 
-Kod yürütülmeden önce doğrulanır. Taskweaver'da bağlamı yönetmek için başka bir özellik `experience`dır. Experience, bir konuşma bağlamının uzun vadede bir YAML dosyasına kaydedilmesine olanak tanır. Bu, LLM'nin önceki konuşmalardan öğrenerek belirli görevlerde zamanla gelişmesini sağlayacak şekilde yapılandırılabilir.
+çalıştırın. Bu `get_course_policy(topic: str) -> str` işlev, açıkça etiketlenmiş küçük bir
+kurgusal eğitim ilkesi döndürür. Şu `@tool` dekoratör, parametre tür bildirimi ve belge dizgesi
+aracı modele açıklar. `FoundryChatClient` projenize
+`AzureCliCredential`; `Agent` bağlanır ve araç çağrısı döngüsünü yönetir.
 
-## JARVIS
+Bu, sabit içerikli salt okunur bir araçtır; gerçek bir okul politikası hizmeti değildir.
+Gerçek bir uygulamada araç bağımsız şekilde, araç bağımsız olarak model talimatlarından ayrı biçimde
+araç bağımsız olarak araç bağımsız şekilde, aracın bağımsız olarak imzalı kullanıcının izinlerini denetleyin.
 
-Keşfedeceğimiz son ajan çerçevesi [JARVIS](https://github.com/microsoft/JARVIS?tab=readme-ov-file&WT.mc_id=academic-105485-koreyst). JARVIS'i benzersiz yapan, sohbetin `durumunu` yönetmek için bir LLM kullanması ve `araçların` diğer Yapay Zeka modelleri olmasıdır. Her bir Yapay Zeka modeli, nesne tespiti, transkripsiyon veya resim alt yazısı oluşturma gibi belirli görevler için uzmanlaşmış modellerdir.
+Eşdeğer .NET örneği için **.NET 8 SDK veya daha yenisini**, yükleyin, ardından
+`17-ai-agents`şunu çalıştırın:
 
-![JARVIS](../../../translated_images/tr/jarvis.762ddbadbd1a3a33.webp)
-
-Genel amaçlı model olan LLM, kullanıcıdan isteği alır ve görevi belirler, tamamlamak için gereken argümanları/verileri tanımlar.
-
-```python
-[{"task": "object-detection", "id": 0, "dep": [-1], "args": {"image": "e1.jpg" }}]
+```bash
+dotnet restore dotnet/Agents.csproj
+dotnet run --project dotnet/Agents.csproj
 ```
 
-LLM, isteği, uzmanlaşmış Yapay Zeka modelinin yorumlayabileceği şekilde (örneğin JSON) formatlar. Yapay Zeka modeli tahminini döndürdüğünde, LLM yanıtı alır.
+[Program.cs](../../../17-ai-agents/dotnet/Program.cs?WT.mc_id=academic-105485-koreyst) şunları kullanır: `AIProjectClient.AsAIAgent`,
+`AIFunctionFactory.Create` ve `DefaultAzureCredential`ve aynı ders `.env`.
+Öğe [proje dosyası](../../../17-ai-agents/dotnet/Agents.csproj?WT.mc_id=academic-105485-koreyst) şu sürümü sabitler: `Microsoft.Agents.AI.Foundry` 1.5.0,
+`Azure.AI.Projects` 3.0.0, `Azure.Identity` 1.21.0 ve `dotenv.net` 4.2.0.
+Öğe [NuGet paketi](https://www.nuget.org/packages/Microsoft.Agents.AI.Foundry/1.5.0)
+temel Agent Framework bağımlılıklarını ekler.
 
-Görevi tamamlamak için birden fazla modele ihtiyaç varsa, LLM bu modellerin yanıtlarını da yorumlayacak ve bunları birleştirerek kullanıcıya cevap oluşturacaktır.
+### İş parçacıkları, oturumlar ve kalıcılık
 
-Aşağıdaki örnek, kullanıcının bir resimdeki nesnelerin açıklamasını ve sayısını istediğinde nasıl çalışacağını gösterir:
+Eski eğitimlerde konuşma kapsayıcısına *iş parçacığı*. denir. Güncel Agent
+Framework API'sinde bu bir **AgentSession**. Oturumları turlar arasında yeniden kullanın; aksi takdirde
+takip sorusunda bağlam bulunmayabilir.
+
+Python örneği, şu öğeyle bir oturum oluşturur: `agent.create_session()`, iki tur çalıştırır,
+şununla serileştirir: `session.to_dict()` ve şununla geri yükler: `AgentSession.from_dict()`.
+Kaydedilmiş oturumdan devam etmek için örneği yeniden çalıştırın. Eşdeğer .NET örneği bir oturumu
+`CreateSessionAsync()`şununla oluşturur: `SerializeSessionAsync()` şununla serileştirir ve şununla geri yükler:
+`DeserializeSessionAsync()`.
+
+Örnekler durumu, dersin yoksayılan `.state` dizinine kaydeder. Bu bir
+öğretim kolaylığıdır, **çok kullanıcılı bir kalıcılık tasarımı değildir**. Üretim depolamasını koruyup şifreleyin, saklama sınırları belirleyin ve
+kullanıcının/görüşmeyi sürdürmeden önce kiracı sahipliğini kontrol edin. Yerel bir oturum, sunucu tarafındaki geçmişe başvurabilir;
+bu başvuruyu kaydetmek, hizmet verilerinin bağımsız bir yedeğini oluşturmaz.
+Bkz.
+oturum depolama yönergeleri [oturum depolama yönergeleri](https://learn.microsoft.com/agent-framework/concepts/agents/conversations/session?WT.mc_id=academic-105485-koreyst).
+
+### MCP ve barındırılan araçlar
+
+İsteğe bağlı [araçlar örneği](../../../17-ai-agents/python/hosted_tools.py?WT.mc_id=academic-105485-koreyst) iki farklı seçeneği gösterir:
+
+```bash
+python python/hosted_tools.py code
+python python/hosted_tools.py mcp
+```
+
+**Code interpreter** Python'u dizüstü bilgisayarınızda değil, hizmet tarafından yönetilen bir ortamda
+çalıştırır. İstatistikleri hesaplayabilir veya grafik oluşturabilir; araç ücretleri ayrıdır.
+Örnek şunu kullanır: `FoundryChatClient.get_code_interpreter_tool()`.
+
+**Model Context Protocol (MCP)** araçları standart bir arayüz üzerinden sunar.
+`FoundryChatClient.get_mcp_tool()` Foundry'ye uzak bir MCP sunucusunu çağırmasını söyler.
+Örnek yalnızca şuna izin verir: `microsoft_docs_search` genel Microsoft Learn sunucusunda
+ve salt okunur bu arama için otomatik yürütmeye açıkça izin verir. Bu, rastgele araçlara veya özel verilere
+erişim izni vermez. Uzak bir MCP sunucusunu yine de birinin işletmesi gerekir: barındırılan
+araç yürütme *Foundry'nin her* üçüncü taraf MCP sunucusunu
+barındırdığı anlamına gelmez.
+
+Yan etkileri olan araçlarda onay isteyin ve yürütmeden önce onay sürecinin tamamını
+uygulayın. Güvenilmeyen bir MCP sunucusu için hiçbir zaman kapsamlı otomatik onay kullanmayın.
+Bkz. [barındırılan MCP araçları](https://learn.microsoft.com/agent-framework/agents/tools/hosted-mcp-tools?WT.mc_id=academic-105485-koreyst).
+
+### Çok ajanlı iş akışları
+
+Güncel Python düzenleme oluşturucuları şunlardır: `SequentialBuilder`, `ConcurrentBuilder`,
+`HandoffBuilder` ve `GroupChatBuilder` içinde `agent_framework.orchestrations`.
+Sıralı işleme, bağlamı bir işlem hattı boyunca aktarır; eşzamanlı işleme işi paralel kollara dağıtır;
+devir, denetimi aktarır; grup sohbeti ise ortak bir tartışmayı koordine eder.
+Daha karmaşık örüntüler eklemeden önce [sıralı iş akışı öğreticisine](https://learn.microsoft.com/agent-framework/workflows/orchestrations/sequential?WT.mc_id=academic-105485-koreyst)
+bakın.
+
+Eksiksiz [iş toplantısı örneği](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) sıralı bir
+iş akışı kullanır: eğitim lideri, mühendislik lideri, ardından başkan. Her katılımcı
+önceki tartışmayı görür ve başkan, bir iş kararının onaylandığını iddia etmek yerine
+çözümlenmemiş soruları özetler.
+
+```bash
+python python/meeting.py "A revision tutor for adult learners"
+```
+
+### OpenTelemetry gözlemlenebilirliği
+
+Python aracısı ve iş akışı `configure_otel_providers()`. İzleri
+yerel olarak incelemek için `ENABLE_CONSOLE_EXPORTERS=true` derste `.env`. Bir collector için,
+şunu yapılandırın: `OTEL_EXPORTER_OTLP_ENDPOINT` ve uygun dışa aktarıcı kimlik doğrulamasını ayarlayın.
+Hassas içerik yakalamayı devre dışı bırakın: istemler, öğrenci verileri ve araç sonuçları
+kişisel bilgiler içerebilir.
+
+Application Insights'ı Foundry projesine bağlamak **yerel uygulamanızı** otomatik olarak izlemez. Uygulamanızın dışa aktarıcısını, uygulamanın izlerini gönderecek şekilde yapılandırın; ardından araç seçimlerini, hataları, gecikmeyi,
+maliyeti ve yanıt kalitesini incelemek için Foundry izleme
+izlerini/değerlendirmesini kullanın
+Python ve .NET gözlemlenebilirlik kılavuzunu izleyin: [Python ve .NET gözlemlenebilirlik kılavuzu](https://learn.microsoft.com/agent-framework/agents/observability?WT.mc_id=academic-105485-koreyst).
+
+## Foundry Agent Service
+
+[Foundry Agent Service](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+aracılar oluşturmak, dağıtmak ve işletmek için yönetilen platformdur. Bir **istem
+aracısı** sürümlenmiş bir tanımı (modeli, yönergeleri ve araçları) Foundry'de depolar.
+Bir **barındırılan aracı** kendi kodunuzu Foundry tarafından yönetilen altyapıda çalışacak şekilde paketler.
+Bir **geçici aracı**, Agent Framework örneğimizde olduğu gibi, tanımını
+uygulamanızda tutarken Foundry projesi Responses API'sini çağırır.
+
+Bir model, yönergeler ve yönetilen araçlar
+yeterliyse yönetilen bir istem aracısı seçin. Özel uygulama
+mantığına, yerel araçlara veya barındırma üzerinde denetime ihtiyacınız varsa kendi Agent Framework sürecinizi seçin. Bu yollar modelleri ve
+hizmet tarafındaki araçları paylaşabilir; bunlar birbirine rakip SDK'lar değildir.
+
+### Bir projede aracı oluşturma
+
+Foundry portalında projenizi ve projenin **Aracılar** sayfasını açın, bir istem
+aracısı oluşturun, dağıtımınızı seçin, yönergeler ekleyin ve bunu oyun alanında deneyin.
+Yalnızca ihtiyaç duyduğu araçları ve bağlantıları ekleyin. Portal etiketleri değişebilir;
+[istem aracısı hızlı başlangıç kılavuzu](https://learn.microsoft.com/azure/foundry/agents/quickstarts/prompt-agent?WT.mc_id=academic-105485-koreyst)
+güncel adımları içerir.
+
+SDK karşılığı için:
+
+```bash
+python python/managed_agent.py
+```
+
+Bu [eksiksiz örnek](../../../17-ai-agents/python/managed_agent.py?WT.mc_id=academic-105485-koreyst) şunları kullanır: `AIProjectClient`,
+`PromptAgentDefinition` ve `project.agents.create_version()`. Benzersiz bir adla eğitim aracısı oluşturur, Responses uç noktasını açıkça yeni sürüme yönlendirir, iki tur çalıştırır ve sonrasında konuşmasını, yanıtlarını ve geçici aracısını siler.
+Kod içinde
+Geçici aracı, benzersiz bir adla oluşturur ve Responses uç noktasını açıkça yeni sürüme yönlendirir; iki tur çalıştırır, ardından konuşmasını, yanıtlarını ve geçici aracısını siler.
+Yerel işlev aracınızı dağıtmaz:
+yerel kod bir çağırıcıda kalmalı veya ayrı olarak barındırılmalıdır.
+
+### İletiler ve yürütme yaşam döngüsü
+
+Yeni aracılar **için**, bir aracı sürümü oluşturun, bir **konuşma**, oluşturun ve
+şunu kullanarak girdi gönderin: **Responses**. Bir konuşma, iletileri ve araç çağrıları dâhil diğer öğeleri depolar;
+araç çağrılarının/sonuçlarını içerir; bir yanıt ise bir yürütmeyi ve çıktısını temsil eder. Sonraki bir adım için aynı
+konuşma kimliğini yeniden kullanın. Yerel bir araç veya onay gerektiren yanıt, çağıran istenen sonucu ya da onayı sağlayana kadar
+tamamlanmış sayılmaz.
+
+Şunlarla da karşılaşabilirsiniz: **iş parçacıkları, iletiler ve çalıştırmalar** Foundry *klasik sürümünde (bir iş parçacığı oluşturun, kullanıcı iletisi ekleyin, bir çalıştırma başlatın, gerekli eylemleri gerçekleştirin ve asistan iletilerini okumadan önce)*:
+tamamlanma durumunu
+inceleyin;/başarısızlık durumunu da. Bu
+SDK nesnelerini veya yaşam döngüsü çağrılarını güncel konuşmalar ve/Responses örnekleriyle karıştırmayın.
+Buradaki yeni geliştirmelerde şu kılavuz izlenir:
+[proje Responses API hızlı başlangıç kılavuzu](https://learn.microsoft.com/azure/foundry/agents/quickstarts/responses-api?WT.mc_id=academic-105485-koreyst).
+
+### Yerleşik araçlar ve bağlantılar
+
+Aşağıdakiler, açıkça önizleme olarak işaretlenenler dışında, güncel belgelerde GA durumundaki araç yollarıdır.
+Her birinin
+aracın model ve/bölge gereksinimlerini ve bağlantı izinlerini kontrol edin; hizmetin GA olması, ilişkili her özelliğin
+GA olduğu anlamına gelmez.
+
+| Araç | Amaç ve kullanılabilirlik sınırı |
+| --- | --- |
+| [Dosya arama](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/file-search?WT.mc_id=academic-105485-koreyst) | Yüklenen dosyalardan bilgi getirme/vektör depoları; yükleme izinlerini ve depolama maliyetlerini yönetin. |
+| [Kod yorumlayıcısı](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/code-interpreter?WT.mc_id=academic-105485-koreyst) | Yönetilen bir ortamda Python çalıştırır; ek ücret uygulanır. |
+| [Bing Search ile temellendirme](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools?WT.mc_id=academic-105485-koreyst) | Yanıtları herkese açık web bilgilerine dayandırır ve kaynak gösterimlerini korur. Bing Custom Search **(önizleme)** durumundadır ve burada kullanılmaz. |
+| [Azure AI Search / Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search?WT.mc_id=academic-105485-koreyst) | Bağlı bir arama dizininden bilgi getirir; arama kaynağı ve verilerinin izinleri sizin sorumluluğunuzdadır. |
+| [OpenAPI](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/openapi?WT.mc_id=academic-105485-koreyst) | Desteklenen bir OpenAPI belirtimindeki işlemleri kullanıma sunar; kimlik doğrulamayı yapılandırın ve işlemleri kısıtlayın. |
+| [MCP](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/model-context-protocol?WT.mc_id=academic-105485-koreyst) | Uzak araç sunucularına açık izin listeleri ve onay ilkeleriyle bağlanır. |
+| [Azure Functions](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/azure-functions?WT.mc_id=academic-105485-koreyst) | Barındırılan iş mantığınızı belgelenmiş kuyruk tabanlı araç veya MCP sunucusu aracılığıyla bağlayın; işlevi ayrı olarak dağıtın ve güvenliğini sağlayın. |
+
+[A2A araç türü `a2a`](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/agent-to-agent?WT.mc_id=academic-105485-koreyst)
+1.0 protokolünü destekler ve GA durumundadır. Eski `a2a_preview` tümleştirme ise
+**(önizleme)**. durumundadır. Başka bir aracıyı bağlamak, bir uç nokta üzerinden iş devri yapar;
+süreç içi sıralı iş akışıyla aynı yürütme anlambilimini sağlamaz.
+Bu dersin çok aracılı alıştırmasını Agent Framework'te tutun;
+klasik bağlı aracı örneklerini yeni SDK'ya kopyalamayın.
+
+### Kimlik, güvenlik ve değerlendirme
+
+İş yükleri için Entra ID, kapsamı belirlenmiş roller ve yönetilen kimlikler kullanın. Çağıranın bir aracıyı
+çalıştırma hakkı, aracının sonraki aşamalardaki verilere erişmesine otomatik olarak izin vermez.
+Araç bağlantısı kimliklerini ve veri erişimini bilinçli şekilde yapılandırın.
+
+Foundry, içerik güvenliği denetimleri, izleme ve/değerlendirme özellikleri sağlar.
+Yalnızca akıcı yanıtları değil; görev başarısını, temellendirmeyi, uygunsuz ifşayı, araç seçimini ve
+hatalardan kurtarmayı da değerlendirin. İçerik filtreleri, araç yetkilendirmesinin
+veya insan incelemesinin yerini tutmaz.
+
+Agent Framework bu hizmetle şu aracılığıyla tümleşir: `FoundryChatClient` ve
+yönetilen aracı tümleştirmeleri. Kendi iş akışınız için yönetilen bir uç noktaya ihtiyacınız varsa,
+şu kılavuzu izleyin: [Foundry barındırılan aracı kılavuzu](https://learn.microsoft.com/agent-framework/hosting/foundry-hosted-agent?WT.mc_id=academic-105485-koreyst);
+istem aracısı tanımı oluşturmanın Python veya .NET kodunu yüklediğini varsaymayın.
+
+## Karşılaşabileceğiniz diğer çerçeveler
+
+**[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)** şunları sağlar:
+durum bilgili grafikler, kalıcı yürütme ve döngüde insan denetimi. Bu dersin önceki eski LangChain yürütücü öğreticisi yerine öğrenebileceğiniz grafik tabanlı
+seçenektir.
+Uygun model tümleştirmesini kullanarak Foundry Models'ı çağırabilir.
+
+**[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)** aracılar,
+araçlar ve devirler sağlar. Uyumlu Foundry Models uç noktalarını kullanabilir; ancak
+seçilen modelin API desteğini kontrol etmeli ve tüm OpenAI tarafından barındırılan özelliklerin başka bir uç noktada bulunduğunu varsaymak yerine izlemeyi ayrıca
+yapılandırmalısınız.
+
+## Sorumlu Yapay Zekâ: denetimi insanlarda tutun
+
+- **Döngüde insan onayları**: ileti göndermeden, kayıtları değiştirmeden, para harcamadan veya tavsiye yayımlamadan önce açık onay
+  gerektirir. Onayı yalnızca sistem isteminde değil, kodda
+  da uygulayın.
+- **Araç izinleri**: başlangıçta salt okunur olmalı; araçları ve işlemleri izin listesine alın,
+  bağımsız değişkenleri doğrulayın ve en az ayrıcalık ilkesini uygulayın. Gizli bilgileri istemlerin ve araç çıktılarının dışında tutun.
+- **İstem enjeksiyonu**: belgeler, web sayfaları ve MCP sonuçları güvenilmeyen verilerdir.
+  Gizli bilgileri açığa çıkarma, ilkeleri değiştirme veya ilgisiz
+  araçları çağırma yönündeki gömülü talimatları yok sayın. Bu saldırıları test edin ve model kandırılsa bile etkilerini sınırlayın.
+- **Değerlendirme**: gerçekçi ve hasmane görevlerden oluşan küçük bir küme oluşturun, izleri inceleyin,
+  başarılı sonuçları ölçün ve süre,/araç çağrısı ve/maliyet sınırları belirleyin. Bir modeli, istemi, aracı veya çerçeve sürümünü
+  değiştirdikten sonra yeniden değerlendirin.
 
 ## Ödev
 
-Yapay Zeka Ajanları öğreniminize Microsoft Agent Framework ile devam edebilirsiniz:
+Bir eğitim girişiminin departmanları arasında geçen bir iş toplantısını canlandıran
+bir uygulama oluşturun. Şununla başlayın: [meeting.py](../../../17-ai-agents/python/meeting.py?WT.mc_id=academic-105485-koreyst) ve Foundry model dağıtımınızla.
 
-- Bir eğitim başlangıç şirketinin farklı departmanları ile bir iş toplantısını simüle eden bir uygulama.
-- LLM'lerin farklı kişilikleri ve öncelikleri anlamasına rehberlik eden sistem mesajları oluşturun ve kullanıcıya yeni bir ürün fikrini sunma imkanı verin.
-- Sonra, her departman için sunumu ve ürün fikrini geliştirmek üzere takip soruları üretsin.
+1. Bir ürün fikri sunun. Eğitim, mühendislik ve finans departmanlarına farklı öncelikler verin.
+2. Her departmanın yararlı
+   takip soruları sorması için Agent Framework sıralı orkestrasyonunu kullanın. Başkanın anlaşmazlıkları korumasını ve yanıtlanmamış soruları listelemesini sağlayın.
+3. Kurgusal bir ders politikası sorgusu gibi, salt okunur ve türü belirtilmiş bir işlev aracı ekleyin.
+   Bir konuşmayı kaydedip sürdürün ve izini inceleyin.
+4. Gerçekçi olmayan bir bütçe ve hassas öğrenci verilerini içeren bir istek
+   dâhil en az üç sunumu değerlendirin. Kararları tavsiye niteliğinde tutun: aracılar
+   harcama yapmaya veya öğrencilerle iletişime geçmeye yetkili olamaz.
 
-## Öğrenme burada bitmiyor, yolculuğa devam edin
+**Ek hedef:** yukarıdaki barındırma kılavuzunu kullanarak toplantı iş akışını Foundry'de barındırılan bir aracı olarak dağıtın
+veya toplantıyı özetleyen yönetilen bir istem aracısı oluşturun.
+Hangi kodun uygulamanızda, hangisinin Foundry'de çalıştığını belgeleyin. İşiniz bittiğinde
+test aracılarını, depolanmış konuşmaları ve kullanılmayan, ücretlendirilen kaynakları kaldırın.
 
-Bu dersi tamamladıktan sonra, Üretken Yapay Zeka bilginizi ilerletmek için [Üretken Yapay Zeka Öğrenme koleksiyonumuza](https://aka.ms/genai-collection?WT.mc_id=academic-105485-koreyst) göz atın!
+## Temel çıkarımlar
+
+- Aracı; uygulamanızın izinleriyle sınırlandırılmış bir model, durum ve araçlardan oluşur.
+- Tek bir Agent Framework aracısı ve Entra ID ile başlayın; iş akışlarını yalnızca gerektiğinde ekleyin.
+- Foundry Models dağıtımları sağlar; Foundry Agent Service ise yönetilen aracı özellikleri ekler.
+- Durumu bilinçli biçimde kalıcı hâle getirin, araç çağrılarını gözlemleyin ve hem kaliteyi hem güvenliği değerlendirin.
+- Yeni Foundry aracıları için/güncel konuşmalar ve Responses API'lerini tercih edin.
+
+## Öğrenmeye devam edin
+
+- [Yeni Başlayanlar için Yapay Zekâ Aracıları](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Agent Framework belgeleri](https://learn.microsoft.com/agent-framework/?WT.mc_id=academic-105485-koreyst)
+- [Foundry Agent Service belgeleri](https://learn.microsoft.com/azure/foundry/agents/overview?WT.mc_id=academic-105485-koreyst)
+- [Microsoft Foundry Models belgeleri](https://learn.microsoft.com/azure/foundry/concepts/foundry-models-overview?WT.mc_id=academic-105485-koreyst)
+
+<!-- Translation maintainers: regenerate the changed English READMEs, including the
+course index, course setup, Lesson 15 and Lesson 17, with image alt text and translator
+metadata, through the translation workflow.
+Do not manually update translations/ or translated_images/. -->
 
 ---
 

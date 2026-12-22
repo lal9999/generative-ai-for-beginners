@@ -1,51 +1,53 @@
-# Pradžia su šiuo kursu
+# Pradedame šį kursą
 
-Labai džiaugiamės, kad pradedate šį kursą ir pamatysite, ką įkvėpti sukurti naudojant Generatyvų AI!
+Labai džiaugiamės, kad pradėsite šį kursą ir pamatysite, ką jus įkvėps sukurti naudojant generatyvųjį DI!
 
-Norėdami užtikrinti jūsų sėkmę, šiame puslapyje aprašyti nustatymo žingsniai, techniniai reikalavimai ir kur kreiptis pagalbos, jei prireiks.
+Kad sėkmingai mokytumėtės, šiame puslapyje pateikiami parengimo veiksmai, techniniai reikalavimai ir informacija, kur kreiptis pagalbos.
 
-## Nustatymo žingsniai
+## Parengimo veiksmai
 
-Norėdami pradėti šį kursą, turėsite atlikti šiuos veiksmus.
+Norėdami pradėti šį kursą, atlikite šiuos veiksmus.
 
-### 1. Sukurkite šio repozitorijos šaką (fork)
+### 1. Sukurkite šios saugyklos šaką
 
-[Sukurkite šio repozitorijos šaką](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) į savo GitHub paskyrą, kad galėtumėte keisti bet kurį kodą ir atlikti iššūkius. Taip pat galite [pažymėti (🌟) šį repozitoriją](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst), kad ją ir susijusius repozitorijus būtų lengviau rasti.
+[Sukurkite visos šios saugyklos šaką](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) savo GitHub paskyroje, kad galėtumėte keisti kodą ir atlikti užduotis. Taip pat galite [pažymėti žvaigždute (🌟) šią saugyklą](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) kad lengviau rastumėte ją ir susijusias saugyklas.
 
 ### 2. Sukurkite codespace
 
-Norėdami išvengti priklausomybių problemų vykdant kodą, rekomenduojame šį kursą vykdyti [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
+Kad paleidžiant kodą nekiltų priklausomybių problemų, rekomenduojame šį kursą vykdyti naudojant [GitHub Codespaces](https://github.com/features/codespaces?WT.mc_id=academic-105485-koreyst).
 
-Savo šakoje: **Code -> Codespaces -> New on main**
+Savo šakoje: **Code –> Codespaces –> New on main**
 
-![Dialogas, rodantis mygtukus codespace kūrimui](../../../translated_images/lt/who-will-pay.4c0609b1c7780f44.webp)
+![Dialogo langas su codespace kūrimo mygtukais](../../../translated_images/lt/who-will-pay.4c0609b1c7780f44.webp?WT.mc_id=academic-105485-koreyst)
 
-#### 2.1 Pridėkite slaptą informaciją
+#### 2.1 Pridėkite OpenAI pavyzdžiams skirtą slaptąjį raktą
 
-1. ⚙️ Pavaros piktograma -> Command Pallete-> Codespaces : Manage user secret -> Add a new secret.
-2. Pavadinkite OPENAI_API_KEY, įklijuokite savo raktą, išsaugokite.
+1. ⚙️ krumpliaračio piktograma –> Command Palette –> Codespaces: Manage user secret –> Add a new secret.
+2. Pavadinimas OPENAI_API_KEY, įklijuokite raktą ir spustelėkite Save.
+
+Jei atliekate [17 pamoką](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst), šį API rakto veiksmą praleiskite. Jo Python ir .NET pavyzdžiuose prisijungiama prie Foundry projekto naudojant Microsoft Entra ID. Vadovaukitės pačioje pamokoje pateiktais priklausomybių ir aplinkos parengimo nurodymais, įskaitant Python 3.12 ar naujesnę versiją (rekomenduojama 3.14.11 versija) arba .NET 8 SDK ar naujesnę versiją.
 
 ### 3. Kas toliau?
 
-| Noriu…                | Eiti į…                                                               |
-|-----------------------|---------------------------------------------------------------------|
-| Pradėti 1 pamoką      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md)  |
-| Dirbti neprisijungus  | [`setup-local.md`](02-setup-local.md)                               |
-| Nustatyti LLM tiekėją | [`providers.md`](03-providers.md)                                    |
-| Susipažinti su kitais mokiniais | [Prisijunkite prie mūsų Discord](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) |
+| Noriu…          | Pereiti į…                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| Pradėti 1 pamoką      | [`01-introduction-to-genai`](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst)     |
+| Dirbti neprisijungus        | [`setup-local.md`](./02-setup-local.md?WT.mc_id=academic-105485-koreyst)                                   |
+| Parengti LLM teikėją | [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst)                                        |
+| Susipažinti su kitais besimokančiaisiais | [Prisijungti prie mūsų Discord serverio](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)   |
 
-## Trikčių šalinimas
+## Problemų sprendimas
 
 
-| Simptomai                                | Sprendimas                                                      |
-|-----------------------------------------|----------------------------------------------------------------|
-| Konteinerio kūrimas užstringa > 10 min | **Codespaces ➜ “Rebuild Container”**                           |
-| `python: command not found`             | Terminalas neprisijungė; spauskite **+** ➜ *bash*             |
-| `401 Unauthorized` iš OpenAI             | Klaidingas / pasibaigęs `OPENAI_API_KEY`                       |
-| VS Code rodo „Dev container mounting…”  | Atnaujinkite naršyklės skirtuką — Codespaces kartais praranda ryšį |
-| Trūksta užrašų knygos (notebook) šerdies| Užrašų knygos meniu ➜ **Kernel ▸ Select Kernel ▸ Python 3**     |
+| Požymis                                   | Sprendimas                                                             |
+|-------------------------------------------|-----------------------------------------------------------------|
+| Konteinerio kūrimas užstrigo > 10 min.            | **Codespaces ➜ „Rebuild Container“”**                            |
+| `python: command not found`               | Terminalas neprisijungė; spustelėkite **+** ➜ *bash*                    |
+| `401 Unauthorized` iš OpenAI            | Neteisingas / nebegaliojantis `OPENAI_API_KEY`                                |
+| VS Code rodo „Dev container mounting…“   | Atnaujinkite naršyklės skirtuką – kartais Codespaces praranda ryšį   |
+| Trūksta bloknoto branduolio                   | Bloknoto meniu ➜ **Kernel ▸ Select Kernel ▸ Python 3**           |
 
-   Unix pagrindu veikiančios sistemos:
+   Unix pagrįstos sistemos:
 
    ```bash
    touch .env
@@ -57,115 +59,108 @@ Savo šakoje: **Code -> Codespaces -> New on main**
    echo . > .env
    ```
 
-3. **Redaguokite `.env` Failą**: Atidarykite `.env` failą teksto redaktoriuje (pvz., VS Code, Notepad++ arba kitame redaktoriuje). Įtraukite šias eilutes į failą, pakeisdami vietas laikiklius savo tikru Microsoft Foundry Models pabaigos tašku ir raktu (žr. [`providers.md`](03-providers.md) kaip gauti šiuos duomenis):
+3. **Redaguokite `.env` failą**: Atidarykite `.env` failą teksto rengyklėje (pavyzdžiui, VS Code, Notepad++ ar bet kurioje kitoje rengyklėje). Į failą įtraukite šias eilutes, vietoj vietaženklių įrašydami tikrąjį Microsoft Foundry Models galinį punktą ir raktą (žr. [`providers.md`](./03-providers.md?WT.mc_id=academic-105485-koreyst) kaip juos gauti):
 
-   > **Pastaba:** GitHub Models (ir jo `GITHUB_TOKEN` kintamasis) bus nutrauktas 2026 m. liepos pabaigoje. Vietoj jo naudokite [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst).
+   > **Pastaba:** Naudokite [Microsoft Foundry Models](https://ai.azure.com/catalog/models?WT.mc_id=academic-105485-koreyst) priglobtiems modeliams. [17 pamokoje](../17-ai-agents/README.md?WT.mc_id=academic-105485-koreyst) naudojamas Microsoft Entra ID, o ne modelio API raktai; vadovaukitės pamokos parengimo instrukcijomis.
 
    ```env
-   AZURE_INFERENCE_ENDPOINT=your_foundry_endpoint_here
+   AZURE_INFERENCE_ENDPOINT=https://<resource-name>.services.ai.azure.com
    AZURE_INFERENCE_CREDENTIAL=your_foundry_api_key_here
    ```
 
-4. **Išsaugokite Failą**: Išsaugokite pakeitimus ir uždarykite teksto redaktorių.
+4. **Išsaugokite failą**: Išsaugokite pakeitimus ir uždarykite teksto rengyklę.
 
-5. **Įdiekite `python-dotenv`**: Jei dar neįdiegėte, turėsite įdiegti `python-dotenv` paketą, kad įkeltumėte aplinkos kintamuosius iš `.env` failo į savo Python programą. Įdiegti galite naudodami `pip`:
+5. **Įdiekite `python-dotenv`**: Jei dar to nepadarėte, turėsite įdiegti `python-dotenv` paketą, kad aplinkos kintamuosius iš `.env` failo būtų galima įkelti į Python programą. Jį galite įdiegti naudodami `pip`:
 
    ```bash
    pip install python-dotenv
    ```
 
-6. **Įkelkite Aplinkos Kintamuosius į savo Python Skriptą**: Naudokite `python-dotenv` paketą savo Python skripte įkelti aplinkos kintamuosius iš `.env` failo:
+6. **Aplinkos kintamųjų įkėlimas Python scenarijuje**: Python scenarijuje naudokite `python-dotenv` paketą, kad aplinkos kintamuosius įkeltumėte iš `.env` failo:
 
    ```python
    from dotenv import load_dotenv
    import os
 
-   # Įkelti aplinkos kintamuosius iš .env failo
+   # Load environment variables from .env file
    load_dotenv()
 
-   # Pasiekti Microsoft Foundry Models kintamuosius
+   # Access the Microsoft Foundry Models variables
    endpoint = os.getenv("AZURE_INFERENCE_ENDPOINT")
    token = os.getenv("AZURE_INFERENCE_CREDENTIAL")
 
    print(endpoint)
    ```
 
-Štai ir viskas! Jūs sėkmingai sukūrėte `.env` failą, pridėjote savo Microsoft Foundry Models kredencialus ir įkėlėte juos į Python programą.
+Štai ir viskas! Sėkmingai sukūrėte `.env` failą, įtraukėte Microsoft Foundry Models prisijungimo duomenis ir įkėlėte juos į Python programą.
 
-## Kaip paleisti vietoje savo kompiuteryje
+## Kaip paleisti vietiniame kompiuteryje
 
-Norėdami paleisti kodą savo kompiuteryje, turite turėti įdiegtą tam tikrą [Python versiją](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Norėdami paleisti Python pavyzdžius vietoje, [įdiekite Python 3.14.11](https://www.python.org/downloads/release/python-31411/) ir vadovaukitės [vietinio parengimo instrukcija](./02-setup-local.md?WT.mc_id=academic-105485-koreyst). Minimali kursui reikalinga Python versija yra 3.12. 17 pamokai reikia atskirų priklausomybių; jos .NET alternatyvai reikalingas .NET 8 SDK arba naujesnis.
 
-Norėdami naudoti repozitoriją, turite ją klonuoti:
+Tada, norėdami naudoti saugyklą, turite ją klonuoti:
 
 ```shell
 git clone https://github.com/microsoft/generative-ai-for-beginners
 cd generative-ai-for-beginners
 ```
 
-Kai viską pasirinksite, galite pradėti!
+Kai viską atsisiųsite, galėsite pradėti!
 
-## Papildomi žingsniai
+## Pasirenkami veiksmai
 
-### Miniconda diegimas
+### „Miniconda“ diegimas
 
-[Miniconda](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) yra lengvas diegimo įrankis, skirtas diegti [Conda](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ir keletą paketų.
-Conda yra paketų tvarkyklė, kuri palengvina skirtingų Python [**virtualių aplinkų**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ir paketų nustatymą bei perjungimą. Ji taip pat praverčia diegiant paketus, kurių nėra `pip`.
+[„Miniconda“](https://conda.io/en/latest/miniconda.html?WT.mc_id=academic-105485-koreyst) yra lengvas diegimo įrankis, skirtas įdiegti [„Conda“](https://docs.conda.io/en/latest?WT.mc_id=academic-105485-koreyst), Python ir kelis paketus.
+Pati „Conda“ yra paketų tvarkytuvė, leidžianti lengvai parengti ir perjungti skirtingas Python [**virtualiąsias aplinkas**](https://docs.python.org/3/tutorial/venv.html?WT.mc_id=academic-105485-koreyst) ir paketus. Ji taip pat praverčia diegiant paketus, kurių nėra per `pip`.
 
-Galite sekti [MiniConda diegimo vadovą](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst), kad ją nustatytumėte.
+Galite vadovautis [„MiniConda“ diegimo instrukcija](https://docs.anaconda.com/free/miniconda/#quick-command-line-install?WT.mc_id=academic-105485-koreyst) ir ją parengti.
 
-Įdiegę Miniconda, turite klonuoti [repozitoriją](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (jei dar to nepadarėte)
+Įdiegę „Miniconda“, turite klonuoti [saugyklą](https://github.com/microsoft/generative-ai-for-beginners/fork?WT.mc_id=academic-105485-koreyst) (jei to dar nepadarėte)
 
-Tada reikia sukurti virtualią aplinką. Norėdami tai padaryti su Conda, sukurkite naują aplinkos failą (_environment.yml_). Jei naudojate Codespaces, sukurkite jį `.devcontainer` kataloge, taigi `.devcontainer/environment.yml`.
-
-Užpildykite savo aplinkos failą žemiau pateiktu fragmentu:
+Naudokite pateiktą `.devcontainer/environment.yml` failą. Jame pasirenkama naujausia Python versija
+3.14 pataisa, pasiekiama „Conda“ `defaults` kanale:
 
 ```yml
-name: <environment-name>
+name: dev
 channels:
   - defaults
-  - microsoft
 dependencies:
-  - python=<python-version>
-  - openai
-  - python-dotenv
+  - python=3.14
   - pip
-  - pip:
-      - azure-ai-ml
 ```
 
-Jei gaunate klaidų naudojant conda, galite rankiniu būdu įdiegti Microsoft AI bibliotekas naudodami šią komandą terminale.
+„Conda“ leidimai gali vėluoti, palyginti su Python.org. Jei norite naudoti tikslią Python 3.14.11 versiją,
+vadovaukitės vietinio Python naudojimo parinktimi, pateikta [vietinio parengimo instrukcijoje](./02-setup-local.md?WT.mc_id=academic-105485-koreyst).
+Jei pamoka turi atskirą reikalavimų failą, sukurkite atskirą aplinką ir
+įdiekite tuos reikalavimus, nemaišydami SDK rinkinių.
 
-```
-conda install -c microsoft azure-ai-ml
-```
-
-Aplinkos faile nurodomos reikia priklausomybės. `<environment-name>` yra vardas, kurį norite suteikti savo Conda aplinkai, o `<python-version>` yra Python versija, kurią norite naudoti, pavyzdžiui, `3` yra naujausia pagrindinė Python versija.
-
-Baigę galite sukurti savo Conda aplinką vykdydami šias komandas komandinėje eilutėje/terminale:
+Tai atlikę, galite sukurti „Conda“ aplinką, komandų eilutėje paleisdami toliau pateiktas komandas/terminale
 
 ```bash
-conda env create --name ai4beg --file .devcontainer/environment.yml # .devcontainer poskelis taikomas tik Codespace nustatymams
+conda env create --name ai4beg --file .devcontainer/environment.yml
 conda activate ai4beg
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-Jei susiduriate su problemomis, žiūrėkite [Conda aplinkų vadovą](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst).
+Jei kyla problemų, žr. [„Conda“ aplinkų vadovą](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html?WT.mc_id=academic-105485-koreyst) .
 
-### Naudojant Visual Studio Code su Python palaikymo plėtiniu
+### Visual Studio Code naudojimas su Python palaikymo plėtiniu
 
-Rekomenduojame naudoti [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) redaktorių su įdiegtu [Python palaikymo plėtiniu](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) šiam kursui. Tai vis dėlto tik rekomendacija, ne griežtas reikalavimas.
+Rekomenduojame šiame kurse naudoti redaktorių [Visual Studio Code (VS Code)](https://code.visualstudio.com/?WT.mc_id=academic-105485-koreyst) su įdiegtu [Python palaikymo plėtiniu](https://marketplace.visualstudio.com/items?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) . Tačiau tai tik rekomendacija, o ne privalomas reikalavimas
 
-> **Pastaba**: Atidarydami kurso repozitoriją VS Code, galite nustatyti projektą konteineryje. Tai įmanoma dėl specialaus `.devcontainer` katalogo kurso repozitorijoje. Apie tai vėliau.
+> **Pastaba**: Atidarę kurso saugyklą VS Code, galite nustatyti projektą konteineryje. Tai įmanoma dėl [specialaus `.devcontainer`](https://code.visualstudio.com/docs/devcontainers/containers?itemName=ms-python.python&WT.mc_id=academic-105485-koreyst) katalogo, esančio kurso saugykloje. Apie tai plačiau vėliau.
 
-> **Pastaba**: Kai klonuojate ir atidarote katalogą VS Code, automatiškai siūloma įdiegti Python palaikymo plėtinį.
+> **Pastaba**: Kai klonuosite katalogą ir atidarysite jį VS Code, programa automatiškai pasiūlys įdiegti Python palaikymo plėtinį.
 
-> **Pastaba**: Jei VS Code siūlo atidaryti repozitoriją konteineryje, atsisakykite šio pasiūlymo, kad naudotumėte vietinę Python versiją.
+> **Pastaba**: Jei VS Code pasiūlys iš naujo atidaryti saugyklą konteineryje, atsisakykite, kad galėtumėte naudoti vietoje įdiegtą Python versiją.
 
-### Naudojant Jupyter naršyklėje
+### Jupyter naudojimas naršyklėje
 
-Taip pat galite dirbti su projektu naudodami [Jupyter aplinką](https://jupyter.org?WT.mc_id=academic-105485-koreyst) tiesiogiai naršyklėje. Tiek klasikinis Jupyter, tiek [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) siūlo patogią kūrimo aplinką su automatinio užbaigimo, kodo paryškinimo ir kitomis funkcijomis.
+Taip pat galite dirbti su projektu naudodami [Jupyter aplinką](https://jupyter.org?WT.mc_id=academic-105485-koreyst) tiesiog naršyklėje. Tiek klasikinė Jupyter aplinka, tiek [Jupyter Hub](https://jupyter.org/hub?WT.mc_id=academic-105485-koreyst) suteikia patogią kūrimo aplinką su tokiomis funkcijomis kaip automatinis užbaigimas, kodo paryškinimas ir kt.
 
-Norėdami paleisti Jupyter vietoje, eikite į terminalą/komandinę eilutę, perkelkite į kurso katalogą ir vykdykite:
+Norėdami paleisti Jupyter vietoje, atidarykite terminalą/komandų eilutėje, pereikite į kurso katalogą ir vykdykite:
 
 ```bash
 jupyter notebook
@@ -177,59 +172,58 @@ arba
 jupyterhub
 ```
 
-Tai paleis Jupyter egzempliorių, o prieigos URL bus rodomas komandinės eilutės lange.
+Taip paleisite Jupyter egzempliorių; URL adresas, kurį naudodami galėsite jį pasiekti, bus rodomas komandų eilutės lange.
 
-Pasiekę URL, turėtumėte matyti kurso apžvalgą ir galėti naršyti į bet kurį `*.ipynb` failą. Pavyzdžiui, `08-building-search-applications/python/oai-solution.ipynb`.
+Atidarę URL adresą, turėtumėte matyti kurso turinį ir galėti pereiti prie bet kurio `*.ipynb` failo. Pavyzdžiui, `08-building-search-applications/python/oai-solution.ipynb`.
 
-### Vykdymas konteineryje
+### Paleidimas konteineryje
 
-Alternatyva viską nustatyti savo kompiuteryje arba Codespace yra naudoti [konteinerį](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Specialus `.devcontainer` katalogas kurso repozitorijoje leidžia VS Code sukurti projektą konteineryje. Už Codespaces ribų tai reikalauja Docker diegimo ir šiek tiek darbo, todėl rekomenduojame tai daryti tik tiems, kurie turi patirties su konteineriais.
+Vietoj visko parengimo kompiuteryje arba Codespace galite naudoti [konteinerį](../../../00-course-setup/<https:/en.wikipedia.org/wiki/Containerization_(computing)?WT.mc_id=academic-105485-koreyst>). Specialusis `.devcontainer` katalogas kurso saugykloje leidžia VS Code parengti projektą konteineryje. Jei nenaudojate Codespaces, reikės įdiegti Docker. Atvirai kalbant, tam reikia šiek tiek pastangų, todėl šį būdą rekomenduojame tik turintiems darbo su konteineriais patirties.
 
-Vienas geriausių būdų apsaugoti API raktus naudojant GitHub Codespaces yra naudoti Codespace Secrets. Prašome sekti [Codespaces slaptumo valdymo](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) vadovą, kad sužinotumėte daugiau.
+Vienas geriausių būdų apsaugoti API raktus naudojant GitHub Codespaces – pasitelkti Codespace slaptuosius duomenis. Daugiau informacijos rasite [Codespaces slaptųjų duomenų valdymo](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces?WT.mc_id=academic-105485-koreyst) vadove.
 
 
 ## Pamokos ir techniniai reikalavimai
 
-Kursas turi „Mokymosi“ pamokas, kurios paaiškina Generatyvaus AI sąvokas, ir „Kūrimo“ pamokas su praktiniais pavyzdžiais tiek **Python**, tiek **TypeScript**, kur įmanoma.
+Kurse yra „Learn“ pamokų, kuriose aiškinamos generatyviojo DI sąvokos, ir „Build“ pamokų su praktiniais kodo pavyzdžiais, pateiktais **Python** ir **TypeScript** kalbomis, jei įmanoma.
 
-Kodavimo pamokoms naudojame Azure OpenAI Microsoft Foundry. Reikės Azure prenumeratos ir API rakto. Prieiga yra atvira – nereikia prašymo – tad galite [sukurti Microsoft Foundry išteklių ir įdiegti modelį](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst), kad gautumėte savo pabaigos tašką ir raktą.
+Programavimo pamokose naudojame Azure OpenAI sistemoje Microsoft Foundry. Jums reikės Azure prenumeratos ir API rakto. Prieiga atvira – prašymo teikti nereikia – todėl galite [sukurti Microsoft Foundry išteklių ir įdiegti modelį](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst) kad gautumėte galinį punktą ir raktą.
 
-Kiekviena kodavimo pamoka taip pat turi `README.md` failą, kuriame galite peržiūrėti kodą ir rezultatus be jokio vykdymo.
+Kiekvienoje programavimo pamokoje taip pat pateikiamas `README.md` failas, kuriame galite peržiūrėti kodą ir rezultatus nieko nepaleisdami.
 
-## Pirmą kartą naudojant Azure OpenAI paslaugą
+## Pirmasis Azure OpenAI paslaugos naudojimas
 
-Jei šį kartą pirmą kartą dirbate su Azure OpenAI paslauga, prašome sekti šį vadovą, kaip [sukurti ir įdiegti Azure OpenAI paslaugos išteklių.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
+Jei Azure OpenAI paslaugą naudojate pirmą kartą, vadovaukitės šiuo vadovu, kuriame paaiškinta, kaip [sukurti ir įdiegti Azure OpenAI paslaugos išteklių.](https://learn.microsoft.com/azure/ai-foundry/openai/how-to/create-resource?pivots=web-portal&WT.mc_id=academic-105485-koreyst)
 
-## Pirmą kartą naudojant OpenAI API
+## Pirmasis OpenAI API naudojimas
 
-Jei šį kartą pirmą kartą dirbate su OpenAI API, prašome sekti vadovą, kaip [sukurti ir naudoti sąsają.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
+Jei OpenAI API naudojate pirmą kartą, vadovaukitės vadovu, kuriame paaiškinta, kaip [sukurti ir naudoti sąsają.](https://platform.openai.com/docs/quickstart?context=pythont&WT.mc_id=academic-105485-koreyst)
 
-## Susipažinkite su kitais mokiniais
+## Susipažinkite su kitais besimokančiaisiais
 
-Sukūrėme kanalus mūsų oficialiame [AI bendruomenės Discord serveryje](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst), skirtus susitikti su kitais mokiniais. Tai puikus būdas megzti ryšius su panašių interesų verslininkais, kūrėjais, studentais ir visais, siekiančiais tobulėti generatyviame AI.
+Sukūrėme kanalus oficialiame [AI Community Discord serveryje](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst) skirtus susipažinti su kitais besimokančiaisiais. Tai puikus būdas užmegzti ryšius su bendraminčiais verslininkais, kūrėjais, studentais ir visais, norinčiais pagilinti generatyviojo DI žinias.
 
-[![Prisijunkite prie discord kanalo](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
+[![Prisijungti prie Discord kanalo](https://dcbadge.limes.pink/api/server/ByRwuEEgH4)](https://aka.ms/genai-discord?WT.mc_id=academic-105485-koreyst)
 
-Projekto komanda taip pat bus šiame Discord serveryje, kad padėtų mokiniams.
+Projekto komanda taip pat bus šiame Discord serveryje ir padės besimokantiesiems.
 
 ## Prisidėkite
 
-Šis kursas yra atviro kodo iniciatyva. Jei pastebėsite tobulinimo galimybių ar problemų, prašome sukurti [Pull Request](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) arba užregistruoti [GitHub problemą](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
+Šis kursas yra atvirojo kodo projektas. Jei pastebėjote, ką būtų galima patobulinti, arba radote problemų, sukurkite [pakeitimų užklausą](https://github.com/microsoft/generative-ai-for-beginners/pulls?WT.mc_id=academic-105485-koreyst) arba pateikite [GitHub problemos įrašą](https://github.com/microsoft/generative-ai-for-beginners/issues?WT.mc_id=academic-105485-koreyst).
 
-Projekto komanda stebės visas indėles. Prisidėjimas prie atviro kodo yra puikus būdas kurti karjerą Generatyviame AI.
+Projekto komanda stebės visus indėlius. Prisidėjimas prie atvirojo kodo projektų – puikus būdas kurti karjerą generatyviojo DI srityje.
 
-Daugumai indėlių būtina sutikti su Bendradarbio Licencijos Sutartimi (CLA), kurioje deklaruojate, kad turite teisę ir iš tikrųjų suteikiate mums teises naudoti jūsų indėlį. Daugiau informacijos žr. [CLA, Bendradarbio Licencijos Sutarties svetainę](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
+Norint prisidėti, dažniausiai reikia sutikti su Bendraautorio licencine sutartimi (CLA) ir patvirtinti, kad turite teisę suteikti mums teises naudoti savo indėlį ir jas suteikiate. Daugiau informacijos rasite [CLA – Bendraautorio licencinės sutarties svetainėje](https://cla.microsoft.com?WT.mc_id=academic-105485-koreyst).
 
-Svarbu: verčiant tekstus šiame repozitorijoje, prašome nenaudoti mašininio vertimo. Vertimus patikrins bendruomenė, tad siūlykite versti tik į kalbas, kuriose mokate puikiai.
+Svarbu: versdami tekstą šioje saugykloje nenaudokite automatinio vertimo. Vertimus tikrins bendruomenė, todėl vertimus siūlykite tik tomis kalbomis, kurias gerai mokate.
 
+Kai pateiksite pakeitimų užklausą, CLA botas automatiškai nustatys, ar turite pateikti CLA, ir atitinkamai pažymės PR (pvz., žyma ar komentaras). Tiesiog vykdykite boto pateiktas instrukcijas. Tai reikės padaryti tik vieną kartą visoms saugykloms, kuriose naudojama mūsų CLA.
 
-Kai pateikiate pull request, CLA-botas automatiškai nustatys, ar jums reikia pateikti CLA, ir tinkamai pažymės PR (pvz., etikete, komentaru). Tiesiog sekite botui pateiktas instrukcijas. Tai reikės padaryti tik vieną kartą visuose saugyklose, naudojančiose mūsų CLA.
-
-Šis projektas priėmė [Microsoft atvirojo kodo elgesio taisykles](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Daugiau informacijos galite rasti elgesio taisyklių DUK arba susisiekite el. paštu [Email opencode](opencode@microsoft.com) dėl papildomų klausimų ar pastabų.
+Šiame projekte taikomas [„Microsoft“ atvirojo kodo elgesio kodeksas](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-105485-koreyst). Daugiau informacijos rasite elgesio kodekso DUK arba kreipkitės [el. paštu į opencode](mailto:opencode@microsoft.com) jei turite papildomų klausimų ar komentarų.
 
 ## Pradėkime
 
-Kadangi jau atlikote reikalingus veiksmus šiam kursui, pradėkime nuo [įvado į generatyviąją DI ir LLM](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
+Dabar, kai atlikote reikiamus veiksmus ir esate pasirengę dalyvauti šiame kurse, pradėkime nuo [įvado į generatyvųjį DI ir LLM](../01-introduction-to-genai/README.md?WT.mc_id=academic-105485-koreyst).
 
 ---
 

@@ -89,7 +89,7 @@ Today we are going to learn about Azure Machine Learning.
 
 Далее мы узнаем, как создать поисковое приложение с использованием встраиваний. Приложение позволит студентам искать видео, вводя вопрос. Поисковое приложение вернет список видео, релевантных вопросу, а также ссылку на место в видео, где находится ответ.
 
-Это решение было создано и протестировано на Windows 11, macOS и Ubuntu 22.04 с использованием Python 3.10 и выше. Вы можете скачать Python с сайта [python.org](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst).
+Для этого решения используйте Python 3.12 или новее; для новой среды рекомендуется Python 3.14.11. Следуйте [руководству по локальной настройке](../00-course-setup/02-setup-local.md?WT.mc_id=academic-105485-koreyst) в Windows, macOS или Linux и установите зависимости этого урока в отдельной среде.
 
 ## Задание — создание поискового приложения для студентов
 
@@ -141,9 +141,9 @@ az cognitiveservices account keys list --name semantic-video-openai \
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --sku-capacity 100 --sku-name "Standard"
 ```

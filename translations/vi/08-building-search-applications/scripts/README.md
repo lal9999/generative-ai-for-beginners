@@ -1,27 +1,27 @@
-# Chuẩn bị dữ liệu chuyển tự
+# Chuẩn bị dữ liệu phiên âm
 
-Các script chuẩn bị dữ liệu chuyển tự tải xuống bản ghi video YouTube và chuẩn bị chúng để sử dụng với ví dụ Semantic Search với OpenAI Embeddings và Functions.
+Các tập lệnh chuẩn bị dữ liệu phiên âm tải bản chép lời video YouTube xuống và chuẩn bị chúng để sử dụng với mẫu Tìm kiếm ngữ nghĩa bằng OpenAI Embeddings và Functions.
 
-Các script chuẩn bị dữ liệu chuyển tự đã được thử nghiệm trên các phiên bản mới nhất của Windows 11, macOS Ventura và Ubuntu 22.04 (và cao hơn).
+Các tập lệnh chuẩn bị dữ liệu phiên âm đã được kiểm thử trên các bản phát hành mới nhất của Windows 11, macOS Ventura và Ubuntu 22.04 (trở lên).
 
 ## Tạo các tài nguyên Azure OpenAI Service cần thiết
 
 > [!IMPORTANT]
-> Chúng tôi khuyên bạn nên cập nhật Azure CLI lên phiên bản mới nhất để đảm bảo tương thích với OpenAI
+> Chúng tôi khuyên bạn nên cập nhật Azure CLI lên phiên bản mới nhất để đảm bảo khả năng tương thích với OpenAI
 > Xem [Tài liệu](https://learn.microsoft.com/cli/azure/update-azure-cli?WT.mc_id=academic-105485-koreyst)
 
-1. Tạo một nhóm tài nguyên
+1. Tạo nhóm tài nguyên
 
 > [!NOTE]
-> Đối với các hướng dẫn này, chúng tôi sử dụng nhóm tài nguyên có tên "semantic-video-search" ở khu vực East US.
-> Bạn có thể thay đổi tên nhóm tài nguyên, nhưng khi thay đổi vị trí các tài nguyên,
-> hãy kiểm tra [bảng khả dụng mô hình](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
+> Trong hướng dẫn này, chúng tôi sử dụng nhóm tài nguyên có tên "semantic-video-search" ở East US.
+> Bạn có thể thay đổi tên nhóm tài nguyên, nhưng nếu thay đổi vị trí của các tài nguyên, 
+> hãy kiểm tra [bảng tính khả dụng của mô hình](https://aka.ms/oai/models?WT.mc_id=academic-105485-koreyst).
 
 ```console
 az group create --name semantic-video-search --location eastus
 ```
 
-1. Tạo một tài nguyên Azure OpenAI Service.
+1. Tạo tài nguyên Azure OpenAI Service.
 
 ```console
 az cognitiveservices account create --name semantic-video-openai --resource-group semantic-video-search \
@@ -38,16 +38,16 @@ az cognitiveservices account keys list --name semantic-video-openai \
 ```
 
 1. Triển khai các mô hình sau:
-   - `text-embedding-ada-002` phiên bản `2` hoặc cao hơn, đặt tên `text-embedding-ada-002`
-   - `gpt-5-mini` đặt tên `gpt-5-mini`
+   - `text-embedding-3-small` phiên bản `1`, có tên `text-embedding-3-small`
+   - `gpt-5-mini` có tên `gpt-5-mini`
 
 ```console
 az cognitiveservices account deployment create \
     --name semantic-video-openai \
     --resource-group  semantic-video-search \
-    --deployment-name text-embedding-ada-002 \
-    --model-name text-embedding-ada-002 \
-    --model-version "2"  \
+    --deployment-name text-embedding-3-small \
+    --model-name text-embedding-3-small \
+    --model-version "1"  \
     --model-format OpenAI \
     --scale-settings-scale-type "Standard"
 az cognitiveservices account deployment create \
@@ -62,114 +62,76 @@ az cognitiveservices account deployment create \
 
 ## Phần mềm cần thiết
 
-- [Python 3.9](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst) hoặc cao hơn
+- [Python 3.12 trở lên](https://www.python.org/downloads/?WT.mc_id=academic-105485-koreyst); nên dùng Python 3.14.11 cho môi trường mới.
 
 ## Biến môi trường
 
-Các biến môi trường sau đây là bắt buộc để chạy các script chuẩn bị dữ liệu chuyển tự YouTube.
+Cần có các biến môi trường sau để chạy tập lệnh chuẩn bị dữ liệu phiên âm YouTube.
 
 ### Trên Windows
 
-Khuyên bạn nên thêm các biến vào biến môi trường `user` của bạn.
-`Windows Start` > `Chỉnh sửa biến môi trường hệ thống` > `Biến môi trường` > `Biến người dùng` dành cho [USER] > `Mới`.
+Nên thêm các biến vào `user` biến môi trường của bạn.
+`Windows Start` > `Edit the system environment variables` > `Environment Variables` > `User variables` cho [USER] > `New`.
 
 ```text
-AZURE_OPENAI_API_KEY  \<your Azure OpenAI Service API key>
-AZURE_OPENAI_ENDPOINT \<your Azure OpenAI Service endpoint>
-AZURE_OPENAI_MODEL_DEPLOYMENT_NAME \<your Azure OpenAI Service model deployment name>
-GOOGLE_DEVELOPER_API_KEY = \<your Google developer API key>
+AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
+AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
+AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your model deployment name; defaults to gpt-5-mini>
+AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT=<your embeddings deployment name; defaults to text-embedding-3-small>
+GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
 ```
-
-<!-- Bạn có thể thêm các biến môi trường vào hồ sơ PowerShell của bạn.
-
-```powershell
-$env:AZURE_OPENAI_API_KEY = "<khóa API Azure OpenAI Service của bạn>"
-$env:AZURE_OPENAI_ENDPOINT = "<điểm cuối Azure OpenAI Service của bạn>"
-$env:AZURE_OPENAI_MODEL_DEPLOYMENT_NAME = "<tên triển khai mô hình Azure OpenAI Service của bạn>"
-$env:GOOGLE_DEVELOPER_API_KEY = "<khóa API nhà phát triển Google của bạn>"
-``` -->
 
 ### Trên Linux và macOS
 
-Khuyên bạn nên thêm các câu lệnh xuất (exports) sau vào file `~/.bashrc` hoặc `~/.zshrc` của bạn.
+Nên thêm các lệnh export sau vào tệp `~/.bashrc` hoặc `~/.zshrc` .
 
 ```bash
-export AZURE_OPENAI_API_KEY=<your Azure OpenAI Service API key>
-export AZURE_OPENAI_ENDPOINT=<your Azure OpenAI Service endpoint>
-export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME=<your Azure OpenAI Service model deployment name>
-export GOOGLE_DEVELOPER_API_KEY=<your Google developer API key>
+export AZURE_OPENAI_API_KEY="<your Azure OpenAI Service API key>"
+export AZURE_OPENAI_ENDPOINT="<your Azure OpenAI Service endpoint>"
+export AZURE_OPENAI_MODEL_DEPLOYMENT_NAME="<your model deployment name>"
+export AZURE_OPENAI_EMBEDDINGS_DEPLOYMENT="<your embeddings deployment name>"
+export GOOGLE_DEVELOPER_API_KEY="<your Google developer API key>"
 ```
 
-## Cài đặt thư viện Python cần thiết
+## Cài đặt các thư viện Python cần thiết
 
-1. Cài đặt [git client](https://git-scm.com/downloads?WT.mc_id=academic-105485-koreyst) nếu chưa được cài.
-1. Từ cửa sổ `Terminal`, sao chép mẫu vào thư mục repo bạn muốn.
+Các tập lệnh chuẩn bị dữ liệu nằm trong kho lưu trữ này; bạn không cần sao chép một kho lưu trữ mẫu riêng. Từ thư mục gốc của kho lưu trữ, hãy vào thư mục scripts và tạo môi trường ảo.
 
-    ```bash
-    git clone https://github.com/gloveboxes/semanic-search-openai-embeddings-functions.git
-    ```
+Trên Windows:
 
-1. Điều hướng đến thư mục `data_prep`.
+```powershell
+cd .\08-building-search-applications\scripts
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-   ```bash
-   cd semanic-search-openai-embeddings-functions/src/data_prep
-   ```
+Trên macOS và Linux:
 
-1. Tạo môi trường ảo Python.
+```bash
+cd 08-building-search-applications/scripts
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-    Trên Windows:
+## Chạy các tập lệnh chuẩn bị dữ liệu phiên âm YouTube
 
-    ```powershell
-    python -m venv .venv
-    ```
-
-    Trên macOS và Linux:
-
-    ```bash
-    python3 -m venv .venv
-    ```
-
-1. Kích hoạt môi trường ảo Python.
-
-   Trên Windows:
-
-   ```powershell
-   .venv\Scripts\activate
-   ```
-
-   Trên macOS và Linux:
-
-   ```bash
-   source .venv/bin/activate
-   ```
-
-1. Cài đặt các thư viện cần thiết.
-
-   Trên Windows:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-   Trên macOS và Linux:
-
-   ```bash
-   pip3 install -r requirements.txt
-   ```
-
-## Chạy các script chuẩn bị dữ liệu chuyển tự YouTube
+Chạy lệnh dành cho hệ điều hành của bạn từ thư mục `08-building-search-applications/scripts` . Các tập lệnh gọi YouTube Data API và Azure OpenAI; việc này có thể phát sinh phí.
 
 ### Trên Windows
 
 ```powershell
-.\transcripts_prepare.ps1
+.\prepare_transcripts_ai_show.ps1
 ```
 
 ### Trên macOS và Linux
 
 ```bash
-./transcripts_prepare.sh
+./prepare_transcripts_ai_show.sh
 ```
+
+Chỉ mục tìm kiếm dài ba phút được ghi vào `transcripts_the_ai_show/output/embedding_index_3m.json`.
 
 ---
 
